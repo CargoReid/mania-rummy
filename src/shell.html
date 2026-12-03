@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Mania Rummy</title>
+<!-- Font: Pixelated MS Sans Serif from 98.css — Copyright 2020 Jordan Scales, MIT License (https://github.com/jdan/98.css) -->
+<style>
+@font-face{font-family:"Pixelated MS Sans Serif";src:url(data:font/woff2;base64,__FONT_REG__) format("woff2");font-weight:normal;font-style:normal}
+@font-face{font-family:"Pixelated MS Sans Serif";src:url(data:font/woff2;base64,__FONT_BOLD__) format("woff2");font-weight:bold;font-style:normal}
+__CSS__
+</style>
+</head>
+<body>
+<div id="desk">
+  <div id="win">
+    <div class="tb"><div class="tt"><img class="ico" alt="">Mania Rummy</div></div>
+    <div class="menubar"><div data-menu="game"><u>G</u>ame</div><div data-menu="help"><u>H</u>elp</div></div>
+    <div id="felt">
+      <div id="top">
+        <div id="piles">
+          <div class="pile" id="stock" title="Stock"></div>
+          <div class="pile" id="discard" title="Discard pile"></div>
+          <div id="info"></div>
+        </div>
+        <div id="opps"></div>
+      </div>
+      <div id="table"></div>
+      <div id="me">
+        <div id="handwrap"><div class="mehead" id="mehead"></div><div id="hand"></div></div>
+        <div id="acts">
+          <button class="btn" id="bMeld">Meld</button>
+          <button class="btn" id="bDisc">Discard</button>
+          <button class="btn" id="bUndo">Undo</button>
+          <button class="btn" id="bSort">Sort by Suit</button>
+          <button class="btn" id="bHint">Hint</button>
+        </div>
+      </div>
+      <canvas id="fx"></canvas>
+    </div>
+    <div class="statusbar"><p id="msg">Welcome to Mania Rummy.</p><p id="rinfo"></p><p id="score">Score: 0   Time: 0</p></div>
+  </div>
+</div>
+<div id="layer"></div>
+
+<template id="helptext">
+<h2>Goal</h2>
+<p>Be the first to reach the points goal. By default that's <b>100</b> against 1 CPU, <b>200</b> against 2 CPUs and <b>300</b> against 3 CPUs. You score by going out first: you collect the value of every card left in your opponents' hands.</p>
+<p>The game lasts at most 13 rounds. If nobody has reached the goal after round 13 (Kings wild), the game ends and the highest score wins.</p>
+<h2>Wild cards change every round</h2>
+<p>Round 1: Aces are wild. Round 2: Twos. Round 3: Threes… Round 13: Kings. A wild card can stand in for any card, and a meld can hold any number of wilds. Wild cards wear a gold ★ badge. On the table, a yellow tag shows which card a wild is standing in for.</p>
+<h2>The deal</h2>
+<p>One 52-card deck. Everyone gets 7 cards. The player to the dealer's left gets an 8th card and starts: they may meld, then discard to start the discard pile. The deal moves one seat to the left each round (the dealer has a <b>D</b> badge).</p>
+<h2>Your turn</h2>
+<ol>
+<li><b>Draw</b> — click the face-down <b>stock</b>, or the top card of the <b>discard pile</b>. A wild card on the discard pile can't be picked up.</li>
+<li><b>Meld</b> (optional) — select 3 or more cards and press <b>Meld</b>. A <b>set</b> is 3 or 4 cards of the same rank. A <b>run</b> is 3 or more cards in a row of one suit. Ace is low only: A-2-3 is fine, Q-K-A is not.</li>
+<li><b>Add to melds</b> (optional) — <b>only after you have laid down at least one meld of your own</b> (a <b>DOWN</b> badge shows who has). Select one card and click any meld on the table, yours or a CPU's. A set can't go past 4 cards.</li>
+<li><b>Take a wild</b> (optional) — once you're down, if you hold the real card a wild is standing in for, select it and click that meld. Your card replaces the wild, and the wild comes to your hand.</li>
+<li><b>Discard</b> — select one card and press <b>Discard</b>, click the discard pile, drag the card onto it, or double-click it.</li>
+</ol>
+<h2>Going out</h2>
+<p>You must finish by <b>discarding your last card</b>. You can't meld or lay off your whole hand, so always keep one card to throw away. You may hold melds in your hand and lay everything down at once.</p>
+<h2>Going out early</h2>
+<p>Normally the round ends the moment someone goes out. But if someone goes out <b>before every player has had a turn</b> (for example, the first player goes out straight from the deal), <b>everyone else gets one last turn</b>, in order around the table: draw, lay down or add whatever you can, then discard. Then the round is scored. If you also get rid of every card on that last turn, you pay nothing. (You can switch this off under Game ▸ Deal New Game.)</p>
+<h2>One-card rule</h2>
+<p>If you start your turn holding a single card, you must draw from the stock. If you can add either card to a meld, do it and discard the other to go out. Otherwise you must keep the card you drew and discard the one you were holding. (You can switch this off under Game ▸ Deal New Game.)</p>
+<h2>When the stock runs out</h2>
+<p>The discard pile is shuffled once to make a new stock. If it runs out again, the round ends: whoever holds the lowest point total wins the round and collects everyone else's points. If the lowest totals tie, nobody scores.</p>
+<h2>Card values (cards left in hand)</h2>
+<p>The goal, the wild card value and the number of cards dealt can all be changed under Game ▸ Deal New Game.</p>
+<table><tr><th>Card</th><th>Points</th></tr><tr><td>Wild card (this round's rank)</td><td>50</td></tr><tr><td>Ace</td><td>1</td></tr><tr><td>2 to 10</td><td>Face value</td></tr><tr><td>Jack, Queen, King</td><td>10</td></tr></table>
+<h2>Controls</h2>
+<ul>
+<li>Click cards to select them. Drag a card to rearrange your hand, onto a meld to add it, or onto the discard pile.</li>
+<li><b>Undo</b> takes back melds, adds and swaps until you discard.</li>
+<li><b>Hint</b> shows what a Normal CPU would do in your seat.</li>
+<li>Game ▸ Game Log shows every move this game. F2 deals a new game.</li>
+</ul>
+<p style="color:#555">Based on Crazy Rummy as described on pagat.com, with points-to-win scoring.</p>
+</template>
+
+<template id="cputext">
+<h2>Every CPU, every turn</h2>
+<ol>
+<li><b>Draw.</b> Takes the top discard if it builds strongly toward a meld (a discarded wild can't be taken). Normal and Hard also take it if it lets them go out right now, or if they are down and can add it to a meld. Otherwise draws from the stock. With one card in hand, the CPU only takes the discard when it can go out with it.</li>
+<li><b>Take wilds</b> (Normal and Hard). Once down, swaps a real card for any wild on the table that it can.</li>
+<li><b>Meld.</b> Tries every way to split its hand into sets and runs, and picks the split that gets the most points out of its hand, always keeping one card to discard. It won't spend two wilds on one natural card unless it is going out or in danger.</li>
+<li><b>Add to melds.</b> Adds natural cards to any meld on the table, highest points first. Adds wild cards only when going out or in danger.</li>
+<li><b>Discard.</b> Keeps pairs and near-runs, throws high-point cards that don't fit, and never throws a wild unless it has nothing else.</li>
+</ol>
+<p><b>Going out:</b> before anything else, each CPU checks whether it can meld and lay off down to one card. If it can, it does.</p>
+<p><b>Last turn:</b> when someone goes out before everyone has played, each CPU lays down and adds everything it can, then throws away its highest-point card, wilds included.</p>
+<p><b>In danger</b> means an opponent who is down is close to going out. A CPU in danger gets rid of points fast: it melds and lays off wilds and dumps high cards.</p>
+<h2>Skill levels</h2>
+<table>
+<tr><th>Behaviour</th><th>Easy</th><th>Normal</th><th>Hard</th></tr>
+<tr><td>Random discards</td><td>30% of the time</td><td>Never</td><td>Never</td></tr>
+<tr><td>Swaps wilds off the table</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Melds</td><td>As soon as it can</td><td>As soon as it can</td><td>Holds its melds secretly until it can go out in one turn (unless in danger)</td></tr>
+<tr><td>Gets defensive when an opponent who is down has</td><td>Never</td><td>2 cards or fewer</td><td>3 cards or fewer</td></tr>
+<tr><td>Avoids discarding cards you can add to a meld</td><td>No</td><td>Only for the next player</td><td>For anyone who is down</td></tr>
+<tr><td>Remembers cards already played</td><td>No</td><td>No</td><td>Yes. It stops chasing cards that are gone</td></tr>
+<tr><td>Watches what the next player picks up</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Counts its "outs" (cards that would let it go out next turn)</td><td>No</td><td>No</td><td>Yes, when its hand is small</td></tr>
+</table>
+<h2>How strong is each level?</h2>
+<p>In 300 simulated head-to-head games each: <b>Normal beat Easy 76%</b> of the time, and <b>Hard beat Normal 71%</b> of the time. Hard's biggest edge is holding its melds: opponents get nothing to add their cards to, and it often goes out from a full hand in one turn. Watch out when a Hard CPU has lots of cards but hasn't gone down.</p>
+</template>
+
+<script>
+__CORE__
+</script>
+<script>
+__CARDS__
+</script>
+<script>
+__UI__
+</script>
+</body>
+</html>

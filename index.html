@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Mania Rummy</title>
+<!-- Font: Pixelated MS Sans Serif from 98.css — Copyright 2020 Jordan Scales, MIT License (https://github.com/jdan/98.css) -->
+<style>
+@font-face{font-family:"Pixelated MS Sans Serif";src:url(data:font/woff2;base64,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) format("woff2");font-weight:normal;font-style:normal}
+@font-face{font-family:"Pixelated MS Sans Serif";src:url(data:font/woff2;base64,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) format("woff2");font-weight:bold;font-style:normal}
+/*
+VOICE  playful nostalgia: a 1998 desktop card game, exact and tidy
+IDEA   the game is a program window filling the page, Solitaire-style
+PICTURE the green felt with cards is the whole picture; window chrome frames it
+COLOUR window grey #c0c0c0, felt #008000, title navy gradient
+TYPE   Pixelated MS Sans Serif 11px for chrome, the cards' own Arial indices
+LAYOUT  window fills the page; felt rows: piles+opponents, table melds, your hand
+*/
+:root{color-scheme:light;--face:#c0c0c0;--hi:#fff;--lt:#dfdfdf;--sh:#808080;--dk:#0a0a0a;--navy:#000080;--felt:#008000;--cw:71px;--ch:96px;--moff:22px;
+--raised:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh),inset 2px 2px var(--lt);
+--sunken:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--lt),inset 2px 2px var(--dk);
+--field:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--lt),inset 2px 2px var(--dk);
+--winb:inset -1px -1px var(--dk),inset 1px 1px var(--lt),inset -2px -2px var(--sh),inset 2px 2px var(--hi);
+--status:inset -1px -1px var(--lt),inset 1px 1px var(--sh)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#c0c0c0;color:#000;font:11px/1.25 "Pixelated MS Sans Serif","MS Sans Serif",Tahoma,Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button,select,input{font:inherit;color:inherit}
+u{text-decoration:underline}
+#desk{position:fixed;inset:0}
+#win{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--face);box-shadow:var(--winb);padding:3px}
+.tb{display:flex;align-items:center;justify-content:space-between;height:18px;padding:0 2px 0 3px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:bold;flex:none}
+.inactive>.tb,.dlg.inactive>.tb{background:linear-gradient(90deg,#808080,#b5b5b5);color:#c0c0c0}
+.tb .tt{display:flex;align-items:center;gap:3px;white-space:nowrap;overflow:hidden}
+.tb .tt img{width:16px;height:16px;image-rendering:pixelated}
+.tbb{display:flex;gap:0}
+.tbb button{width:16px;height:14px;padding:0;border:0;background:var(--face) center no-repeat;box-shadow:var(--raised);display:block}
+.tbb button:active{box-shadow:var(--sunken)}
+.b-min{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='2'%3E%3Crect width='6' height='2'/%3E%3C/svg%3E")!important;background-position:4px 8px!important}
+.b-max{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M0 0h9v9H0zM1 2v6h7V2z' fill-rule='evenodd'/%3E%3C/svg%3E")!important}
+.b-cls{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='7'%3E%3Cpath d='M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0z'/%3E%3C/svg%3E")!important}
+.menubar{display:flex;gap:0;padding:1px 0 2px;flex:none;position:relative}
+.menubar>div{padding:3px 7px;cursor:default}
+.menubar>div.open{background:var(--navy);color:#fff}
+.menu{position:absolute;z-index:60;background:var(--face);box-shadow:var(--winb);padding:2px;min-width:190px}
+.menu .mi{display:grid;grid-template-columns:16px 1fr auto;align-items:center;padding:3px 16px 3px 2px;white-space:nowrap;cursor:default}
+.menu .mi:hover,.menu .mi.hl{background:var(--navy);color:#fff}
+.menu .mi.dis{color:var(--sh);text-shadow:1px 1px #fff}
+.menu .mi.dis:hover{background:var(--navy);color:var(--sh);text-shadow:none}
+.menu .mi .k{padding-left:24px}
+.menu hr{border:0;border-top:1px solid var(--sh);border-bottom:1px solid #fff;margin:3px 1px}
+#felt{flex:1;position:relative;background:var(--felt);margin:0 0 2px;border:1px solid #000;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;padding:8px 12px 6px;overflow:hidden}
+#top{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+#piles{display:flex;gap:12px;align-items:flex-start;padding-bottom:15px}
+.pile{position:relative;width:var(--cw);height:var(--ch)}
+.pile .lab{position:absolute;left:0;right:0;top:calc(var(--ch) + 3px);text-align:center;color:#fff;white-space:nowrap}
+.slot{position:absolute;inset:0;border:1px solid #003a00;border-radius:4px;background:#006a00}
+.ring{position:absolute;left:50%;top:50%;width:52%;aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid #3ef03e;border-radius:50%}
+.go{outline:1px dotted #ff0;outline-offset:3px;cursor:pointer}
+#info{color:#fff;align-self:center;display:grid;gap:3px;padding:0 4px}
+#info b{font-size:11px}
+#info .last{display:inline-block;background:#ff0000;color:#fff;padding:2px 6px;font-weight:bold;box-shadow:var(--raised);width:max-content}
+#info .wild{display:inline-flex;align-items:center;gap:5px;background:#ffff00;color:#000;padding:2px 6px;box-shadow:var(--raised);font-weight:bold;width:max-content}
+#opps{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;flex:1}
+.opp{color:#fff;padding:3px 5px;min-width:calc(var(--cw)*1.5)}
+.opp.turn,.mehead.turn{outline:1px dotted #ff0;outline-offset:1px}
+.oname{display:flex;align-items:center;gap:5px;font-weight:bold;white-space:nowrap}
+.ava{width:32px;height:32px;image-rendering:pixelated;flex:none;display:block}
+.turn .oname span.n,.mehead.turn .n{background:var(--navy);padding:0 3px}
+.dealer{display:inline-grid;place-items:center;width:13px;height:13px;border-radius:50%;background:#fff;color:#000;font-size:9px;font-weight:bold}
+.ofan{position:relative;height:calc(var(--ch)*.5 + 2px);margin:3px 0 2px}
+.ofan img{position:absolute;top:0;width:calc(var(--cw)*.5);height:calc(var(--ch)*.5)}
+.ometa{white-space:nowrap}
+.down{background:#ffff00;color:#000;padding:0 3px;font-weight:bold;margin-left:4px}
+.down.out{background:#ff0000;color:#fff}
+#table{overflow:auto;padding:2px 2px 4px;display:flex;flex-wrap:wrap;gap:6px 22px;align-content:flex-start;align-items:flex-start;scrollbar-color:#c0c0c0 #006a00}
+#table .empty{color:#9fd49f;margin:auto;text-align:center;max-width:32em;line-height:1.5}
+.mgroup{display:flex;flex-direction:column;gap:2px}
+.mlabel{color:#fff;font-weight:bold}
+.mrow{display:flex;flex-wrap:wrap;gap:6px 10px}
+.meld{position:relative;height:var(--mh);cursor:pointer}
+.meld .card{width:var(--mw);height:var(--mh)}
+.meld .wb{width:max(9px,calc(var(--mw)*.19))}
+.meld .rep{top:calc(var(--mh)*.34)}
+.meld.target{outline:1px dotted #ff0;outline-offset:3px}
+.meld.flash{animation:flash .9s steps(2,end) 2}
+@keyframes flash{50%{filter:invert(1)}}
+.card{position:absolute;width:var(--cw);height:var(--ch)}
+.card img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
+.wb{position:absolute;right:3px;top:3px;width:max(11px,calc(var(--cw)*.19));aspect-ratio:1;background:#ffff00;border:1px solid #000;box-shadow:1px 1px 0 #000;color:#000;display:grid;place-items:center;font:bold 9px Arial,sans-serif;line-height:1}
+.rep{position:absolute;left:1px;top:calc(var(--ch)*.34);background:#ffffc8;border:1px solid #000;padding:0 1px;font:bold 10px Arial,sans-serif;white-space:nowrap;max-width:calc(var(--moff) - 2px);overflow:hidden}
+.rep.r{color:#ff0000}
+.meld .card:last-child .rep{max-width:none}
+#me{display:flex;gap:10px 16px;align-items:flex-end;flex-wrap:wrap}
+.mehead{color:#fff;display:flex;gap:8px;align-items:center;white-space:nowrap;margin-bottom:4px}
+.mehead .n{font-weight:bold}
+#handwrap{flex:1 1 360px}
+#hand{position:relative;height:calc(var(--ch) + 14px)}
+#hand .card{top:14px;transition:top .08s;cursor:pointer;touch-action:none}
+#hand .card.sel{top:2px}
+#hand .card.sel img{filter:invert(1)}
+#hand .card.new::after{content:"";position:absolute;left:3px;right:3px;bottom:-6px;height:3px;background:#ff0}
+#hand .card.ghosted{opacity:.35}
+#acts{display:grid;grid-template-columns:repeat(3,auto);gap:6px;padding-bottom:2px}
+.btn{min-width:75px;min-height:23px;padding:0 10px;background:var(--face);border:0;box-shadow:var(--raised);cursor:default}
+.btn:not(:disabled):active{box-shadow:var(--sunken);padding:2px 9px 0 11px}
+.btn:focus-visible{outline:1px dotted #000;outline-offset:-4px}
+.btn:disabled{color:var(--sh);text-shadow:1px 1px #fff}
+.btn.def{box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--dk),inset -2px -2px var(--dk),inset 2px 2px var(--hi),inset -3px -3px var(--sh),inset 3px 3px var(--lt)}
+.statusbar{display:flex;gap:2px;flex:none}
+.statusbar p{margin:0;padding:3px 4px;box-shadow:var(--status);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#msg{flex:1}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+#fx.on{pointer-events:auto;cursor:pointer}
+.fly{position:fixed;z-index:70;width:var(--cw);height:var(--ch);pointer-events:none;transition:transform .3s ease-in-out}
+.fly img{width:100%;height:100%;display:block}
+.drag{position:fixed;z-index:70;pointer-events:none;width:var(--cw);height:var(--ch)}
+.drag img{width:100%;height:100%;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.45))}
+/* dialogs */
+#layer{position:fixed;inset:0;z-index:80;display:none}
+#layer.on{display:block}
+.dlg{position:absolute;background:var(--face);box-shadow:var(--winb);padding:3px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);display:flex;flex-direction:column}
+.dlg .tb{cursor:move}
+.dlg .body{padding:12px 12px 10px;overflow:auto}
+.dlg .row{display:flex;gap:8px;justify-content:center;padding:4px 12px 10px;flex-wrap:wrap}
+.dlg p{margin:0 0 8px}
+.msgbox{display:flex;gap:14px;align-items:flex-start;max-width:360px}
+.msgbox svg{flex:none}
+fieldset{border:0;box-shadow:inset -1px -1px #fff,inset 1px 1px var(--sh),inset -2px -2px var(--sh),inset 2px 2px #fff;padding:12px 10px 8px;margin:6px 0 10px;position:relative}
+legend{background:var(--face);padding:0 3px;position:absolute;top:-6px;left:8px}
+.opt{display:flex;align-items:center;gap:6px;padding:3px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+input[type=radio],input[type=checkbox]{appearance:none;-webkit-appearance:none;width:13px;height:13px;margin:0;flex:none;background:#fff;box-shadow:var(--field)}
+input[type=radio]{border-radius:50%;box-shadow:inset -1px -1px #fff,inset 1px 1px var(--sh),inset -2px -2px var(--lt),inset 2px 2px var(--dk)}
+input[type=radio]:checked{background:radial-gradient(circle,#000 0 1.8px,#fff 2.3px)}
+input[type=checkbox]:checked{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7'%3E%3Cpath d='M6 0h1v3H6v1H5v1H4v1H3v1H2V6H1V5H0V2h1v1h1v1h1V3h1V2h1V1h1z'/%3E%3C/svg%3E") center no-repeat}
+input:focus-visible+span{outline:1px dotted #000}
+select{appearance:none;-webkit-appearance:none;height:21px;padding:2px 22px 2px 4px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='17'%3E%3Crect width='16' height='17' fill='%23c0c0c0'/%3E%3Cpath d='M0 0h15v1H1v15H0zM15 0h1v17H0v-1h15z' fill='%230a0a0a'/%3E%3Cpath d='M1 1h13v1H2v13H1z' fill='%23fff'/%3E%3Cpath d='M14 1h1v15H1v-1h13z' fill='%23808080'/%3E%3Cpath d='M4 7h7v1H4zM5 8h5v1H5zM6 9h3v1H6zM7 10h1v1H7z'/%3E%3C/svg%3E") right 2px center no-repeat;box-shadow:var(--field);border:0;border-radius:0}
+.lbl{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 0}
+.list{background:#fff;box-shadow:var(--field);padding:4px 6px;overflow:auto;height:min(320px,55dvh);user-select:text;-webkit-user-select:text}
+.list div{padding:1px 0}
+.list div.rd{font-weight:bold;margin-top:4px}
+.help{background:#fff;box-shadow:var(--field);padding:10px 14px;overflow:auto;height:min(440px,62dvh);width:min(560px,86vw);font:13px/1.5 Tahoma,Verdana,"Segoe UI",sans-serif;user-select:text;-webkit-user-select:text;-webkit-font-smoothing:auto}
+.help h2{font-size:15px;margin:10px 0 4px;color:#000080}
+.help h2:first-child{margin-top:0}
+.help p,.help ul,.help ol{margin:0 0 8px}
+.help ul,.help ol{padding-left:20px}
+.help table{border-collapse:collapse;margin:4px 0 8px}
+.help td,.help th{border:1px solid #808080;padding:2px 8px;text-align:left}
+.score{border-collapse:collapse;width:100%;background:#fff;box-shadow:var(--field)}
+.score th,.score td{padding:4px 8px;text-align:left;white-space:nowrap}
+.score th{background:var(--face);box-shadow:var(--raised);font-weight:normal}
+.score td.num{text-align:right}
+.score tr.win td{font-weight:bold}
+.score .cards{white-space:normal;max-width:230px}
+.score .cc{display:inline-flex;align-items:center;gap:1px;margin:1px 6px 1px 0;font-weight:bold;white-space:nowrap}
+.score .cc img{width:9px;height:auto;display:block}
+.score .cc.r{color:#ff0000}
+.score .cc.w{background:#ffff00;outline:1px solid #000;padding:0 1px}
+.prog{height:14px;min-width:90px;box-shadow:var(--status);padding:2px;background:#fff}
+.prog i{display:block;height:100%;background:repeating-linear-gradient(90deg,#000080 0 7px,transparent 7px 9px)}
+.backs{display:grid;grid-template-columns:repeat(5,auto);gap:10px;padding:6px;background:#fff;box-shadow:var(--field)}
+.backs img{width:60px;height:81px;display:block;cursor:pointer;outline-offset:3px}
+.backs img.on{outline:1px dotted #000}
+@media (max-width:700px){
+  #opps{flex-basis:100%;justify-content:space-between;gap:6px}
+  .opp{padding:2px 3px}
+  #rinfo{display:none}
+  #felt{padding:8px 6px 6px;gap:6px}
+  #top{gap:8px}
+  #acts{grid-template-columns:repeat(5,auto);width:100%;justify-content:space-between}
+  .btn{min-width:0;padding:0 6px;min-height:30px}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+}
+@media (pointer:coarse){.btn{min-height:34px}.menu .mi{padding-top:8px;padding-bottom:8px}}
+@media (prefers-reduced-motion:reduce){.fly{transition:none}.meld.flash{animation:none}#hand .card{transition:none}}
+
+</style>
+</head>
+<body>
+<div id="desk">
+  <div id="win">
+    <div class="tb"><div class="tt"><img class="ico" alt="">Mania Rummy</div></div>
+    <div class="menubar"><div data-menu="game"><u>G</u>ame</div><div data-menu="help"><u>H</u>elp</div></div>
+    <div id="felt">
+      <div id="top">
+        <div id="piles">
+          <div class="pile" id="stock" title="Stock"></div>
+          <div class="pile" id="discard" title="Discard pile"></div>
+          <div id="info"></div>
+        </div>
+        <div id="opps"></div>
+      </div>
+      <div id="table"></div>
+      <div id="me">
+        <div id="handwrap"><div class="mehead" id="mehead"></div><div id="hand"></div></div>
+        <div id="acts">
+          <button class="btn" id="bMeld">Meld</button>
+          <button class="btn" id="bDisc">Discard</button>
+          <button class="btn" id="bUndo">Undo</button>
+          <button class="btn" id="bSort">Sort by Suit</button>
+          <button class="btn" id="bHint">Hint</button>
+        </div>
+      </div>
+      <canvas id="fx"></canvas>
+    </div>
+    <div class="statusbar"><p id="msg">Welcome to Mania Rummy.</p><p id="rinfo"></p><p id="score">Score: 0   Time: 0</p></div>
+  </div>
+</div>
+<div id="layer"></div>
+
+<template id="helptext">
+<h2>Goal</h2>
+<p>Be the first to reach the points goal. By default that's <b>100</b> against 1 CPU, <b>200</b> against 2 CPUs and <b>300</b> against 3 CPUs. You score by going out first: you collect the value of every card left in your opponents' hands.</p>
+<p>The game lasts at most 13 rounds. If nobody has reached the goal after round 13 (Kings wild), the game ends and the highest score wins.</p>
+<h2>Wild cards change every round</h2>
+<p>Round 1: Aces are wild. Round 2: Twos. Round 3: Threes… Round 13: Kings. A wild card can stand in for any card, and a meld can hold any number of wilds. Wild cards wear a gold ★ badge. On the table, a yellow tag shows which card a wild is standing in for.</p>
+<h2>The deal</h2>
+<p>One 52-card deck. Everyone gets 7 cards. The player to the dealer's left gets an 8th card and starts: they may meld, then discard to start the discard pile. The deal moves one seat to the left each round (the dealer has a <b>D</b> badge).</p>
+<h2>Your turn</h2>
+<ol>
+<li><b>Draw</b> — click the face-down <b>stock</b>, or the top card of the <b>discard pile</b>. A wild card on the discard pile can't be picked up.</li>
+<li><b>Meld</b> (optional) — select 3 or more cards and press <b>Meld</b>. A <b>set</b> is 3 or 4 cards of the same rank. A <b>run</b> is 3 or more cards in a row of one suit. Ace is low only: A-2-3 is fine, Q-K-A is not.</li>
+<li><b>Add to melds</b> (optional) — <b>only after you have laid down at least one meld of your own</b> (a <b>DOWN</b> badge shows who has). Select one card and click any meld on the table, yours or a CPU's. A set can't go past 4 cards.</li>
+<li><b>Take a wild</b> (optional) — once you're down, if you hold the real card a wild is standing in for, select it and click that meld. Your card replaces the wild, and the wild comes to your hand.</li>
+<li><b>Discard</b> — select one card and press <b>Discard</b>, click the discard pile, drag the card onto it, or double-click it.</li>
+</ol>
+<h2>Going out</h2>
+<p>You must finish by <b>discarding your last card</b>. You can't meld or lay off your whole hand, so always keep one card to throw away. You may hold melds in your hand and lay everything down at once.</p>
+<h2>Going out early</h2>
+<p>Normally the round ends the moment someone goes out. But if someone goes out <b>before every player has had a turn</b> (for example, the first player goes out straight from the deal), <b>everyone else gets one last turn</b>, in order around the table: draw, lay down or add whatever you can, then discard. Then the round is scored. If you also get rid of every card on that last turn, you pay nothing. (You can switch this off under Game ▸ Deal New Game.)</p>
+<h2>One-card rule</h2>
+<p>If you start your turn holding a single card, you must draw from the stock. If you can add either card to a meld, do it and discard the other to go out. Otherwise you must keep the card you drew and discard the one you were holding. (You can switch this off under Game ▸ Deal New Game.)</p>
+<h2>When the stock runs out</h2>
+<p>The discard pile is shuffled once to make a new stock. If it runs out again, the round ends: whoever holds the lowest point total wins the round and collects everyone else's points. If the lowest totals tie, nobody scores.</p>
+<h2>Card values (cards left in hand)</h2>
+<p>The goal, the wild card value and the number of cards dealt can all be changed under Game ▸ Deal New Game.</p>
+<table><tr><th>Card</th><th>Points</th></tr><tr><td>Wild card (this round's rank)</td><td>50</td></tr><tr><td>Ace</td><td>1</td></tr><tr><td>2 to 10</td><td>Face value</td></tr><tr><td>Jack, Queen, King</td><td>10</td></tr></table>
+<h2>Controls</h2>
+<ul>
+<li>Click cards to select them. Drag a card to rearrange your hand, onto a meld to add it, or onto the discard pile.</li>
+<li><b>Undo</b> takes back melds, adds and swaps until you discard.</li>
+<li><b>Hint</b> shows what a Normal CPU would do in your seat.</li>
+<li>Game ▸ Game Log shows every move this game. F2 deals a new game.</li>
+</ul>
+<p style="color:#555">Based on Crazy Rummy as described on pagat.com, with points-to-win scoring.</p>
+</template>
+
+<template id="cputext">
+<h2>Every CPU, every turn</h2>
+<ol>
+<li><b>Draw.</b> Takes the top discard if it builds strongly toward a meld (a discarded wild can't be taken). Normal and Hard also take it if it lets them go out right now, or if they are down and can add it to a meld. Otherwise draws from the stock. With one card in hand, the CPU only takes the discard when it can go out with it.</li>
+<li><b>Take wilds</b> (Normal and Hard). Once down, swaps a real card for any wild on the table that it can.</li>
+<li><b>Meld.</b> Tries every way to split its hand into sets and runs, and picks the split that gets the most points out of its hand, always keeping one card to discard. It won't spend two wilds on one natural card unless it is going out or in danger.</li>
+<li><b>Add to melds.</b> Adds natural cards to any meld on the table, highest points first. Adds wild cards only when going out or in danger.</li>
+<li><b>Discard.</b> Keeps pairs and near-runs, throws high-point cards that don't fit, and never throws a wild unless it has nothing else.</li>
+</ol>
+<p><b>Going out:</b> before anything else, each CPU checks whether it can meld and lay off down to one card. If it can, it does.</p>
+<p><b>Last turn:</b> when someone goes out before everyone has played, each CPU lays down and adds everything it can, then throws away its highest-point card, wilds included.</p>
+<p><b>In danger</b> means an opponent who is down is close to going out. A CPU in danger gets rid of points fast: it melds and lays off wilds and dumps high cards.</p>
+<h2>Skill levels</h2>
+<table>
+<tr><th>Behaviour</th><th>Easy</th><th>Normal</th><th>Hard</th></tr>
+<tr><td>Random discards</td><td>30% of the time</td><td>Never</td><td>Never</td></tr>
+<tr><td>Swaps wilds off the table</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Melds</td><td>As soon as it can</td><td>As soon as it can</td><td>Holds its melds secretly until it can go out in one turn (unless in danger)</td></tr>
+<tr><td>Gets defensive when an opponent who is down has</td><td>Never</td><td>2 cards or fewer</td><td>3 cards or fewer</td></tr>
+<tr><td>Avoids discarding cards you can add to a meld</td><td>No</td><td>Only for the next player</td><td>For anyone who is down</td></tr>
+<tr><td>Remembers cards already played</td><td>No</td><td>No</td><td>Yes. It stops chasing cards that are gone</td></tr>
+<tr><td>Watches what the next player picks up</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Counts its "outs" (cards that would let it go out next turn)</td><td>No</td><td>No</td><td>Yes, when its hand is small</td></tr>
+</table>
+<h2>How strong is each level?</h2>
+<p>In 300 simulated head-to-head games each: <b>Normal beat Easy 76%</b> of the time, and <b>Hard beat Normal 71%</b> of the time. Hard's biggest edge is holding its melds: opponents get nothing to add their cards to, and it often goes out from a full hand in one turn. Watch out when a Hard CPU has lots of cards but hasn't gone down.</p>
+</template>
+
+<script>
+// ===== Mania Rummy core: rules engine + CPU players (no DOM) =====
+const MR = (() => {
+  const SUITS = ['S', 'H', 'C', 'D'];
+  const SYM = { S: '♠', H: '♥', C: '♣', D: '♦' };
+  const RT = [null, 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  const RNAME = [null, 'Aces', 'Twos', 'Threes', 'Fours', 'Fives', 'Sixes', 'Sevens', 'Eights', 'Nines', 'Tens', 'Jacks', 'Queens', 'Kings'];
+  const TARGET = { 2: 100, 3: 200, 4: 300 };
+
+  let rng = Math.random;
+  const setRng = f => { rng = f; };
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function makeDeck() { const d = []; SUITS.forEach((s, si) => { for (let r = 1; r <= 13; r++) d.push({ id: si * 13 + r - 1, rank: r, suit: s }); }); return d; }
+  const isRed = c => c.suit === 'H' || c.suit === 'D';
+  const cstr = c => RT[c.rank] + SYM[c.suit];
+  const repStr = (rep) => RT[rep.rank] + (rep.suit ? SYM[rep.suit] : '');
+  function pen(c, wr, wv) { if (c.rank === wr) return wv; if (c.rank === 1) return 1; return Math.min(10, c.rank); }
+
+  class RuleError extends Error {}
+  const fail = m => { throw new RuleError(m); };
+
+  // ---------- meld rules ----------
+  // Every way a group of cards can be read as a set or a run.
+  function interpretations(cards, wr) {
+    const res = [];
+    if (cards.length < 3) return res;
+    const nat = cards.filter(c => c.rank !== wr), wl = cards.filter(c => c.rank === wr);
+    if (!nat.length) {
+      if (cards.length <= 4) res.push({ type: 'set', rank: wr, entries: cards.slice().sort(bySuit).map(c => ({ c, rep: { rank: wr, suit: c.suit }, w: false })) });
+      return res;
+    }
+    const r0 = nat[0].rank;
+    if (cards.length <= 4 && nat.every(c => c.rank === r0)) {
+      res.push({ type: 'set', rank: r0, entries: [...nat.slice().sort(bySuit).map(c => ({ c, rep: { rank: r0, suit: c.suit }, w: false })), ...wl.map(c => ({ c, rep: { rank: r0, suit: null }, w: true }))] });
+    }
+    const s0 = nat[0].suit;
+    if (nat.every(c => c.suit === s0)) {
+      const rs = nat.map(c => c.rank).sort((a, b) => a - b);
+      if (rs.every((r, i) => i === 0 || r !== rs[i - 1])) {
+        const span = rs[rs.length - 1] - rs[0] + 1, gaps = span - rs.length;
+        if (gaps <= wl.length) {
+          const extra = wl.length - gaps;
+          for (let below = 0; below <= extra; below++) {
+            const lo = rs[0] - below, hi = rs[rs.length - 1] + (extra - below);
+            if (lo < 1 || hi > 13) continue;
+            const entries = [], wq = wl.slice();
+            for (let r = lo; r <= hi; r++) {
+              const n = nat.find(c => c.rank === r);
+              if (n) { entries.push({ c: n, rep: { rank: r, suit: s0 }, w: false }); continue; }
+              let k = wq.findIndex(w => w.suit === s0 && w.rank === r); if (k < 0) k = 0;
+              const w = wq.splice(k, 1)[0];
+              entries.push({ c: w, rep: { rank: r, suit: s0 }, w: !(w.rank === r && w.suit === s0) });
+            }
+            res.push({ type: 'run', suit: s0, lo, hi, entries });
+          }
+        }
+      }
+    }
+    return res;
+  }
+  const SUIT_ORD = { S: 0, H: 1, C: 2, D: 3 };
+  function bySuit(a, b) { return SUIT_ORD[a.suit] - SUIT_ORD[b.suit]; }
+  function describeInterp(it) {
+    if (it.type === 'set') return `Set of ${RNAME[it.rank]}: ` + it.entries.map(e => e.w ? cstr(e.c) + ' (wild)' : cstr(e.c)).join('  ');
+    return `Run ${RT[it.lo]}–${RT[it.hi]} of ${({ S: 'Spades', H: 'Hearts', C: 'Clubs', D: 'Diamonds' })[it.suit]}: ` + it.entries.map(e => e.w ? `${cstr(e.c)} as ${repStr(e.rep)}` : cstr(e.c)).join('  ');
+  }
+  function meldStr(m) { return m.entries.map(e => e.w ? `${cstr(e.c)}(=${repStr(e.rep)})` : cstr(e.c)).join(' '); }
+
+  // Ways a single card can be added to a meld on the table.
+  function layoffOptions(m, c, wr) {
+    const out = [];
+    if (m.type === 'set') {
+      if (m.entries.length >= 4) return out;
+      if (c.rank === wr) out.push({ pos: 'set', rep: { rank: m.rank, suit: m.rank === wr ? c.suit : null }, w: m.rank !== wr });
+      else if (c.rank === m.rank && !m.entries.some(e => !e.w && e.c.suit === c.suit)) out.push({ pos: 'set', rep: { rank: c.rank, suit: c.suit }, w: false });
+    } else {
+      const own = r => c.rank === r && c.suit === m.suit;
+      if (c.rank === wr) {
+        if (m.lo > 1) out.push({ pos: 'lo', rep: { rank: m.lo - 1, suit: m.suit }, w: !own(m.lo - 1) });
+        if (m.hi < 13) out.push({ pos: 'hi', rep: { rank: m.hi + 1, suit: m.suit }, w: !own(m.hi + 1) });
+      } else if (c.suit === m.suit) {
+        if (c.rank === m.lo - 1) out.push({ pos: 'lo', rep: { rank: c.rank, suit: c.suit }, w: false });
+        if (c.rank === m.hi + 1) out.push({ pos: 'hi', rep: { rank: c.rank, suit: c.suit }, w: false });
+      }
+    }
+    return out;
+  }
+  // Entries holding a wild that this natural card may replace.
+  function swapOptions(m, c, wr) {
+    if (c.rank === wr) return [];
+    const out = [];
+    m.entries.forEach((e, i) => {
+      if (!e.w) return;
+      if (m.type === 'run') { if (e.rep.rank === c.rank && e.rep.suit === c.suit) out.push(i); }
+      else if (c.rank === m.rank && !m.entries.some(x => !x.w && x.c.suit === c.suit)) out.push(i);
+    });
+    return m.type === 'set' ? out.slice(0, 1) : out;
+  }
+  function applyLayoff(m, c, o) {
+    const e = { c, rep: o.rep, w: o.w };
+    if (m.type === 'set') { m.entries.push(e); sortSet(m); }
+    else if (o.pos === 'lo') { m.entries.unshift(e); m.lo--; }
+    else { m.entries.push(e); m.hi++; }
+  }
+  function sortSet(m) { m.entries.sort((a, b) => (a.w - b.w) || bySuit(a.c, b.c)); }
+
+  // ---------- game state ----------
+  function newGame(o) {
+    const n = o.nCpu + 1, NAMES = ['You', 'Mike', 'Dorine', 'Cathy'];
+    return {
+      opts: o, n, target: TARGET[n],
+      players: Array.from({ length: n }, (_, i) => ({ name: NAMES[i], cpu: i > 0, hand: [], melded: false, score: 0, pickups: [], wins: 0 })),
+      round: 0, dealer: Math.floor(rng() * n), melds: [], stock: [], discard: [], turn: 0, phase: 'idle', history: [], log: [], meldSeq: 0, undo: []
+    };
+  }
+  const nm = (G, i) => G.players[i].name;
+  const vb = (i, base, s) => i === 0 ? base : (s || base + 's');
+  function log(G, t) { G.log.push(t); if (G.log.length > 400) G.log.shift(); G.last = t; }
+
+  function startRound(G) {
+    G.round++; G.wildRank = ((G.round - 1) % 13) + 1;
+    if (G.round > 1) G.dealer = (G.dealer + 1) % G.n;
+    const deck = shuffle(makeDeck());
+    G.players.forEach(p => { p.hand = []; p.melded = false; p.pickups = []; });
+    G.melds = []; G.discard = []; G.undo = []; G.result = null;
+    const first = (G.dealer + 1) % G.n;
+    for (let k = 0; k < G.opts.deal; k++) for (let j = 0; j < G.n; j++) G.players[(first + j) % G.n].hand.push(deck.pop());
+    G.players[first].hand.push(deck.pop());
+    G.stock = deck; G.turn = first; G.phase = 'play'; G.mustDiscard = null; G.drawnId = null; G.reshuffled = 0; G.turnCount = 0; G.lastLap = false; G.outPlayer = null; G.lapLeft = 0; G.lapShown = false;
+    log(G, `— Round ${G.round}: ${RNAME[G.wildRank]} are wild. ${nm(G, G.dealer)} ${vb(G.dealer, 'deal')}; ${nm(G, first)} ${vb(first, 'start')} with 8 cards.`);
+  }
+  function chk(G, i, phase) {
+    if (G.turn !== i) fail("It isn't your turn.");
+    if (G.phase !== phase) fail(phase === 'draw' ? 'You have already drawn a card this turn.' : 'Draw a card first — from the stock or the discard pile.');
+  }
+  const oneCardActive = (G, i) => G.opts.oneCard && G.players[i].hand.length === 1;
+  const topIsWild = G => G.discard.length > 0 && G.discard[G.discard.length - 1].rank === G.wildRank;
+  function canTakeDiscard(G, i) { return G.phase === 'draw' && G.turn === i && G.discard.length > 0 && !topIsWild(G) && !oneCardActive(G, i); }
+
+  // Stock runs out: reshuffle the discard pile (allowed opts.reshuffles times per round), otherwise the round ends.
+  function stockOut(G) {
+    const stuck = G.turnCount >= 50 * G.n;
+    if (G.stock.length && !stuck) return false;
+    if (stuck) log(G, 'This round has gone on too long, so it ends now.');
+    else if (G.reshuffled < G.opts.reshuffles && G.discard.length >= 2) {
+      const top = G.discard.pop(); G.stock = shuffle(G.discard); G.discard = [top]; G.reshuffled++;
+      log(G, 'The stock ran out, so the discard pile was shuffled into a new stock.');
+      return false;
+    }
+    if (G.lastLap) { log(G, 'The stock is empty, so the last turns end here.'); endRound(G, G.outPlayer); return true; }
+    if (!stuck) log(G, 'The stock is empty, so the round ends. Lowest hand wins it.');
+    const tot = G.players.map(p => p.hand.reduce((s, c) => s + pen(c, G.wildRank, G.opts.wildValue), 0));
+    const lo = Math.min(...tot), who = tot.map((t, j) => t === lo ? j : -1).filter(j => j >= 0);
+    endRound(G, who.length === 1 ? who[0] : null, true);
+    return true;
+  }
+  function drawStock(G, i) {
+    chk(G, i, 'draw');
+    if (!G.stock.length) fail('The stock is empty.');
+    const p = G.players[i], c = G.stock.pop();
+    G.mustDiscard = oneCardActive(G, i) ? p.hand[0].id : null;
+    p.hand.push(c); G.phase = 'play'; G.drawnId = c.id;
+    log(G, `${nm(G, i)} ${vb(i, 'draw')} from the stock.`);
+    return c;
+  }
+  function drawDiscard(G, i) {
+    chk(G, i, 'draw');
+    if (!G.discard.length) fail('The discard pile is empty.');
+    if (topIsWild(G)) fail(`The ${cstr(G.discard[G.discard.length - 1])} is a wild card. A discarded wild can't be picked up, so draw from the stock.`);
+    if (oneCardActive(G, i)) fail('One-card rule: with one card in hand you must draw from the stock.');
+    const p = G.players[i], c = G.discard.pop();
+    p.hand.push(c); p.pickups.push(c); G.phase = 'play'; G.mustDiscard = null; G.drawnId = c.id;
+    log(G, `${nm(G, i)} ${vb(i, 'take')} the ${cstr(c)} from the discard pile.`);
+    return c;
+  }
+  function snapshot(G) { G.undo.push(JSON.stringify({ hands: G.players.map(p => p.hand), melded: G.players.map(p => p.melded), melds: G.melds, mustDiscard: G.mustDiscard, meldSeq: G.meldSeq, logN: G.log.length })); }
+  function undo(G) {
+    if (!G.undo.length) return false;
+    const s = JSON.parse(G.undo.pop());
+    G.players.forEach((p, i) => { p.hand = s.hands[i]; p.melded = s.melded[i]; });
+    G.melds = s.melds; G.mustDiscard = s.mustDiscard; G.meldSeq = s.meldSeq; G.log.length = s.logN; G.last = G.log[G.log.length - 1];
+    return true;
+  }
+  function handCards(p, ids) { return ids.map(id => p.hand.find(c => c.id === id) || fail('That card is not in your hand.')); }
+
+  function meld(G, i, ids, k = 0) {
+    chk(G, i, 'play'); const p = G.players[i];
+    const cards = handCards(p, ids);
+    if (cards.length < 3) fail('A meld needs at least 3 cards.');
+    if (p.hand.length - cards.length < 1) fail('You must keep one card to discard — you can only go out by discarding your last card.');
+    const its = interpretations(cards, G.wildRank);
+    if (!its.length) fail('Those cards are not a valid meld. A set is 3–4 cards of one rank; a run is 3+ cards in a row of one suit (Ace is low only).');
+    snapshot(G);
+    const m = { id: ++G.meldSeq, owner: i, ...its[Math.min(k, its.length - 1)] };
+    G.melds.push(m);
+    p.hand = p.hand.filter(c => !ids.includes(c.id)); p.melded = true;
+    log(G, `${nm(G, i)} ${vb(i, 'meld')} ${meldStr(m)}.`);
+    return m;
+  }
+  function layoff(G, i, cardId, meldId, pos) {
+    chk(G, i, 'play'); const p = G.players[i];
+    if (!p.melded) fail('You must lay down a meld of your own before you can add cards to any meld on the table.');
+    const [c] = handCards(p, [cardId]);
+    if (p.hand.length < 2) fail('You must keep one card to discard.');
+    const m = G.melds.find(x => x.id === meldId) || fail('No such meld.');
+    const opts = layoffOptions(m, c, G.wildRank);
+    const o = opts.find(x => x.pos === pos) || (pos == null ? opts[0] : null);
+    if (!o) fail(`The ${cstr(c)} does not fit on that meld.`);
+    snapshot(G);
+    applyLayoff(m, c, o);
+    p.hand = p.hand.filter(x => x.id !== cardId); G.mustDiscard = null;
+    const whose = m.owner === i ? (i === 0 ? 'your' : 'their') : m.owner === 0 ? 'your' : nm(G, m.owner) + "'s";
+    log(G, `${nm(G, i)} ${vb(i, 'add')} ${cstr(c)}${o.w ? ' (as ' + repStr(o.rep) + ')' : ''} to ${whose} meld.`);
+  }
+  function swap(G, i, cardId, meldId, entry) {
+    chk(G, i, 'play'); const p = G.players[i];
+    if (!p.melded) fail('You must lay down a meld of your own before you can take a wild card from the table.');
+    if (G.mustDiscard != null && p.hand.length === 2) fail('One-card rule: you may only add a card to a meld or discard.');
+    const [c] = handCards(p, [cardId]);
+    const m = G.melds.find(x => x.id === meldId) || fail('No such meld.');
+    const so = swapOptions(m, c, G.wildRank);
+    const k = so.includes(entry) ? entry : so[0];
+    if (k == null) fail(`The ${cstr(c)} cannot replace a wild card in that meld.`);
+    snapshot(G);
+    const e = m.entries[k], wild = e.c;
+    e.c = c; e.rep = { rank: c.rank, suit: c.suit }; e.w = false;
+    if (m.type === 'set') sortSet(m);
+    p.hand = p.hand.filter(x => x.id !== cardId); p.hand.push(wild);
+    log(G, `${nm(G, i)} ${vb(i, 'swap')} the ${cstr(c)} for the wild ${cstr(wild)}.`);
+    return wild;
+  }
+  function discard(G, i, cardId) {
+    chk(G, i, 'play'); const p = G.players[i];
+    const [c] = handCards(p, [cardId]);
+    if (G.mustDiscard != null && p.hand.length === 2 && cardId !== G.mustDiscard) fail('One-card rule: since you did not go out, keep the card you drew and discard the card you were holding.');
+    p.hand = p.hand.filter(x => x.id !== cardId); G.discard.push(c); G.undo = [];
+    log(G, `${nm(G, i)} ${vb(i, 'discard')} the ${cstr(c)}.`);
+    if (G.lastLap) {
+      // someone already went out: this was a last turn
+      G.lapLeft--;
+      if (!p.hand.length) log(G, `${nm(G, i)} ${vb(i, 'get')} rid of every card too.`);
+      if (G.lapLeft <= 0) { endRound(G, G.outPlayer); return; }
+    } else if (!p.hand.length) {
+      // only someone going out before everyone has had a turn triggers last turns
+      if (!G.opts.lastTurn || G.turnCount >= G.n) { endRound(G, i); return; }
+      G.lastLap = true; G.outPlayer = i; G.lapLeft = G.n - 1;
+      log(G, `${nm(G, i)} ${vb(i, 'go', 'goes')} out before everyone has had a turn! Everyone else gets one last turn.`);
+    }
+    G.turn = (i + 1) % G.n; G.phase = 'draw'; G.mustDiscard = null; G.drawnId = null; G.turnCount++;
+    stockOut(G);
+  }
+  function endRound(G, w, blocked) {
+    const wv = G.opts.wildValue;
+    const hands = G.players.map(p => ({ cards: p.hand.slice(), pts: p.hand.reduce((s, c) => s + pen(c, G.wildRank, wv), 0) }));
+    const points = w == null ? 0 : hands.reduce((s, h, j) => s + (j === w ? 0 : h.pts), 0);
+    if (w != null) { G.players[w].score += points; G.players[w].wins++; log(G, `${nm(G, w)} ${blocked ? vb(w, 'have', 'has') + ' the lowest hand' : vb(w, 'go', 'goes') + ' out'} and ${vb(w, 'score')} ${points} points.`); }
+    else if (blocked) log(G, 'Tied for the lowest hand — nobody scores this round.');
+    G.result = { round: G.round, wildRank: G.wildRank, winner: w, hands, points, blocked: !!blocked };
+    G.history.push({ round: G.round, wildRank: G.wildRank, winner: w, points, blocked: !!blocked });
+    G.phase = 'roundover';
+    if (w != null && G.players[w].score >= G.target) { G.phase = 'gameover'; G.champion = w; G.champions = [w]; G.endReason = 'target'; }
+    else if (G.round >= 13) {
+      const top = Math.max(...G.players.map(p => p.score));
+      G.champions = G.players.map((p, j) => p.score === top ? j : -1).filter(j => j >= 0);
+      G.champion = G.champions.length === 1 ? G.champions[0] : null;
+      G.phase = 'gameover'; G.endReason = 'kings';
+      log(G, G.champion != null ? `That was the Kings round, so the game is over. ${nm(G, G.champion)} ${vb(G.champion, 'win')} with the highest score.` : 'That was the Kings round, so the game is over. It ends in a tie.');
+    }
+  }
+
+  // ---------- CPU ----------
+  // What each skill level does. Tweak these to change how the CPUs play.
+  const PROFILES = {
+    easy:   { randDiscard: 0.3, live: false, dangerLim: 0, feedAny: 0, feedNext: 0, pickupFeed: 0, swap: false, drawTh: 16, takeLayoff: false, takeOut: false, outs: 0, outsMax: 0, meldWild: -12, alpha: 0.7, alphaD: 1.6 },
+    normal: { randDiscard: 0,   live: false, dangerLim: 2, feedAny: 0, feedNext: 12, pickupFeed: 0, swap: true, drawTh: 9, takeLayoff: true, takeOut: true, outs: 0, outsMax: 0, meldWild: -12, alpha: 0.7, alphaD: 1.6 },
+    hard:   { randDiscard: 0,   live: true,  dangerLim: 3, feedAny: 22, feedNext: 0, pickupFeed: 7, swap: true, drawTh: 7, takeLayoff: true, takeOut: true, outs: 4, outsMax: 5, meldWild: -12, alpha: 0.7, alphaD: 1.6, hold: true }
+  };
+  const prof = G => ({ ...PROFILES[G.opts.level], ...(G.opts.tune || {}) });
+  // Best way to meld a hand. wildW = value of putting a wild into a meld (negative = reluctant).
+  function meldSearch(hand, wr, wv, wildW, keepOne) {
+    const nat = [], wild = [];
+    hand.forEach(c => (c.rank === wr ? wild : nat).push(c));
+    const n = nat.length, W = wild.length;
+    const nv = nat.map(c => 10 + pen(c, wr, wv));
+    const byLow = Array.from({ length: n }, () => []);
+    const add = (mask, u, type) => { if (mask) byLow[31 - Math.clz32(mask & -mask)].push({ mask, u, type }); };
+    const groups = (key) => { const g = {}; nat.forEach((c, i) => (g[c[key]] = g[c[key]] || []).push(i)); return Object.values(g); };
+    for (const g of groups('rank')) {
+      for (let sub = 1; sub < (1 << g.length); sub++) {
+        let mask = 0, s = 0; g.forEach((ix, j) => { if (sub >> j & 1) { mask |= 1 << ix; s++; } });
+        for (let u = Math.max(0, 3 - s); u <= Math.min(W, 4 - s); u++) add(mask, u, 'set');
+      }
+    }
+    for (const g0 of groups('suit')) {
+      const g = g0.slice().sort((a, b) => nat[a].rank - nat[b].rank);
+      for (let sub = 1; sub < (1 << g.length); sub++) {
+        let mask = 0, cnt = 0, lo = 99, hi = 0;
+        g.forEach((ix, j) => { if (sub >> j & 1) { mask |= 1 << ix; cnt++; lo = Math.min(lo, nat[ix].rank); hi = Math.max(hi, nat[ix].rank); } });
+        const span = hi - lo + 1, gaps = span - cnt; if (gaps > W) continue;
+        for (let u = gaps + Math.max(0, 3 - span); u <= W && cnt + u <= 13; u++) add(mask, u, 'run');
+      }
+    }
+    const mval = m => { let v = 0; for (let i = 0; i < n; i++) if (m >> i & 1) v += nv[i]; return v; };
+    const memo = new Map();
+    function best(mask, w, kept) {
+      const key = (mask * 8 + w) * 2 + (kept ? 1 : 0);
+      if (memo.has(key)) return memo.get(key);
+      let res;
+      if (mask === 0) {
+        let use = 0;
+        if (w >= 3 && wildW > 0) { use = Math.min(4, w); if (keepOne && !kept && use === w) use = w - 1 >= 3 ? w - 1 : 0; }
+        res = (keepOne && !kept && w - use === 0) ? { v: -1e9, picks: [] } : { v: use * wildW, picks: use ? [{ mask: 0, u: use, type: 'set' }] : [] };
+      } else {
+        const i = 31 - Math.clz32(mask & -mask);
+        const r0 = best(mask & ~(1 << i), w, true);
+        res = { v: r0.v, picks: r0.picks };
+        for (const c of byLow[i]) {
+          if ((c.mask & mask) !== c.mask || c.u > w) continue;
+          const r = best(mask & ~c.mask, w - c.u, kept);
+          const v = r.v + mval(c.mask) + c.u * wildW;
+          if (v > res.v) res = { v, picks: [c, ...r.picks] };
+        }
+      }
+      memo.set(key, res); return res;
+    }
+    const r = best((1 << n) - 1, W, false);
+    const wq = wild.slice(), out = [], used = new Set();
+    for (const pk of r.picks) {
+      const cards = nat.filter((_, i) => pk.mask >> i & 1).concat(wq.splice(0, pk.u));
+      const its = interpretations(cards, wr);
+      let k = its.findIndex(t => t.type === pk.type);
+      if (pk.type === 'run') { let bestRoom = -1; its.forEach((t, j) => { if (t.type === 'run') { const room = Math.min(t.lo - 1, 13 - t.hi); if (room > bestRoom) { bestRoom = room; k = j; } } }); }
+      if (k < 0) k = 0;
+      cards.forEach(c => used.add(c.id));
+      out.push({ cards, k, natural: pk.mask !== 0 });
+    }
+    return { v: r.v, groups: out, used };
+  }
+
+  function visibleIds(G) { const s = new Set(); G.melds.forEach(m => m.entries.forEach(e => s.add(e.c.id))); G.discard.forEach(c => s.add(c.id)); return s; }
+  function synergy(cards, wr, live) {
+    const nat = cards.filter(c => c.rank !== wr); let s = 0;
+    const lv = (r, su) => { if (!live || r < 1 || r > 13) return r >= 1 && r <= 13 ? 1 : 0; return live(r, su) ? 1 : 0.25; };
+    for (let a = 0; a < nat.length; a++) for (let b = a + 1; b < nat.length; b++) {
+      const x = nat[a], y = nat[b];
+      if (x.rank === y.rank) {
+        let f = 1; if (live) { const others = SUITS.filter(su => su !== x.suit && su !== y.suit); f = others.some(su => live(x.rank, su)) ? 1 : 0.25; }
+        s += 6 * f;
+      } else if (x.suit === y.suit) {
+        const lo = Math.min(x.rank, y.rank), hi = Math.max(x.rank, y.rank), d = hi - lo;
+        if (d === 1) s += 5 * Math.max(lv(lo - 1, x.suit), lv(hi + 1, x.suit));
+        else if (d === 2) s += 3 * lv(lo + 1, x.suit);
+      }
+    }
+    return s + (cards.length - nat.length) * 10;
+  }
+  function potential(cards, G, live) {
+    const wr = G.wildRank, r = meldSearch(cards, wr, G.opts.wildValue, -4, false);
+    return r.v + synergy(cards.filter(c => !r.used.has(c.id)), wr, live);
+  }
+  function liveFn(G, i) {
+    if (!prof(G).live) return null;
+    const seen = visibleIds(G); G.players[i].hand.forEach(c => seen.add(c.id));
+    return (r, su) => !seen.has(SUITS.indexOf(su) * 13 + r - 1);
+  }
+  function danger(G, i) {
+    if (G.lastLap) return true;
+    const lim = prof(G).dangerLim;
+    return G.players.some((q, j) => j !== i && q.melded && q.hand.length <= lim);
+  }
+  function feedPenalty(G, i, c) {
+    const P = prof(G), wr = G.wildRank, nxt = (i + 1) % G.n;
+    let f = 0;
+    if (G.melds.some(m => layoffOptions(m, c, wr).length)) {
+      if (P.feedAny && G.players.some((q, j) => j !== i && q.melded)) f += P.feedAny;
+      else if (P.feedNext && G.players[nxt].melded) f += P.feedNext;
+    }
+    if (P.pickupFeed) for (const pc of G.players[nxt].pickups) {
+      if (pc.rank === c.rank) f += P.pickupFeed;
+      else if (pc.suit === c.suit && Math.abs(pc.rank - c.rank) <= 2) f += P.pickupFeed * 0.7;
+    }
+    return f;
+  }
+  function chooseDiscard(G, i) {
+    const p = G.players[i], wr = G.wildRank, wv = G.opts.wildValue;
+    if (G.mustDiscard != null && p.hand.length === 2) return G.mustDiscard;
+    if (G.lastLap) return p.hand.slice().sort((a, b) => pen(b, wr, wv) - pen(a, wr, wv))[0].id;
+    const nonWild = p.hand.filter(c => c.rank !== wr);
+    const cands = nonWild.length ? nonWild : p.hand;
+    if (rng() < prof(G).randDiscard) return cands[Math.floor(rng() * cands.length)].id;
+    const P0 = prof(G), alpha = danger(G, i) ? P0.alphaD : P0.alpha, live = liveFn(G, i);
+    let best = null, bs = -1e9;
+    const P = prof(G), useOuts = P.outs && p.hand.length <= P.outsMax + 1;
+    for (const c of cands) {
+      const rest = p.hand.filter(x => x !== c);
+      let s = potential(rest, G, live) - alpha * rest.reduce((t, x) => t + pen(x, wr, wv), 0) - feedPenalty(G, i, c);
+      if (useOuts) s += P.outs * countOuts(G, i, rest);
+      if (s > bs || (s === bs && pen(c, wr, wv) > pen(best, wr, wv))) { bs = s; best = c; }
+    }
+    return best.id;
+  }
+  function chooseDraw(G, i) {
+    if (!canTakeDiscard(G, i)) return 'stock';
+    const p = G.players[i], d = G.discard[G.discard.length - 1], P = prof(G), wr = G.wildRank;
+    if (G.lastLap) return leftover(G, i, [...p.hand, d]) - leftover(G, i, p.hand) <= 4 ? 'discard' : 'stock';
+    if (p.hand.length === 1) return p.melded && G.melds.some(m => layoffOptions(m, d, wr).length || layoffOptions(m, p.hand[0], wr).length) ? 'discard' : 'stock';
+    if (P.takeOut && canGoOutWith([...p.hand, d], p.melded, G.melds, wr, G.opts.wildValue)) return 'discard';
+    if (p.melded && P.takeLayoff && G.melds.some(m => layoffOptions(m, d, wr).length)) return 'discard';
+    const live = liveFn(G, i);
+    const gain = potential([...p.hand, d], G, live) - potential(p.hand, G, live);
+    return gain >= P.drawTh ? 'discard' : 'stock';
+  }
+  // Points this hand would still hold after one all-out turn (meld, lay off everything, throw the highest card).
+  function leftover(G, i, hand) {
+    const wr = G.wildRank, wv = G.opts.wildValue;
+    let h = hand.slice(), melded = G.players[i].melded;
+    const melds = G.melds.map(m => ({ ...m, entries: m.entries.slice() }));
+    if (h.length >= 4) {
+      const ms = meldSearch(h, wr, wv, 35, true);
+      for (const g of ms.groups) { const it = interpretations(g.cards, wr)[g.k]; melds.push({ ...it, entries: it.entries.slice() }); h = h.filter(c => !g.cards.includes(c)); melded = true; }
+    }
+    if (melded) {
+      let changed = true;
+      while (changed && h.length > 1) {
+        changed = false;
+        const order = h.slice().sort((a, b) => pen(b, wr, wv) - pen(a, wr, wv));
+        outer: for (const c of order) for (const m of melds) { const o = layoffOptions(m, c, wr); if (o.length) { applyLayoff(m, c, o[0]); h = h.filter(x => x !== c); changed = true; break outer; } }
+      }
+    }
+    h.sort((a, b) => pen(b, wr, wv) - pen(a, wr, wv)); h.shift();
+    return h.reduce((t, c) => t + pen(c, wr, wv), 0);
+  }
+  // Can this hand go out this turn? (meld + lay off down to one card, then discard it)
+  function canGoOutWith(hand, melded, tableMelds, wr, wv) {
+    hand = hand.slice();
+    const melds = tableMelds.map(m => ({ ...m, entries: m.entries.slice() }));
+    if (hand.length >= 4) {
+      const ms = meldSearch(hand, wr, wv, 35, true);
+      for (const g of ms.groups) { const it = interpretations(g.cards, wr)[g.k]; melds.push({ ...it, entries: it.entries.slice() }); hand = hand.filter(c => !g.cards.includes(c)); melded = true; }
+    }
+    if (!melded) return hand.length === 1;
+    let changed = true;
+    while (changed && hand.length > 1) {
+      changed = false;
+      const order = hand.slice().sort((a, b) => (a.rank === wr) - (b.rank === wr));
+      outer: for (const c of order) for (const m of melds) {
+        const o = layoffOptions(m, c, wr);
+        if (o.length) { applyLayoff(m, c, o[0]); hand = hand.filter(x => x !== c); changed = true; break outer; }
+      }
+    }
+    return hand.length === 1;
+  }
+  const canGoOut = (G, i) => canGoOutWith(G.players[i].hand, G.players[i].melded, G.melds, G.wildRank, G.opts.wildValue);
+  // How many unseen cards would let this hand go out on the next turn.
+  function countOuts(G, i, rest) {
+    const seen = visibleIds(G); G.players[i].hand.forEach(c => seen.add(c.id));
+    let outs = 0;
+    for (const u of makeDeck()) if (!seen.has(u.id) && canGoOutWith([...rest, u], G.players[i].melded, G.melds, G.wildRank, G.opts.wildValue)) outs++;
+    return outs;
+  }
+  // One step of a CPU (or hint) turn after drawing.
+  function nextAction(G, i, level) {
+    const lvSave = G.opts.level; if (level) G.opts.level = level;
+    try {
+      const p = G.players[i], wr = G.wildRank;
+      const locked = G.mustDiscard != null && p.hand.length === 2;
+      if (p.melded && !locked && prof(G).swap) {
+        for (const c of p.hand) for (const m of G.melds) { const so = swapOptions(m, c, wr); if (so.length) return { type: 'swap', cardId: c.id, meldId: m.id, entry: so[0], why: 'grab a wild card' }; }
+      }
+      const out = canGoOut(G, i), dump = out || danger(G, i);
+      const hold = prof(G).hold && !dump && !p.melded;
+      if (p.hand.length >= 4 && !hold) {
+        const ms = meldSearch(p.hand, wr, G.opts.wildValue, dump ? 35 : prof(G).meldWild, true);
+        const g = ms.groups.find(x => x.natural || dump);
+        if (g) return { type: 'meld', cardIds: g.cards.map(c => c.id), k: g.k, why: out ? 'going out' : 'meld' };
+      }
+      if (p.melded && p.hand.length > 1) {
+        const order = p.hand.filter(c => c.rank !== wr).sort((a, b) => pen(b, wr, 25) - pen(a, wr, 25));
+        if (dump) order.push(...p.hand.filter(c => c.rank === wr));
+        for (const c of order) for (const m of G.melds) {
+          const o = layoffOptions(m, c, wr);
+          if (o.length) return { type: 'layoff', cardId: c.id, meldId: m.id, pos: o[o.length - 1].pos };
+        }
+      }
+      return { type: 'discard', cardId: chooseDiscard(G, i) };
+    } finally { G.opts.level = lvSave; }
+  }
+  function apply(G, i, a) {
+    if (a.type === 'meld') return meld(G, i, a.cardIds, a.k);
+    if (a.type === 'layoff') return layoff(G, i, a.cardId, a.meldId, a.pos);
+    if (a.type === 'swap') return swap(G, i, a.cardId, a.meldId, a.entry);
+    if (a.type === 'discard') return discard(G, i, a.cardId);
+  }
+
+  return {
+    SUITS, SYM, RT, RNAME, TARGET, PROFILES, RuleError, setRng, shuffle, makeDeck, isRed, cstr, repStr, pen,
+    interpretations, describeInterp, meldStr, layoffOptions, swapOptions,
+    newGame, startRound, canTakeDiscard, topIsWild, drawStock, drawDiscard, meld, layoff, swap, discard, undo, endRound,
+    meldSearch, chooseDraw, chooseDiscard, nextAction, apply, canGoOut, countOuts, oneCardActive
+  };
+})();
+
+
+</script>
+<script>
+// ===== Card art: original pixel-art cards, drawn pixel by pixel at 71x96 in the 16-colour Windows palette =====
+const ART = (() => {
+  const W = 71, H = 96, SC = 4;
+  const PAL = { k: '#000000', w: '#ffffff', r: '#ff0000', y: '#ffff00', b: '#0000ff', n: '#000080', m: '#800000', g: '#808080', s: '#c0c0c0', t: '#008080', o: '#808000', G: '#008000', L: '#00ff00', c: '#00ffff', p: '#ff00ff', P: '#800080' };
+  const WIN16 = Object.values(PAL).map(h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16), h]);
+
+  class Buf {
+    constructor(w, h, fill = null) { this.w = w; this.h = h; this.d = new Array(w * h).fill(fill); }
+    set(x, y, c) { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < this.w && y < this.h) this.d[y * this.w + x] = c; }
+    get(x, y) { return (x >= 0 && y >= 0 && x < this.w && y < this.h) ? this.d[y * this.w + x] : null; }
+    rect(x0, y0, x1, y1, c) { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) this.set(x, y, c); }
+    hl(x0, x1, y, c) { for (let x = x0; x <= x1; x++) this.set(x, y, c); }
+    vl(x, y0, y1, c) { for (let y = y0; y <= y1; y++) this.set(x, y, c); }
+    box(x0, y0, x1, y1, c) { this.hl(x0, x1, y0, c); this.hl(x0, x1, y1, c); this.vl(x0, y0, y1, c); this.vl(x1, y0, y1, c); }
+    line(x0, y0, x1, y1, c) {
+      let dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1, dy = -Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1, e = dx + dy;
+      for (;;) { this.set(x0, y0, c); if (x0 === x1 && y0 === y1) break; const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } }
+    }
+    // fill a mask (Set of "x,y") with an optional 1px outline on its inside edge
+    paint(mask, fill, stroke) {
+      for (const k of mask) {
+        const [x, y] = k.split(',').map(Number);
+        const edge = !mask.has((x - 1) + ',' + y) || !mask.has((x + 1) + ',' + y) || !mask.has(x + ',' + (y - 1)) || !mask.has(x + ',' + (y + 1));
+        if (stroke && edge) this.set(x, y, stroke); else if (fill) this.set(x, y, fill);
+      }
+    }
+    sprite(rows, x, y, color, rot) {
+      const h = rows.length, w = rows[0].length;
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+        const ch = rot ? rows[h - 1 - j][w - 1 - i] : rows[j][i];
+        if (ch === '.') continue;
+        this.set(x + i, y + j, ch === '#' ? color : ch);
+      }
+    }
+    blit(src, x, y, rot) {
+      for (let j = 0; j < src.h; j++) for (let i = 0; i < src.w; i++) {
+        const c = rot ? src.get(src.w - 1 - i, src.h - 1 - j) : src.get(i, j);
+        if (c != null) this.set(x + i, y + j, c);
+      }
+    }
+  }
+  // ----- masks -----
+  const M = () => new Set();
+  function ellM(m, cx, cy, rx, ry) { for (let y = -ry; y <= ry; y++) { const hw = Math.round(rx * Math.sqrt(Math.max(0, 1 - (y / (ry + .5)) ** 2))); for (let x = -hw; x <= hw; x++) m.add((cx + x) + ',' + (cy + y)); } return m; }
+  function polyM(m, pts) {
+    const ys = pts.map(p => p[1]), y0 = Math.floor(Math.min(...ys)), y1 = Math.ceil(Math.max(...ys));
+    for (let y = y0; y <= y1; y++) {
+      const yc = y + .001, xs = [];
+      for (let i = 0; i < pts.length; i++) {
+        const [ax, ay] = pts[i], [bx, by] = pts[(i + 1) % pts.length];
+        if ((ay <= yc && by > yc) || (by <= yc && ay > yc)) xs.push(ax + (yc - ay) * (bx - ax) / (by - ay));
+      }
+      xs.sort((a, b) => a - b);
+      for (let k = 0; k + 1 < xs.length; k += 2) for (let x = Math.round(xs[k]); x <= Math.round(xs[k + 1]); x++) m.add(x + ',' + y);
+    }
+    return m;
+  }
+
+  // ----- suit pips: hand-drawn bitmaps -----
+  const PIP_S = { // index size, 9 wide
+    H: ['.##...##.', '####.####', '#########', '#########', '.#######.', '..#####..', '...###...', '....#....'],
+    D: ['....#....', '...###...', '...###...', '..#####..', '.#######.', '..#####..', '...###...', '...###...', '....#....'],
+    S: ['....#....', '...###...', '..#####..', '.#######.', '#########', '#########', '.##.#.##.', '....#....', '...###...'],
+    C: ['...###...', '..#####..', '..#####..', '.##.#.##.', '#########', '#########', '.##.#.##.', '....#....', '...###...']
+  };
+  const PIP_M = { // card body size, 11 wide
+    H: ['.###...###.', '#####.#####', '###########', '###########', '###########', '.#########.', '..#######..', '...#####...', '....###....', '.....#.....'],
+    D: ['.....#.....', '....###....', '....###....', '...#####...', '..#######..', '.#########.', '..#######..', '...#####...', '....###....', '....###....', '.....#.....'],
+    S: ['.....#.....', '....###....', '...#####...', '..#######..', '.#########.', '###########', '###########', '###########', '.###.#.###.', '....###....', '...#####...'],
+    C: ['....###....', '...#####...', '...#####...', '...#####...', '.##.###.##.', '###########', '###########', '.##..#..##.', '.....#.....', '....###....', '...#####...']
+  };
+  // ----- rank glyphs: bold bitmap font, 11 tall -----
+  const GL = {
+    A: ['....#....', '...###...', '...###...', '..##.##..', '..##.##..', '.##...##.', '.#######.', '.##...##.', '##.....##', '##.....##', '###...###'],
+    J: ['...######', '.....##..', '.....##..', '.....##..', '.....##..', '.....##..', '.....##..', '.....##..', '##...##..', '##...##..', '.#####...'],
+    Q: ['..#####..', '.##...##.', '##.....##', '##.....##', '##.....##', '##.....##', '##..#..##', '##...####', '.##...##.', '..#######', '.......##'],
+    K: ['####.####', '.##...##.', '.##..##..', '.##.##...', '.####....', '.#####...', '.##.###..', '.##..###.', '.##...###', '.##....##', '####..###'],
+    2: ['.#####.', '##...##', '##...##', '.....##', '....##.', '...##..', '..##...', '.##....', '##.....', '##...##', '#######'],
+    3: ['.#####.', '##...##', '.....##', '.....##', '..####.', '.....##', '.....##', '.....##', '##...##', '##...##', '.#####.'],
+    4: ['....##.', '...###.', '..####.', '.##.##.', '##..##.', '##..##.', '#######', '....##.', '....##.', '....##.', '...####'],
+    5: ['#######', '##.....', '##.....', '######.', '.....##', '.....##', '.....##', '.....##', '##...##', '##...##', '.#####.'],
+    6: ['..####.', '.##....', '##.....', '##.....', '######.', '##...##', '##...##', '##...##', '##...##', '##...##', '.#####.'],
+    7: ['#######', '##...##', '.....##', '....##.', '....##.', '...##..', '...##..', '..##...', '..##...', '..##...', '..##...'],
+    8: ['.#####.', '##...##', '##...##', '##...##', '.#####.', '##...##', '##...##', '##...##', '##...##', '##...##', '.#####.'],
+    9: ['.#####.', '##...##', '##...##', '##...##', '##...##', '.######', '.....##', '.....##', '.....##', '....##.', '.####..'],
+    10: ['..##.####.', '.###.##.##', '####.##.##', '..##.##.##', '..##.##.##', '..##.##.##', '..##.##.##', '..##.##.##', '..##.##.##', '..##.##.##', '.####.###.']
+  };
+  const RK = [null, 'A', 2, 3, 4, 5, 6, 7, 8, 9, 10, 'J', 'Q', 'K'];
+  const red = s => s === 'H' || s === 'D';
+
+  function base() {
+    const b = new Buf(W, H, 'w');
+    b.hl(2, W - 3, 0, 'k'); b.hl(2, W - 3, H - 1, 'k'); b.vl(0, 2, H - 3, 'k'); b.vl(W - 1, 2, H - 3, 'k');
+    [[1, 1], [W - 2, 1], [1, H - 2], [W - 2, H - 2]].forEach(([x, y]) => b.set(x, y, 'k'));
+    [[0, 0], [1, 0], [0, 1], [W - 1, 0], [W - 2, 0], [W - 1, 1], [0, H - 1], [1, H - 1], [0, H - 2], [W - 1, H - 1], [W - 2, H - 1], [W - 1, H - 2]].forEach(([x, y]) => b.set(x, y, null));
+    return b;
+  }
+  // put a sprite at (x,y) and its 180-degree twin
+  function twin(b, rows, x, y, col) { b.sprite(rows, x, y, col); b.sprite(rows, W - x - rows[0].length, H - y - rows.length, col, true); }
+  function index(b, card) {
+    const g = GL[RK[card.rank]], col = red(card.suit) ? 'r' : 'k';
+    const gx = 6 - Math.floor(g[0].length / 2);
+    twin(b, g, gx, 3, col);
+    twin(b, PIP_S[card.suit], 2, 16, col);
+  }
+  // ----- number cards -----
+  const CL = 14, CM = 30, CR = 46; // left x of an 11-wide pip in each column
+  function pipLayout(n) {
+    const T = 10, U = 31, MID = 43, S7 = 26, S10 = 20;
+    const both = (x, y) => [[x, y, 0], [x, y, 1]];
+    const L = {
+      2: [...both(CM, T)], 3: [...both(CM, T), [CM, MID, 0]],
+      4: [...both(CL, T), ...both(CR, T)], 5: [...both(CL, T), ...both(CR, T), [CM, MID, 0]],
+      6: [...both(CL, T), ...both(CR, T), [CL, MID, 0], [CR, MID, 0]],
+      7: [...both(CL, T), ...both(CR, T), [CL, MID, 0], [CR, MID, 0], [CM, S7, 0]],
+      8: [...both(CL, T), ...both(CR, T), [CL, MID, 0], [CR, MID, 0], ...both(CM, S7)],
+      9: [...both(CL, T), ...both(CR, T), ...both(CL, U), ...both(CR, U), [CM, MID, 0]],
+      10: [...both(CL, T), ...both(CR, T), ...both(CL, U), ...both(CR, U), ...both(CM, S10)]
+    };
+    return L[n];
+  }
+  // ----- big ace pip -----
+  function bigPip(suit, cx, cy) {
+    const m = M();
+    if (suit === 'H') { ellM(m, cx - 6, cy - 5, 7, 7); ellM(m, cx + 6, cy - 5, 7, 7); polyM(m, [[cx - 13, cy - 3], [cx + 13, cy - 3], [cx, cy + 14]]); }
+    else if (suit === 'D') polyM(m, [[cx, cy - 16], [cx + 12, cy], [cx, cy + 16], [cx - 12, cy]]);
+    else if (suit === 'S') { ellM(m, cx - 6, cy + 3, 7, 6); ellM(m, cx + 6, cy + 3, 7, 6); polyM(m, [[cx - 13, cy + 1], [cx + 13, cy + 1], [cx, cy - 16]]); polyM(m, [[cx, cy + 4], [cx + 5, cy + 15], [cx - 5, cy + 15]]); }
+    else { ellM(m, cx, cy - 8, 6, 6); ellM(m, cx - 8, cy + 3, 6, 6); ellM(m, cx + 8, cy + 3, 6, 6); polyM(m, [[cx, cy - 2], [cx + 5, cy + 15], [cx - 5, cy + 15]]); m.add(cx + ',' + (cy + 1)); }
+    return m;
+  }
+  function inset(m, d) { const r = new Set(); for (const k of m) { const [x, y] = k.split(',').map(Number); let ok = true; for (let j = -d; j <= d && ok; j++) for (let i = -d; i <= d; i++) if (Math.abs(i) + Math.abs(j) <= d && !m.has((x + i) + ',' + (y + j))) { ok = false; break; } if (ok) r.add(k); } return r; }
+
+  // ----- court figures (top half; the bottom half is the same picture turned around) -----
+  function figure(rank, suit) {
+    const F = new Buf(43, 36, 'w'), R = red(suit), main = R ? 'r' : 'b', alt = R ? 'b' : 'r';
+    // shoulders and robe
+    F.paint(polyM(M(), [[9, 21], [33, 21], [43, 30], [43, 40], [-1, 40], [-1, 30]]), main, 'k');
+    // sleeves
+    F.paint(polyM(M(), [[-1, 27], [8, 22], [12, 40], [-1, 40]]), alt, 'k');
+    F.paint(polyM(M(), [[43, 27], [34, 22], [30, 40], [43, 40]]), alt, 'k');
+    for (let y = 27; y < 36; y += 4) { F.hl(0, 8, y, 'y'); F.hl(34, 42, y, 'y'); }
+    // centre panel with a pattern
+    F.paint(polyM(M(), [[16, 22], [26, 22], [28, 40], [14, 40]]), 'y', 'k');
+    for (let y = 25; y <= 33; y += 4) { F.set(21, y - 1, main); F.hl(20, 22, y, main); F.set(21, y + 1, main); }
+    F.vl(17, 24, 35, 'k'); F.vl(25, 24, 35, 'k');
+    // trim stripes on the robe
+    F.line(13, 23, 10, 35, 'y'); F.line(29, 23, 32, 35, 'y');
+    if (rank === 13) { // king: ermine collar, beard, crown
+      F.paint(ellM(M(), 21, 21, 12, 2), 'w', 'k'); [12, 16, 26, 30].forEach(x => F.set(x, 21, 'k'));
+      F.paint(ellM(M(), 21, 12, 6, 7), 'w', 'k');
+      F.paint(polyM(M(), [[15, 14], [27, 14], [27, 18], [21, 25], [15, 18]]), 'y', 'k');
+      for (let x = 17; x <= 25; x += 2) F.line(x, 17, 21 + Math.sign(x - 21), 23, 'o');
+      F.paint(ellM(M(), 21, 15, 3, 1), 'w', null); F.hl(18, 24, 14, 'k'); F.set(17, 15, 'k'); F.set(25, 15, 'k'); F.hl(20, 22, 16, 'r');
+      F.hl(17, 19, 9, 'k'); F.hl(23, 25, 9, 'k'); F.set(18, 11, 'k'); F.set(24, 11, 'k'); F.set(19, 11, 'k'); F.set(23, 11, 'k'); F.vl(21, 10, 13, 'k'); F.set(20, 13, 'k');
+      F.rect(14, 3, 28, 6, 'y'); F.box(14, 2, 28, 7, 'k'); [17, 21, 25].forEach(x => { F.set(x, 4, 'r'); F.set(x, 5, 'r'); });
+      [[14, 2], [21, 2], [28, 2]].forEach(([x]) => { F.vl(x, 0, 1, 'k'); }); F.hl(13, 15, 0, 'k'); F.hl(20, 22, 0, 'k'); F.hl(27, 29, 0, 'k');
+      F.line(15, 1, 17, 1, 'y'); F.line(25, 1, 27, 1, 'y'); F.set(18, 1, 'k'); F.set(24, 1, 'k');
+      F.vl(13, 8, 16, 'k'); F.vl(29, 8, 16, 'k'); F.vl(12, 9, 14, 'k'); F.vl(30, 9, 14, 'k');
+      // sceptre (left)
+      F.vl(5, 6, 33, 'k'); F.vl(6, 6, 33, 'y'); F.vl(7, 6, 33, 'k');
+      F.paint(ellM(M(), 6, 3, 3, 3), 'y', 'k'); F.vl(6, 1, 5, 'r'); F.hl(4, 8, 3, 'r');
+      F.paint(ellM(M(), 6, 28, 2, 2), 'w', 'k');
+    } else if (rank === 12) { // queen: hair, tiara, necklace, flower
+      F.paint(polyM(M(), [[13, 6], [29, 6], [32, 24], [10, 24]]), 'y', 'k');
+      for (let y = 10; y <= 22; y += 3) { F.set(12, y, 'o'); F.set(30, y, 'o'); F.set(13, y + 1, 'o'); F.set(29, y + 1, 'o'); }
+      F.paint(ellM(M(), 21, 13, 6, 7), 'w', 'k');
+      F.hl(17, 19, 10, 'k'); F.hl(23, 25, 10, 'k'); F.hl(18, 19, 12, 'k'); F.hl(23, 24, 12, 'k'); F.set(17, 12, 'k'); F.set(25, 12, 'k');
+      F.vl(21, 12, 15, 'k'); F.set(20, 15, 'k'); F.hl(20, 22, 17, 'r'); F.hl(19, 23, 18, 'r'); F.set(21, 18, 'm');
+      F.paint(ellM(M(), 21, 22, 9, 2), 'w', 'k'); for (let x = 14; x <= 28; x += 2) F.set(x, 23, 'y'); F.set(21, 24, main);
+      F.paint(polyM(M(), [[15, 5], [27, 5], [27, 7], [15, 7]]), 'y', 'k');
+      F.vl(21, 1, 4, 'k'); F.set(20, 2, 'k'); F.set(22, 2, 'k'); F.set(21, 2, 'r'); F.vl(17, 3, 4, 'k'); F.vl(25, 3, 4, 'k'); F.set(17, 2, 'y'); F.set(25, 2, 'y');
+      [17, 21, 25].forEach(x => F.set(x, 6, 'r'));
+      // flower (left)
+      F.vl(6, 14, 30, 'G'); F.set(5, 20, 'G'); F.set(4, 19, 'G'); F.set(7, 23, 'G'); F.set(8, 22, 'G');
+      F.paint(ellM(M(), 6, 10, 4, 4), alt === 'b' ? 'r' : 'r', 'k'); F.paint(ellM(M(), 6, 10, 1, 1), 'y', null);
+      [[2, 10], [10, 10], [6, 6], [6, 14]].forEach(([x, y]) => F.set(x, y, 'k'));
+      F.paint(ellM(M(), 6, 28, 2, 2), 'w', 'k');
+    } else { // jack: cap with feather, short hair, staff
+      F.paint(ellM(M(), 21, 13, 6, 7), 'w', 'k');
+      F.paint(polyM(M(), [[13, 9], [29, 9], [29, 15], [26, 15], [26, 9], [16, 9], [16, 15], [13, 15]]), 'y', 'k');
+      for (let y = 10; y <= 14; y += 2) { F.set(14, y, 'o'); F.set(28, y, 'o'); }
+      F.paint(polyM(M(), [[13, 2], [29, 2], [31, 8], [11, 8]]), main, 'k'); F.hl(12, 30, 7, 'y'); F.hl(11, 31, 8, 'k');
+      F.paint(polyM(M(), [[14, 3], [5, 0], [1, 1], [8, 5]]), 'y', 'k'); F.line(12, 3, 3, 1, 'o');
+      F.hl(17, 19, 10, 'k'); F.hl(23, 25, 10, 'k'); F.hl(18, 19, 12, 'k'); F.hl(23, 24, 12, 'k');
+      F.vl(21, 12, 15, 'k'); F.set(20, 15, 'k'); F.hl(19, 23, 17, 'k'); F.set(18, 16, 'k'); F.set(24, 16, 'k'); F.hl(20, 22, 18, 'r');
+      F.paint(ellM(M(), 21, 21, 8, 1), 'w', 'k');
+      // staff with a blade (left)
+      F.vl(6, 16, 33, 'k'); F.vl(7, 16, 33, 'o');
+      F.paint(polyM(M(), [[7, 9], [11, 13], [7, 17], [3, 13]]), 'y', 'k'); F.set(7, 13, 'r');
+      F.paint(ellM(M(), 6, 28, 2, 2), 'w', 'k');
+    }
+    return F;
+  }
+  function face(card) {
+    const b = base(), col = red(card.suit) ? 'r' : 'k';
+    index(b, card);
+    if (card.rank === 1) {
+      const m = bigPip(card.suit, 35, 47), inner = inset(m, 3), edge = new Set([...inner].filter(k => { const [x, y] = k.split(',').map(Number); return !inner.has((x - 1) + ',' + y) || !inner.has((x + 1) + ',' + y) || !inner.has(x + ',' + (y - 1)) || !inner.has(x + ',' + (y + 1)); }));
+      b.paint(m, col, null); for (const k of edge) { const [x, y] = k.split(',').map(Number); b.set(x, y, 'w'); }
+    } else if (card.rank <= 10) {
+      const p = PIP_M[card.suit], off = Math.floor((11 - p[0].length) / 2), h = p.length;
+      const w = p[0].length;
+      pipLayout(card.rank).forEach(([x, y, rot]) => rot ? b.sprite(p, 71 - (x + off) - w, 96 - y - h, col, true) : b.sprite(p, x + off, y, col));
+    } else {
+      b.rect(14, 12, 56, 83, 'w'); b.box(13, 11, 57, 84, 'k');
+      const F = figure(card.rank, card.suit);
+      b.blit(F, 14, 12, false); b.blit(F, 14, 48, true); b.hl(14, 56, 47, 'k');
+      // suit sign in the frame, top right and (turned) bottom left
+      const p = PIP_M[card.suit]; b.sprite(p, 45, 13, col); b.sprite(p, 70 - 45 - 10, 95 - 13 - p.length + 1, col, true);
+    }
+    return out(b);
+  }
+  // render a buffer to a 4x PNG (crisp pixels when shown at whole-number sizes)
+  function out(b) {
+    const c1 = document.createElement('canvas'); c1.width = b.w; c1.height = b.h;
+    const x1 = c1.getContext('2d'), id = x1.createImageData(b.w, b.h);
+    b.d.forEach((c, i) => { if (c == null) return; const h = PAL[c] || c; id.data[i * 4] = parseInt(h.slice(1, 3), 16); id.data[i * 4 + 1] = parseInt(h.slice(3, 5), 16); id.data[i * 4 + 2] = parseInt(h.slice(5, 7), 16); id.data[i * 4 + 3] = 255; });
+    x1.putImageData(id, 0, 0);
+    const c2 = document.createElement('canvas'); c2.width = b.w * SC; c2.height = b.h * SC;
+    const x2 = c2.getContext('2d'); x2.imageSmoothingEnabled = false; x2.drawImage(c1, 0, 0, c2.width, c2.height);
+    return c2.toDataURL();
+  }
+  // ----- backs -----
+  const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+  function nearest(r, g, bl, pal) { let best = pal[0], bd = 1e9; for (const p of pal) { const d = (p[0] - r) ** 2 + (p[1] - g) ** 2 + (p[2] - bl) ** 2; if (d < bd) { bd = d; best = p; } } return best[3]; }
+  // draw a smooth picture, then turn it into 16-colour pixel art with ordered dithering
+  function dithered(draw, x0, y0, w, h, pal) {
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d'); draw(c, w, h);
+    const d = c.getImageData(0, 0, w, h).data, b = new Buf(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4, t = (BAYER[y & 3][x & 3] / 16 - .47) * 64;
+      b.set(x, y, nearest(d[i] + t, d[i + 1] + t, d[i + 2] + t, pal));
+    }
+    return b;
+  }
+  const P = keys => WIN16.filter(p => keys.includes(Object.keys(PAL).find(k => PAL[k] === p[3])));
+  function back(design) {
+    const b = base(), X0 = 4, Y0 = 4, X1 = W - 5, Y1 = H - 5, w = X1 - X0 + 1, h = Y1 - Y0 + 1;
+    if (design === 'blue' || design === 'red') {
+      const f = design === 'blue' ? 'n' : 'm', l = design === 'blue' ? 'b' : 'r';
+      b.rect(X0, Y0, X1, Y1, f);
+      for (let y = Y0; y <= Y1; y++) for (let x = X0; x <= X1; x++) { const u = x - X0, v = y - Y0; if ((u + v) % 4 === 0 || (u - v + 400) % 4 === 0) b.set(x, y, l); }
+      b.box(X0 + 3, Y0 + 3, X1 - 3, Y1 - 3, 'w');
+    } else if (design === 'aurora') {
+      b.blit(dithered((c, w, h) => {
+        let g = c.createLinearGradient(0, 0, 0, h * .7); g.addColorStop(0, '#000020'); g.addColorStop(1, '#003060'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+        [['#40ff90', 26, 5], ['#30c0c0', 33, 4], ['#9060ff', 20, 3]].forEach(([col, y, lw]) => { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(-4, y + 8); c.bezierCurveTo(16, y - 10, 30, y + 14, 46, y - 4); c.bezierCurveTo(56, y - 12, 66, y + 2, 70, y - 2); c.stroke(); });
+        c.fillStyle = '#000'; c.beginPath(); c.moveTo(0, 60); c.lineTo(12, 45); c.lineTo(20, 52); c.lineTo(31, 38); c.lineTo(43, 52); c.lineTo(50, 46); c.lineTo(63, 57); c.lineTo(63, 64); c.lineTo(0, 64); c.fill();
+        g = c.createLinearGradient(0, 64, 0, h); g.addColorStop(0, '#004060'); g.addColorStop(1, '#001020'); c.fillStyle = g; c.fillRect(0, 64, w, h - 64);
+      }, 0, 0, w, h, P(['k', 'n', 'b', 't', 'G', 'L', 'c', 'P'])), X0, Y0);
+      [[6, 4], [18, 9], [50, 3], [57, 14], [29, 2], [42, 11], [10, 20]].forEach(([x, y]) => b.set(X0 + x, Y0 + y, 'w'));
+      b.set(X0 + 31, Y0 + 38, 'w'); b.hl(X0 + 30, X0 + 32, Y0 + 39, 'w');
+      for (let x = 2; x < 61; x += 6) { b.vl(X0 + x + 2, Y0 + 58, Y0 + 63, 'k'); b.hl(X0 + x + 1, X0 + x + 3, Y0 + 61, 'k'); b.hl(X0 + x, X0 + x + 4, Y0 + 63, 'k'); }
+      for (let k = 0; k < 4; k++) b.hl(X0 + 14 + k * 4, X0 + 46 - k * 4, Y0 + 68 + k * 4, 'G');
+    } else if (design === 'maple') {
+      b.rect(X0, Y0, X1, Y1, 'w'); b.rect(X0, Y0, X1, Y0 + 18, 'r'); b.rect(X0, Y1 - 18, X1, Y1, 'r');
+      const S = [[0, -1], [.14, -.72], [.3, -.8], [.24, -.38], [.48, -.62], [.53, -.48], [.82, -.56], [.72, -.26], [.86, -.18], [.46, .14], [.54, .32], [.07, .26], [.07, .7], [0, .7]];
+      const pts = S.concat(S.slice(1, -1).reverse().map(([x, y]) => [-x, y])).map(([x, y]) => [35 + x * 20, 48 + y * 20]);
+      b.paint(polyM(M(), pts), 'r', null);
+    } else if (design === 'balloon') {
+      b.blit(dithered((c, w, h) => {
+        const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#ffb040'); g.addColorStop(.6, '#ff6080'); g.addColorStop(1, '#803090'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+        c.fillStyle = '#ffff80'; c.beginPath(); c.arc(47, 64, 10, 0, 7); c.fill();
+      }, 0, 0, w, h, P(['r', 'y', 'm', 'p', 'P', 'w', 'o'])), X0, Y0);
+      const m = ellM(M(), 35, 34, 14, 16); b.paint(m, 'y', 'k');
+      for (const k of m) { const [x, y] = k.split(',').map(Number); const band = Math.floor((x - 21) / 5); if (b.get(x, y) !== 'k' && band % 2) b.set(x, y, 'r'); }
+      b.line(25, 46, 31, 57, 'k'); b.line(45, 46, 39, 57, 'k');
+      b.rect(31, 57, 39, 63, 'o'); b.box(31, 57, 39, 63, 'k');
+      [[12, 70, 7], [21, 72, 6]].forEach(([x, y, r]) => b.paint(ellM(M(), x, y, r, Math.ceil(r / 2)), 'w', null));
+    }
+    b.box(X0 - 1, Y0 - 1, X1 + 1, Y1 + 1, 'k');
+    return out(b);
+  }
+  function icon() {
+    const b = new Buf(16, 16);
+    b.rect(1, 2, 9, 13, 'n'); b.box(1, 2, 9, 13, 'k');
+    b.rect(6, 1, 14, 12, 'w'); b.box(6, 1, 14, 12, 'k');
+    b.sprite(PIP_S.H, 7, 3, 'r');
+    return out(b);
+  }
+  // tiny suit symbol for text (the window font has no suit characters)
+  function suit(st) { const p = PIP_S[st], b = new Buf(9, p.length); b.sprite(p, 0, 0, red(st) ? 'r' : 'k'); return out(b); }
+  return { face, back, icon, suit, BACKS: ['blue', 'red', 'aurora', 'maple', 'balloon'] };
+})();
+
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('mania98_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('mania98_' + k, JSON.stringify(v)); } catch (e) { } }
+};
+const DEF = { nCpu: 1, level: 'normal', speed: 'normal', deal: 7, oneCard: true, wildValue: 50, reshuffles: 1, target: 'std', back: 'blue', lastTurn: true, v: 2 };
+const saved = store.get('opts', {}); if (saved.v !== 2) delete saved.wildValue; // wild default changed to 50
+let O = Object.assign({}, DEF, saved, { v: 2 });
+let stats = store.get('stats', { played: 0, won: 0, rounds: 0, roundsWon: 0 });
+const SPEED = { slow: 1100, normal: 650, fast: 280 };
+const spd = () => SPEED[O.speed] || 650;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const idle = async () => { await sleep(0); while (document.querySelector('#layer.on') || drag) await sleep(150); };
+let G = null, sel = new Set(), busy = false, gen = 0, secs = 0, sortMode = 'suit', flashId = null, endAnim = null;
+
+// ---------- images ----------
+const FACE = {}, BACK = {}, IMGS = {};
+MR.makeDeck().forEach(c => { FACE[c.id] = ART.face(c); });
+ART.BACKS.forEach(b => { BACK[b] = ART.back(b); });
+// family portraits for the CPU players (pixel icons, 32x32)
+const AVATAR = {"Mike": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACX0lEQVR4XuVVr09bURi9d2GCtbKZIGRDIRBkCZlYMRgqJyeWBUdFl1Sx/QUocF1SsbkFhUSRYqhgE8uSBjESFBAysUwgWiYm3nJu33fzvfvuj+8xyUmavvZ993znnfPd+5S679AVDciE9WJeaaFpPDn5KOpfW21TXZJ/RsCYSRs/am4ausnJlLW22obwqIgHCQHi5sDtl08Fulx4NLaUgMpwRaQQE5BlmXTmwsg5gkRRB4bDoc31LsBMgCOG0BCWFO8e/bQ879bnvJyJGu9A+ibUDN7l95H6tfxKPX94bpvR9grtCt/9b38X1ePTffV05RndL/SUbEMLtzFEAiCvck5weGcAxEQK/Pl6ZT5SuPXgIrEu7rwNOWGIXAJvBPzpgcbWdsl+t4Zj9sUTkzePLFTvE6BxhPLFuAah9FzQWpcE5wNaGvrQOW23IRcCkuOEr2vOS4u9mACxAI7sR69jLXQISyDBmIulbt/blCPkgIuCiBSkzQHpLtB4Gsm0V2metMcD6dtJ6qy8kMHE4YMkcxeSo7jwWsYWi4EX57XRBT4B2Xj8uzipWtszAGcBfrsu4On5OYGanMfGVq83SrG76krNOUBATbgI3pw19sIVwQWY5q3312qwMx+1mYRQHORKszNSb14uqL2DiygHF0Hb0DYHAUSkcPbhrS2hawin5q3P3SCFGw0AAebT7Iym3/3X9j+6535jHV/rqyMe4qWafK2NIJo9nmaw0RPF4wMcdaOhGBAB1EUdp+bSeFz4oqEYMIRZ//AmOTgADSjl+z+uAHDBCIADUElWS+Gztgog4B+QWo2nNiHwnQAAAABJRU5ErkJggg==", "Dorine": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACkElEQVR4Xq1WsUoEMRDNimDhDxxocSCIhcIVFhbC7SfYKSho6SdYXin4A5YKCtpZWt6BhYWFoIUogoWChZVoYbXy5jJxMptk4+mD5S67k8zMezOzW5h8VNa0sL+8Zuj7vE5irME/nNDV6/VMVZFPb31wcGL6/b67r9fWPopUlBUOtoebdnvOtNutkdYI3piwr/FAaMM0h9k6dLvdkddIoixLLSFBS+CoPjw8NYPBgDbD+V/XSppa4Uj8G/WAlC4khZTg36kHpHQpKRioYjAAKSpArrkDmn5j+wHdFbUifHq6owvUoQZ4Dfo+L48bunaIyaWSNJf7+TwNTwIEiE2aulGwubka7BohA40ArwtiVV+WJWW/d/5AVwz8HLZFUUTPk5CDiFpQDxxJ/eTSOu2NSaGfYw0p9ADb2lrDMeTbqwFkqgeOhHb8cn1Dj6c6C9HAQlLYAAieBHrgMPVfF490SbBzQP4H2D4mhUStBlD1KBRIkQJnLRmIgc/jrpDwJJD04z9TNbE8Q3petcJBvZsz79DF1ztPriZpJbwBhKHxeXlM11VrjgZJDmDL+4bvtZ+BpgdR6HVMIxnVr4dPigWGzh57bO+ziecz+T2AHaGW43bTaLAN+koFwKju93e8ossBOmN2exemSR85AQDERk4gwnGj8ywDBfeZhGAkbLZBnVMIfZKlEPsi/rXjpg2UaWt6xRneXh+Z+c6GW78+nzkWkP3b24f3XNrD1qImub5Rc5wCHywDzbGXhSlHcYWD+DBkIBFa/8He1ZLTNDeLXHDAUjYJy17hGAhlKO/lMBIC79P7ZVHUspfGsQxykMNClAFAOtds5DCC/XxGzB418Cv9R2UnxAbqIFkDqS7QaGIkZv8Nue9sgt0O0PsAAAAASUVORK5CYII=", "Cathy": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADIUlEQVR4XsVWPWhTURQ+KQ6hQykipYhDcSghhJBBOkiHTCLFQSR0CB2KZCiZxMFBioQiHZyKg3QKHSSDKHQKxclBikiFEkIIDpKhSMj06BAz9cl3k/N6733nvh8XP3jkvZt7z893vnvvIfrPyKTw76eYCySynWSScnz59TVddHrKcrczoIdbG+qdx+4U83Tyvq3GMZavtzjeSB9zMVn5cPxh537MtDB676oqaKJo5qICUM6RTaG4EmSOTHWADYxJ8zCGQKKCuOFIzU+T9cL6rmHGXotEFtZ3UcpQOVwBhMC1ZvD35uEpjc8+GvPn71XocqYRXScSpAB80AZqdbCoxrXn9KiWC/4anz1JpA+wsnl4GmLBqQHUHVkiEDhHlnamLmAeysL6AFhHNuJ2gUhxEiAIlCcOtigC5QOcOYC6MlxMSHMwNtsJgU1djLEMMHzfp/Kzb4bzYberHj0wzMHcpAgFwHW39/ufH5+ovXURaxdzMFeHroXUGgAm380dkQRJ1yQqQXZtehLq0KnX3xnSGgmRBxHEAxFJolsuFESDOliA9pmiQwxAPwOkzEetn6LzpeqqGFiUvdgSDI5XjO2FzIv74dMPYzoryB5r4xB7F9y8VSMi87IBpCBsYO3497SHcMFmIKM1EgFYC/pB4wLm4JFu09nJaBx+IgP6/c7nAvcGcUHonROv5S4p9S6QADbA0q+jhvH33e3GP3VOdglSNSJpIXVHegCqD3AB1+vtyiv1uPBgr0lXqxW9IQ3BDoIFYdyCAHe+cOyN+oahxaWc2mJX3rYan1s8opXHA3EeJ8X2uJOaiT3j3IZQrLfXJG90fQ0zNurHlC2VaXJeUkP1zwc0HJSJaGgEyoEjYFePiRIYdUdkoNnOmjFo76jXty9PKFs6J8+bHjb4noyXxerAFsqjN69cCpRABaAytqi2UW30qfkCmRI9ffNF/Urf2XmTCRtghHeTEiGi0533ex2n0JApsL92EGQufdvQbcIXi1kxIGWOBbl80bADiqMyZ2ZajeuuGZBsAWDCeRnBucREXOb8P8PlnOFkQDKQVgNxzsHAXx46xeBhS+vUAAAAAElFTkSuQmCC"};
+const ava = name => AVATAR[name] ? `<img class="ava" src="${AVATAR[name]}" alt="${esc(name)}">` : '';
+const ICON = ART.icon(), SUITIMG = {}; MR.SUITS.forEach(su => { SUITIMG[su] = ART.suit(su); });
+document.querySelectorAll('img.ico').forEach(i => { i.src = ICON; });
+const faceImg = c => `<img alt="${esc(MR.cstr(c))}" src="${FACE[c.id]}">`;
+const backImg = () => `<img alt="" src="${BACK[O.back] || BACK.blue}">`;
+const isW = c => G && c.rank === G.wildRank;
+
+// ---------- sizing ----------
+const felt = $('#felt');
+function size() {
+  const fw = felt.clientWidth - 24, fh = felt.clientHeight - 18;
+  // width: top row (piles, round info, opponents) on one line; height: piles + hand + room for melds
+  const wl = fw < 600 ? fw / 6.3 : (fw - 210) / 6.6, hl = (fh - 100) / 3.3 * 71 / 96;
+  let cw = Math.max(36, Math.min(71, wl, hl));
+  // keep the 71x96 pixel art crisp: snap down to a whole multiple of it when that's close
+  const dpr = devicePixelRatio || 1, k = Math.floor(cw * dpr / 71 + 1e-6);
+  if (k >= 1 && (cw * dpr - k * 71) / (cw * dpr) < (dpr < 2 && cw >= 55 ? .25 : .08)) cw = k * 71 / dpr;
+  const ch = cw * 96 / 71;
+  document.documentElement.style.setProperty('--cw', cw + 'px');
+  document.documentElement.style.setProperty('--ch', ch + 'px');
+  meldSize(.85);
+}
+// cards on the table are drawn smaller than your hand, and shrink further if the table gets crowded
+let mscale = .85;
+function meldSize(sc) {
+  mscale = sc;
+  const mw = cwpx() * sc;
+  document.documentElement.style.setProperty('--mw', mw + 'px');
+  document.documentElement.style.setProperty('--mh', mw * 96 / 71 + 'px');
+  document.documentElement.style.setProperty('--moff', snap(Math.max(12, mw * .3)) + 'px');
+}
+const snap = v => Math.round(v * (devicePixelRatio || 1)) / (devicePixelRatio || 1);
+const cwpx = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cw'));
+const moff = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--moff'));
+
+// ---------- rendering ----------
+function render() {
+  if (!G) { renderEmpty(); return; }
+  const wr = G.wildRank, me = G.players[0], human = G.turn === 0 && !busy;
+  const reveal = G.phase === 'roundover' || G.phase === 'gameover';
+  // piles
+  const st = G.stock.length, top = G.discard[G.discard.length - 1];
+  const canDraw = human && G.phase === 'draw';
+  const layers = st ? Math.min(3, Math.ceil(st / 10)) : 0;
+  $('#stock').innerHTML = (st ? Array.from({ length: layers }, (_, j) => `<div class="card" style="left:${j * 2}px;top:${j * 1}px">${backImg()}</div>`).join('') : '<div class="slot"><div class="ring"></div></div>') + `<div class="lab">Stock ${st}</div>`;
+  $('#stock').classList.toggle('go', canDraw && st > 0);
+  $('#discard').innerHTML = (top ? `<div class="card">${faceImg(top)}${isW(top) ? '<span class="wb">★</span>' : ''}</div>` : '<div class="slot"></div>') + `<div class="lab">Discard</div>`;
+  $('#discard').classList.toggle('go', (canDraw && MR.canTakeDiscard(G, 0)) || (human && G.phase === 'play' && sel.size === 1));
+  $('#info').innerHTML = `<b>Round ${G.round} of 13</b><span class="wild">★ ${MR.RNAME[wr]} are wild</span>${G.lastLap && !reveal ? '<span class="last">Last turns!</span>' : `<span>Goal: ${G.target} points</span>`}`;
+  // opponents
+  const mw = cwpx() * .5;
+  $('#opps').innerHTML = G.players.slice(1).map((p, k) => {
+    const i = k + 1, n = p.hand.length, off = Math.min(mw * .3, n > 1 ? (cwpx() * 1.7 - mw) / (n - 1) : 0);
+    const fan = p.hand.map((c, j) => `<img style="left:${j * (reveal ? Math.max(off, mw * .42) : off)}px" alt="" src="${reveal ? FACE[c.id] : (BACK[O.back] || BACK.blue)}">`).join('');
+    return `<div class="opp${G.turn === i && !reveal ? ' turn' : ''}" data-i="${i}"><div class="oname">${ava(p.name)}<span class="n">${esc(p.name)}</span>${G.dealer === i ? '<span class="dealer" title="Dealer">D</span>' : ''}</div><div class="ofan" style="width:${Math.max(cwpx() * 1.5, (n - 1) * (reveal ? Math.max(off, mw * .42) : off) + mw)}px">${fan}</div><div class="ometa">${n} card${n === 1 ? '' : 's'} · ${p.score} pts${G.lastLap && G.outPlayer === i ? '<span class="down out">OUT</span>' : p.melded ? '<span class="down">DOWN</span>' : ''}</div></div>`;
+  }).join('');
+  // table melds
+  const one = sel.size === 1 ? me.hand.find(c => sel.has(c.id)) : null;
+  const tbl = $('#table');
+  const drawTable = () => G.players.map((p, i) => {
+    const ms = G.melds.filter(m => m.owner === i); if (!ms.length) return '';
+    return `<div class="mgroup"><div class="mlabel">${esc(p.name)}</div><div class="mrow">${ms.map(m => meldHtml(m, one && me.melded && human && G.phase === 'play' && (MR.layoffOptions(m, one, wr).length || MR.swapOptions(m, one, wr).length))).join('')}</div></div>`;
+  }).join('');
+  if (!G.melds.length) tbl.innerHTML = `<div class="empty">No melds on the table yet.<br>Lay down a set or run of your own before you can add to anyone's melds.</div>`;
+  else {
+    // start at the normal table size and shrink until every meld fits without scrolling
+    for (let sc = .85; ; sc -= .05) {
+      meldSize(Math.max(.55, sc)); tbl.innerHTML = drawTable();
+      if (tbl.scrollHeight <= tbl.clientHeight + 1 || sc <= .55) break;
+    }
+  }
+  if (flashId != null) { const el = tbl.querySelector(`.meld[data-m="${flashId}"]`); if (el) { el.classList.add('flash'); el.scrollIntoView({ block: 'nearest' }); } flashId = null; }
+  // my hand
+  $('#mehead').innerHTML = `<span class="n">You</span>${G.dealer === 0 ? '<span class="dealer" title="Dealer">D</span>' : ''}<span>${me.hand.length} card${me.hand.length === 1 ? '' : 's'} · ${me.score} pts</span>${me.melded ? '<span class="down">DOWN</span>' : ''}`;
+  $('#mehead').classList.toggle('turn', G.turn === 0 && !reveal);
+  const hw = $('#hand').clientWidth, n = me.hand.length, cw = cwpx();
+  const off = n > 1 ? Math.max(12, Math.min(cw + 4, (hw - cw) / (n - 1))) : 0;
+  $('#hand').innerHTML = me.hand.map((c, j) => `<div class="card${sel.has(c.id) ? ' sel' : ''}${c.id === G.drawnId && G.turn === 0 && G.phase === 'play' ? ' new' : ''}" data-id="${c.id}" style="left:${snap(j * off)}px;z-index:${j + 1}">${faceImg(c)}${isW(c) ? '<span class="wb" title="Wild card">★</span>' : ''}</div>`).join('');
+  // buttons
+  const play = human && G.phase === 'play';
+  $('#bMeld').disabled = !(play && sel.size >= 3);
+  $('#bDisc').disabled = !(play && sel.size === 1);
+  $('#bUndo').disabled = !(play && G.undo.length);
+  $('#bHint').disabled = !(G.turn === 0 && !busy && (G.phase === 'play' || G.phase === 'draw'));
+  $('#bSort').textContent = sortMode === 'suit' ? 'Sort by Suit' : 'Sort by Rank';
+  $('#rinfo').textContent = `Round ${G.round}: ${MR.RNAME[wr]} wild`;
+  $('#score').textContent = `Score: ${me.score}   Time: ${secs}`;
+}
+function meldHtml(m, target) {
+  const mo = moff(), k = m.entries.length;
+  return `<div class="meld${target ? ' target' : ''}" data-m="${m.id}" title="${esc(MR.describeInterp(m))}" style="width:calc(var(--mw) + ${(k - 1) * mo}px)">${m.entries.map((e, j) => {
+    const red = e.rep.suit === 'H' || e.rep.suit === 'D';
+    const tag = e.w ? `<span class="rep${red ? ' r' : ''}">${esc(MR.repStr(e.rep))}</span>` : '';
+    return `<div class="card" style="left:${j * mo}px">${faceImg(e.c)}${isW(e.c) ? '<span class="wb">★</span>' : ''}${tag}</div>`;
+  }).join('')}</div>`;
+}
+function renderEmpty() {
+  $('#stock').innerHTML = '<div class="slot"><div class="ring"></div></div>'; $('#stock').classList.remove('go');
+  $('#discard').innerHTML = '<div class="slot"></div>'; $('#discard').classList.remove('go');
+  $('#info').innerHTML = '<b>Mania Rummy</b><span>Game ▸ Deal New Game (F2)</span>';
+  $('#opps').innerHTML = ''; $('#table').innerHTML = ''; $('#hand').innerHTML = ''; $('#mehead').innerHTML = '';
+  ['#bMeld', '#bDisc', '#bUndo', '#bHint'].forEach(s => { $(s).disabled = true; });
+}
+function status(t) { $('#msg').textContent = t || ''; }
+function prompt() {
+  if (!G || G.turn !== 0 || busy) return;
+  if (G.lastLap && (G.phase === 'draw' || G.phase === 'play')) {
+    const who = G.players[G.outPlayer].name;
+    status(G.phase === 'draw' ? `Last turn! ${who} went out. Draw a card, then lay down what you can and discard.` : `Last turn! Meld and add what you can, then discard. Cards left in your hand go to ${who}.`);
+    return;
+  }
+  if (G.phase === 'draw') {
+    if (MR.oneCardActive(G, 0)) status('One-card rule: you hold one card, so draw from the stock.');
+    else if (MR.topIsWild(G)) status(`Your turn. The ${MR.cstr(G.discard[G.discard.length - 1])} on the discard pile is wild and can't be picked up, so draw from the stock.`);
+    else status(G.discard.length ? `Your turn. Draw from the stock, or take the ${MR.cstr(G.discard[G.discard.length - 1])} from the discard pile.` : 'Your turn. Draw from the stock.');
+  } else if (G.phase === 'play') {
+    if (G.mustDiscard != null && G.players[0].hand.length === 2) status('One-card rule: add a card to a meld to go out, or discard the card you were holding.');
+    else if (G.players[0].hand.length === 8 && G.undo.length === 0 && !G.discard.length) status('You start with 8 cards. Meld if you can, then discard to begin the discard pile.');
+    else status('Select 3+ cards to meld, or 1 card to add to a meld or discard. Double-click a card to discard it.');
+  }
+}
+
+// ---------- animation helpers ----------
+function rectOf(el) { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }
+function fly(from, to, card) {
+  if (!from || !to || matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+  const a = rectOf(from), b = rectOf(to), cw = cwpx(), ch = cw * 96 / 71;
+  const d = document.createElement('div'); d.className = 'fly';
+  d.innerHTML = card ? faceImg(card) : backImg();
+  const ax = a.x + (a.w - cw) / 2, ay = a.y + (a.h - ch) / 2, bx = b.x + (b.w - cw) / 2, by = b.y + (b.h - ch) / 2;
+  d.style.left = ax + 'px'; d.style.top = ay + 'px';
+  document.body.appendChild(d);
+  return new Promise(res => {
+    requestAnimationFrame(() => requestAnimationFrame(() => { d.style.transform = `translate(${bx - ax}px,${by - ay}px)`; }));
+    setTimeout(() => { d.remove(); res(); }, 330);
+  });
+}
+const oppEl = i => i === 0 ? $('#hand') : document.querySelector(`.opp[data-i="${i}"] .ofan`);
+function handEnd() {
+  const h = $('#hand'), r = h.getBoundingClientRect(), n = G.players[0].hand.length, cw = cwpx();
+  const off = n > 0 ? Math.max(12, Math.min(cw + 4, (r.width - cw) / Math.max(1, n))) : 0;
+  return { getBoundingClientRect: () => ({ left: r.left + n * off, top: r.top + 14, width: cw, height: cw * 96 / 71 }) };
+}
+
+// ---------- dialogs ----------
+const layer = $('#layer');
+function dialog({ title, body, buttons = [{ label: 'OK', value: true, def: true }], width, onOpen, cancel = null }) {
+  return new Promise(res => {
+    const d = document.createElement('div'); d.className = 'dlg';
+    d.innerHTML = `<div class="tb"><div class="tt">${esc(title)}</div><div class="tbb"><button class="b-cls cl" aria-label="Close"></button></div></div><div class="body">${body}</div>${buttons.length ? `<div class="row">${buttons.map((b, k) => `<button class="btn${b.def ? ' def' : ''}" data-k="${k}">${esc(b.label)}</button>`).join('')}</div>` : ''}`;
+    if (width) d.style.width = width;
+    layer.querySelectorAll('.dlg').forEach(x => x.classList.add('inactive'));
+    layer.appendChild(d); layer.classList.add('on'); $('#win').classList.add('inactive');
+    const r = d.getBoundingClientRect();
+    d.style.left = Math.max(8, (innerWidth - r.width) / 2) + 'px'; d.style.top = Math.max(8, (innerHeight - r.height) / 2) + 'px';
+    const close = v => {
+      d.remove(); document.removeEventListener('keydown', key, true);
+      const rest = layer.querySelectorAll('.dlg');
+      if (!rest.length) { layer.classList.remove('on'); $('#win').classList.remove('inactive'); } else rest[rest.length - 1].classList.remove('inactive');
+      res(v);
+    };
+    d._close = close;
+    d.querySelectorAll('.row .btn').forEach(b => b.addEventListener('click', () => { const bt = buttons[+b.dataset.k]; close(bt.get ? bt.get(d) : bt.value); }));
+    d.querySelector('.b-cls').addEventListener('click', () => close(cancel));
+    const key = e => {
+      if (layer.lastElementChild !== d) return;
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(cancel); }
+      else if (e.key === 'Enter' && !(e.target instanceof HTMLSelectElement)) { const k = buttons.findIndex(b => b.def); if (k >= 0) { e.preventDefault(); e.stopPropagation(); const bt = buttons[k]; close(bt.get ? bt.get(d) : bt.value); } }
+    };
+    document.addEventListener('keydown', key, true);
+    // drag by title bar
+    const tb = d.querySelector('.tb');
+    tb.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      const sx = e.clientX - d.offsetLeft, sy = e.clientY - d.offsetTop; tb.setPointerCapture(e.pointerId);
+      const mv = ev => { d.style.left = Math.min(innerWidth - 60, Math.max(-d.offsetWidth + 80, ev.clientX - sx)) + 'px'; d.style.top = Math.min(innerHeight - 60, Math.max(0, ev.clientY - sy)) + 'px'; };
+      const up = () => { tb.removeEventListener('pointermove', mv); tb.removeEventListener('pointerup', up); };
+      tb.addEventListener('pointermove', mv); tb.addEventListener('pointerup', up);
+    });
+    const df = d.querySelector('.btn.def'); if (df) df.focus();
+    if (onOpen) onOpen(d);
+  });
+}
+const ICONS = {
+  warn: `<svg width="32" height="32" viewBox="0 0 32 32"><path d="M16 2 31 29H1z" fill="#ffd700" stroke="#000"/><rect x="14.5" y="10" width="3" height="11"/><rect x="14.5" y="23" width="3" height="3"/></svg>`,
+  info: `<svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#000"/><circle cx="16" cy="16" r="12.5" fill="#1d4fd8"/><rect x="14.5" y="13" width="3" height="11" fill="#fff"/><rect x="14.5" y="8" width="3" height="3" fill="#fff"/></svg>`,
+  ask: `<svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#000"/><circle cx="16" cy="16" r="12.5" fill="#1d4fd8"/><text x="16" y="23" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="18" fill="#fff">?</text></svg>`
+};
+const msgbox = (text, icon = 'warn', title = 'Mania Rummy') => dialog({ title, body: `<div class="msgbox">${ICONS[icon] || icon}<div>${text}</div></div>` });
+async function choose(title, text, options) {
+  return dialog({
+    title, cancel: null,
+    body: `<p>${esc(text)}</p>${options.map((o, k) => `<label class="opt"><input type="radio" name="ch" value="${k}"${k ? '' : ' checked'}><span>${esc(o)}</span></label>`).join('')}`,
+    buttons: [{ label: 'OK', def: true, get: d => +d.querySelector('input[name=ch]:checked').value }, { label: 'Cancel', value: null }]
+  });
+}
+function rulesError(e) { if (e instanceof MR.RuleError) { msgbox(esc(e.message)); status(e.message); } else { console.error(e); status('Something went wrong: ' + e.message); } }
+
+// ---------- human actions ----------
+const me = () => G.players[0];
+const myTurn = (ph) => G && !busy && G.turn === 0 && (!ph || G.phase === ph);
+async function humanDraw(src) {
+  if (!myTurn('draw')) return;
+  try {
+    const fromEl = src === 'stock' ? $('#stock') : $('#discard');
+    const c = src === 'stock' ? MR.drawStock(G, 0) : MR.drawDiscard(G, 0);
+    busy = true; sel.clear();
+    await fly(fromEl, handEnd(), c);
+    busy = false; after();
+  } catch (e) { busy = false; rulesError(e); }
+}
+async function humanDiscard(id) {
+  if (!myTurn('play')) return;
+  try {
+    const el = document.querySelector(`#hand .card[data-id="${id}"]`);
+    const c = me().hand.find(x => x.id === id);
+    MR.discard(G, 0, id); sel.clear(); busy = true;
+    if (el) el.style.visibility = 'hidden';
+    await fly(el, $('#discard'), c);
+    busy = false; after();
+  } catch (e) { busy = false; rulesError(e); }
+}
+async function humanMeld() {
+  if (!myTurn('play')) return;
+  const ids = me().hand.filter(c => sel.has(c.id)).map(c => c.id);
+  const cards = ids.map(id => me().hand.find(c => c.id === id));
+  if (me().hand.length - cards.length < 1) return msgbox('You must keep one card to discard — you can only go out by discarding your last card.');
+  const its = MR.interpretations(cards, G.wildRank);
+  if (!its.length) return msgbox('Those cards are not a valid meld.<br><br>A <b>set</b> is 3 or 4 cards of the same rank.<br>A <b>run</b> is 3 or more cards in a row of one suit (Ace is low only: A-2-3 is fine, Q-K-A is not).<br>Wild cards (★) can stand in for any card.');
+  let k = 0;
+  if (its.length > 1) { k = await choose('Meld', 'These cards can be melded more than one way. Which do you want?', its.map(MR.describeInterp)); if (k == null) return; }
+  try { const m = MR.meld(G, 0, ids, k); sel.clear(); flashId = m.id; after(); } catch (e) { rulesError(e); }
+}
+async function humanMeldClick(meldId) {
+  if (!G || busy || G.turn !== 0) return;
+  if (G.phase === 'draw') return status('Draw a card first.');
+  if (G.phase !== 'play') return;
+  if (sel.size !== 1) return status(sel.size ? 'Select just one card to add it to a meld.' : 'Select a card in your hand, then click a meld to add it.');
+  const p = me(), c = p.hand.find(x => sel.has(x.id)), m = G.melds.find(x => x.id === meldId);
+  if (!p.melded) return msgbox("You haven't played down yet.<br><br>You must lay down a meld of your own (a set or a run from your hand) before you can add cards to any meld on the table.");
+  const lo = MR.layoffOptions(m, c, G.wildRank), so = (G.mustDiscard != null && p.hand.length === 2) ? [] : MR.swapOptions(m, c, G.wildRank);
+  const opts = [
+    ...lo.map(o => ({ a: { type: 'layoff', pos: o.pos }, t: o.pos === 'set' ? `Add the ${MR.cstr(c)} to the set` : `Add the ${MR.cstr(c)} to the ${o.pos === 'lo' ? 'low' : 'high'} end${o.w ? ' as ' + MR.repStr(o.rep) : ''}` })),
+    ...so.map(e => ({ a: { type: 'swap', entry: e }, t: `Swap the ${MR.cstr(c)} for the wild ${MR.cstr(m.entries[e].c)} (it goes to your hand)` }))
+  ];
+  if (!opts.length) return msgbox(`The ${MR.cstr(c)} doesn't fit on that meld.`);
+  let k = 0;
+  if (opts.length > 1) { k = await choose('Add to meld', `What do you want to do with the ${MR.cstr(c)}?`, opts.map(o => o.t)); if (k == null) return; }
+  try {
+    const a = opts[k].a;
+    if (a.type === 'layoff') { if (p.hand.length < 2) return msgbox('You must keep one card to discard.'); MR.layoff(G, 0, c.id, m.id, a.pos); sel.clear(); }
+    else { const w = MR.swap(G, 0, c.id, m.id, a.entry); sel.clear(); sel.add(w.id); }
+    flashId = m.id; after();
+  } catch (e) { rulesError(e); }
+}
+function hint() {
+  if (!G || busy || G.turn !== 0) return;
+  if (G.phase === 'draw') {
+    const ch = MR.chooseDraw(G, 0);
+    status(ch === 'discard' ? `Hint: take the ${MR.cstr(G.discard[G.discard.length - 1])} from the discard pile.` : 'Hint: draw from the stock.');
+    return;
+  }
+  const a = MR.nextAction(G, 0, 'normal'); sel.clear();
+  if (a.type === 'meld') { a.cardIds.forEach(id => sel.add(id)); render(); status(`Hint: meld the selected cards, then keep going.`); return; }
+  sel.add(a.cardId);
+  const c = me().hand.find(x => x.id === a.cardId);
+  if (a.type === 'discard') status(`Hint: discard the ${MR.cstr(c)}.`);
+  else { const m = G.melds.find(x => x.id === a.meldId); flashId = m.id; status(a.type === 'swap' ? `Hint: click the flashing meld to swap your ${MR.cstr(c)} for its wild card.` : `Hint: click the flashing meld to add your ${MR.cstr(c)}.`); }
+  render();
+}
+function sortHand(mode) {
+  if (!G) return;
+  const wr = G.wildRank, so = { S: 0, H: 1, C: 2, D: 3 };
+  me().hand.sort((a, b) => ((a.rank === wr) - (b.rank === wr)) || (mode === 'suit' ? (so[a.suit] - so[b.suit] || a.rank - b.rank) : (a.rank - b.rank || so[a.suit] - so[b.suit])));
+  render();
+}
+
+// ---------- flow ----------
+async function announceLap() {
+  if (!G.lastLap || G.lapShown) return;
+  G.lapShown = true; render();
+  const w = G.outPlayer;
+  await msgbox(w === 0 ? 'You went out before everyone had a turn!<br><br>So everyone else gets one last turn to lay down what they can. Then the round is scored and you collect the points left in their hands.'
+    : `${esc(G.players[w].name)} went out before everyone had a turn!<br><br>So everyone else gets one last turn, you included. Lay down or add whatever you can and discard your highest card: anything left in your hand goes to ${esc(G.players[w].name)}.`, w === 0 ? 'info' : ava(G.players[w].name) || 'info', 'Last Turns');
+}
+async function after() {
+  render();
+  if (G.phase === 'roundover' || G.phase === 'gameover') return endRound();
+  const my = gen; await announceLap(); if (my !== gen) return;
+  if (G.players[G.turn].cpu) return runCpus();
+  prompt();
+}
+async function runCpus() {
+  const my = gen;
+  busy = true; render();
+  try {
+    while (G.players[G.turn].cpu && (G.phase === 'draw' || G.phase === 'play')) {
+      const i = G.turn; render();
+      await idle(); if (my !== gen) return;
+      status(`${G.players[i].name} is thinking…`);
+      await sleep(spd()); await idle(); if (my !== gen) return;
+      if (G.phase === 'draw') {
+        const ch = MR.chooseDraw(G, i);
+        const fromEl = ch === 'stock' ? $('#stock') : $('#discard'), top = G.discard[G.discard.length - 1];
+        ch === 'stock' ? MR.drawStock(G, i) : MR.drawDiscard(G, i);
+        await fly(fromEl, oppEl(i), ch === 'discard' ? top : null); if (my !== gen) return;
+        render(); status(G.last); await sleep(spd() * .7); if (my !== gen) return;
+      }
+      let guard = 0;
+      while (G.phase === 'play' && G.turn === i) {
+        let a = MR.nextAction(G, i);
+        if (++guard > 40) a = { type: 'discard', cardId: MR.chooseDiscard(G, i) };
+        if (a.type === 'discard') {
+          const c = G.players[i].hand.find(x => x.id === a.cardId);
+          await fly(oppEl(i), $('#discard'), c); if (my !== gen) return;
+          MR.discard(G, i, a.cardId); render(); status(G.last);
+          await announceLap(); if (my !== gen) return;
+          break;
+        }
+        const r = MR.apply(G, i, a);
+        flashId = a.type === 'meld' ? r.id : a.meldId;
+        render(); status(G.last);
+        await sleep(spd()); await idle(); if (my !== gen) return;
+      }
+    }
+  } catch (e) { console.error(e); status('CPU error: ' + e.message); }
+  if (my !== gen) return;
+  busy = false; render();
+  if (G.phase === 'roundover' || G.phase === 'gameover') return endRound();
+  prompt();
+}
+function startGame(o) {
+  gen++; busy = false; sel.clear(); stopWin();
+  G = MR.newGame({ nCpu: o.nCpu, level: o.level, deal: o.deal, oneCard: o.oneCard, wildValue: o.wildValue, reshuffles: o.reshuffles, lastTurn: o.lastTurn });
+  if (o.target !== 'std') G.target = +o.target;
+  secs = 0; MR.startRound(G); sortHand(sortMode);
+  status(G.last); after();
+}
+function cardsHtml(cards) {
+  if (!cards.length) return '<span class="out">none</span>';
+  return cards.map(c => `<span class="cc${c.suit === 'H' || c.suit === 'D' ? ' r' : ''}${c.rank === G.result.wildRank ? ' w' : ''}">${MR.RT[c.rank]}<img src="${SUITIMG[c.suit]}" alt="${esc(MR.SYM[c.suit])}"></span>`).join('');
+}
+function gameOverText() {
+  const names = G.champions.map(j => j === 0 ? 'you' : esc(G.players[j].name)), top = G.players[G.champions[0]].score;
+  const lead = G.endReason === 'kings' ? `That was the Kings round, so the game is over and the highest score wins. ` : '';
+  if (G.champion == null) return `${lead}<b>It's a tie</b> between ${names.join(' and ')} with ${top} points.`;
+  if (G.champion === 0) return `${lead}<b>Congratulations — you win the game</b> with ${top} points!`;
+  return `${lead}<b>${names[0]} wins the game</b> with ${top} points.`;
+}
+async function endRound() {
+  const R = G.result, my = gen, w = R.winner;
+  stats.rounds++; if (w === 0) stats.roundsWon++;
+  const over = G.phase === 'gameover';
+  if (over) { stats.played++; if (G.champion === 0) stats.won++; }
+  store.set('stats', stats);
+  render(); status(G.last);
+  await sleep(500); if (my !== gen) return;
+  if (over && G.champion === 0) { await winAnimation(); if (my !== gen) return; }
+  const who = w == null ? '' : (w === 0 ? 'You' : esc(G.players[w].name)), sc = w === 0 ? 'score' : 'scores';
+  const head = w == null ? 'Nobody went out and the lowest hands tied, so nobody scores this round.'
+    : R.blocked ? `Nobody went out before the stock ran out. ${who} had the lowest hand and ${sc} <b>${R.points}</b> points.`
+    : `${who} went out and ${sc} <b>${R.points}</b> points.`;
+  const rows = G.players.map((p, j) => `<tr class="${j === w ? 'win' : ''}"><td>${esc(p.name)}</td><td class="cards">${j === w && !R.blocked ? '<span class="out">went out</span>' : cardsHtml(R.hands[j].cards)}</td><td class="num">${j === w ? '+' + R.points : R.hands[j].pts}</td><td class="num">${p.score}</td><td><div class="prog"><i style="width:${Math.min(100, 100 * p.score / G.target)}%"></i></div></td></tr>`).join('');
+  const nextWild = MR.RNAME[(G.round % 13) + 1];
+  const star = over ? G.champion : w;
+  const pic = star != null && star !== 0 && ava(G.players[star].name) ? ava(G.players[star].name) : ICONS[over ? 'info' : (w === 0 ? 'info' : 'ask')];
+  const body = `<div class="msgbox" style="max-width:none">${pic}<div><p>${head}</p>${over ? `<p>${gameOverText()}</p>` : `<p>Next: Round ${G.round + 1} of 13, ${nextWild} are wild.</p>`}</div></div>
+  <table class="score"><tr><th>Player</th><th>Cards left</th><th>Points</th><th>Total</th><th>Goal ${G.target}</th></tr>${rows}</table>`;
+  const v = await dialog({ title: over ? 'Game Over' : `Round ${R.round} Over`, body, buttons: over ? [{ label: 'Deal Again', value: 'again', def: true }, { label: 'Close', value: 'close' }] : [{ label: 'Next Round', value: 'next', def: true }], cancel: over ? 'close' : 'next' });
+  if (my !== gen) return;
+  if (v === 'again') return newGameDialog();
+  if (v === 'next') { MR.startRound(G); sel.clear(); sortHand(sortMode); status(G.last); after(); }
+}
+
+// ---------- win animation (cards bounce off the table) ----------
+function stopWin() { if (endAnim) { endAnim(); endAnim = null; } }
+function winAnimation() {
+  return new Promise(res => {
+    const cv = $('#fx'), r = felt.getBoundingClientRect();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return res();
+    cv.width = r.width; cv.height = r.height; cv.classList.add('on');
+    const ctx = cv.getContext('2d'), cw = cwpx(), ch = cw * 96 / 71;
+    const imgs = {}; MR.makeDeck().forEach(c => { const im = new Image(); im.src = FACE[c.id]; imgs[c.id] = im; });
+    const order = []; for (let rk = 13; rk >= 1; rk--) for (let s = 0; s < 4; s++) order.push(s * 13 + rk - 1);
+    let k = 0, cur = null, raf = 0, done = false;
+    const old = $('#msg').textContent; status('Click or press Esc to stop…');
+    const launch = () => {
+      if (k >= order.length) return null;
+      const id = order[k], s = Math.floor(id / 13); k++;
+      const x0 = r.width - (4 - s) * (cw + 12) - 8;
+      let vx = (Math.random() * 5 + 2) * (Math.random() < .75 ? -1 : 1); if (x0 + vx * 40 > r.width) vx = -Math.abs(vx);
+      return { id, x: x0, y: 10, vx, vy: -Math.random() * 7 };
+    };
+    cur = launch();
+    const step = () => {
+      if (done) return;
+      for (let n = 0; n < 2 && cur; n++) {
+        cur.vy += .45; cur.x += cur.vx; cur.y += cur.vy;
+        if (cur.y + ch > r.height) { cur.y = r.height - ch; cur.vy = -cur.vy * .78; }
+        ctx.drawImage(imgs[cur.id], cur.x, cur.y, cw, ch);
+        if (cur.x < -cw || cur.x > r.width) cur = launch();
+      }
+      if (!cur) return finish();
+      raf = requestAnimationFrame(step);
+    };
+    const finish = () => {
+      if (done) return; done = true; cancelAnimationFrame(raf);
+      cv.classList.remove('on'); ctx.clearRect(0, 0, cv.width, cv.height);
+      cv.removeEventListener('click', finish); document.removeEventListener('keydown', key);
+      status(old); endAnim = null; res();
+    };
+    const key = e => { if (e.key === 'Escape') finish(); };
+    cv.addEventListener('click', finish); document.addEventListener('keydown', key);
+    endAnim = finish;
+    raf = requestAnimationFrame(step);
+  });
+}
+
+// ---------- menus & option dialogs ----------
+function newGameDialog() {
+  const r = (n, v, cur, t) => `<label class="opt"><input type="radio" name="${n}" value="${v}"${String(cur) === String(v) ? ' checked' : ''}><span>${t}</span></label>`;
+  const s = (n, cur, list) => `<select name="${n}">${list.map(([v, t]) => `<option value="${v}"${String(cur) === String(v) ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
+  const body = `<div class="grid2"><div>
+    <fieldset><legend>Opponents</legend>${r('nCpu', 1, O.nCpu, 'Me vs 1 CPU')}${r('nCpu', 2, O.nCpu, 'Me vs 2 CPUs')}${r('nCpu', 3, O.nCpu, 'Me vs 3 CPUs')}</fieldset>
+    <fieldset><legend>CPU skill</legend>${r('level', 'easy', O.level, 'Easy')}${r('level', 'normal', O.level, 'Normal')}${r('level', 'hard', O.level, 'Hard')}</fieldset>
+    </div><div>
+    <fieldset><legend>Rules</legend>
+      <div class="lbl"><span>Cards dealt</span>${s('deal', O.deal, [[7, '7 (default)'], [10, '10']])}</div>
+      <div class="lbl"><span>Wild card value</span>${s('wildValue', O.wildValue, [[50, '50 (default)'], [25, '25'], [20, '20'], [15, '15']])}</div>
+      <div class="lbl"><span>Points to win</span>${s('target', O.target, [['std', 'Default'], [50, '50'], [75, '75'], [150, '150'], [250, '250'], [400, '400'], [500, '500']])}</div>
+      <div class="lbl"><span>Stock runs out</span>${s('reshuffles', O.reshuffles, [[1, 'Reshuffle once'], [0, 'End the round']])}</div>
+      <label class="opt"><input type="checkbox" name="lastTurn"${O.lastTurn ? ' checked' : ''}><span>Last turn if someone goes out early</span></label>
+      <label class="opt"><input type="checkbox" name="oneCard"${O.oneCard ? ' checked' : ''}><span>One-card rule</span></label>
+    </fieldset>
+    <fieldset><legend>CPU speed</legend><div class="lbl"><span>Speed</span>${s('speed', O.speed, [['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast']])}</div></fieldset>
+  </div></div>`;
+  return dialog({
+    title: 'Deal New Game', body, width: 'min(560px, calc(100vw - 16px))', cancel: null,
+    buttons: [{ label: 'Deal', def: true, get: d => {
+      const v = n => d.querySelector(`[name=${n}]`), rv = n => d.querySelector(`[name=${n}]:checked`).value;
+      return { nCpu: +rv('nCpu'), level: rv('level'), deal: +v('deal').value, wildValue: +v('wildValue').value, target: v('target').value, reshuffles: +v('reshuffles').value, oneCard: v('oneCard').checked, lastTurn: v('lastTurn').checked, speed: v('speed').value };
+    } }, { label: 'Cancel', value: null }]
+  }).then(v => { if (!v) return; Object.assign(O, v); store.set('opts', O); startGame(O); });
+}
+function deckDialog() {
+  let pick = O.back;
+  return dialog({
+    title: 'Select Card Back', body: `<div class="backs">${ART.BACKS.map(b => `<img data-b="${b}" class="${b === O.back ? 'on' : ''}" src="${BACK[b]}" alt="${b}">`).join('')}</div>`,
+    onOpen: d => d.querySelectorAll('.backs img').forEach(im => {
+      im.addEventListener('click', () => { pick = im.dataset.b; d.querySelectorAll('.backs img').forEach(x => x.classList.toggle('on', x === im)); });
+      im.addEventListener('dblclick', () => d._close(true));
+    }),
+    buttons: [{ label: 'OK', value: true, def: true }, { label: 'Cancel', value: false }], cancel: false
+  }).then(ok => { if (ok) { O.back = pick; store.set('opts', O); render(); } });
+}
+function logDialog() {
+  const lines = G ? G.log : [];
+  return dialog({
+    title: 'Game Log', width: 'min(520px, calc(100vw - 16px))',
+    body: `<div class="list" id="loglist">${lines.map(l => `<div class="${l.startsWith('—') ? 'rd' : ''}">${esc(l)}</div>`).join('') || '<div>No game in progress.</div>'}</div>`,
+    onOpen: d => { const l = d.querySelector('.list'); l.scrollTop = l.scrollHeight; }
+  });
+}
+function statsDialog() {
+  const pc = (a, b) => b ? Math.round(100 * a / b) + '%' : '—';
+  return dialog({
+    title: 'Statistics', body: `<div class="msgbox">${ICONS.info}<div><p>Games played: <b>${stats.played}</b><br>Games won: <b>${stats.won}</b> (${pc(stats.won, stats.played)})</p><p>Rounds played: <b>${stats.rounds}</b><br>Rounds won: <b>${stats.roundsWon}</b> (${pc(stats.roundsWon, stats.rounds)})</p></div></div>`,
+    buttons: [{ label: 'OK', value: 1, def: true }, { label: 'Reset', value: 'reset' }]
+  }).then(v => { if (v === 'reset') { stats = { played: 0, won: 0, rounds: 0, roundsWon: 0 }; store.set('stats', stats); } });
+}
+const helpDialog = () => dialog({ title: 'How to Play Mania Rummy', body: `<div class="help">${$('#helptext').innerHTML}</div>` });
+const cpuDialog = () => dialog({ title: 'How the CPU Plays', body: `<div class="help">${$('#cputext').innerHTML}</div>` });
+const aboutDialog = () => dialog({ title: 'About Mania Rummy', body: `<div class="msgbox"><img src="${ICON}" width="32" height="32" alt="" style="image-rendering:pixelated"><div><p><b>Mania Rummy</b> version 1.0</p><p>Crazy Rummy rules (Aces wild in round 1, Twos in round 2, and so on), played to a points goal instead of all 13 rounds.</p><p>A tribute to late-90s desktop card games. Card art is original.</p><p>Font: Pixelated MS Sans Serif from 98.css, © 2020 Jordan Scales, MIT License.</p></div></div>` });
+
+const MENUS = {
+  game: () => [
+    { t: 'Deal New Game…', k: 'F2', f: newGameDialog },
+    { t: 'Undo', k: 'Ctrl+Z', f: doUndo, dis: !(G && G.turn === 0 && !busy && G.phase === 'play' && G.undo.length) },
+    '-',
+    { t: 'Deck…', f: deckDialog },
+    { t: 'CPU Speed: Slow', chk: O.speed === 'slow', f: () => setSpeed('slow') },
+    { t: 'CPU Speed: Normal', chk: O.speed === 'normal', f: () => setSpeed('normal') },
+    { t: 'CPU Speed: Fast', chk: O.speed === 'fast', f: () => setSpeed('fast') },
+    '-',
+    { t: 'Game Log…', k: 'Ctrl+L', f: logDialog },
+    { t: 'Statistics…', f: statsDialog }
+  ],
+  help: () => [{ t: 'How to Play', k: 'F1', f: helpDialog }, { t: 'How the CPU Plays', f: cpuDialog }, '-', { t: 'About Mania Rummy', f: aboutDialog }]
+};
+function setSpeed(s) { O.speed = s; store.set('opts', O); }
+let openMenu = null;
+function closeMenus() { document.querySelectorAll('.menu').forEach(m => m.remove()); document.querySelectorAll('.menubar>div').forEach(x => x.classList.remove('open')); openMenu = null; }
+function showMenu(btn) {
+  const name = btn.dataset.menu; closeMenus(); openMenu = name; btn.classList.add('open');
+  const m = document.createElement('div'); m.className = 'menu';
+  const items = MENUS[name]();
+  m.innerHTML = items.map((it, k) => it === '-' ? '<hr>' : `<div class="mi${it.dis ? ' dis' : ''}" data-k="${k}"><span>${it.chk ? '✓' : ''}</span><span>${esc(it.t)}</span><span class="k">${it.k || ''}</span></div>`).join('');
+  const r = btn.getBoundingClientRect(); m.style.left = r.left + 'px'; m.style.top = r.bottom + 'px'; m.style.position = 'fixed';
+  document.body.appendChild(m);
+  m.addEventListener('click', e => { const mi = e.target.closest('.mi'); if (!mi || mi.classList.contains('dis')) return; closeMenus(); items[+mi.dataset.k].f(); });
+}
+document.querySelectorAll('.menubar>div').forEach(b => {
+  b.addEventListener('click', e => { e.stopPropagation(); openMenu === b.dataset.menu ? closeMenus() : showMenu(b); });
+  b.addEventListener('pointerenter', () => { if (openMenu && openMenu !== b.dataset.menu) showMenu(b); });
+});
+document.addEventListener('click', () => closeMenus());
+function doUndo() { if (G && G.turn === 0 && !busy && G.phase === 'play' && MR.undo(G)) { sel.clear(); render(); status('Undone.'); } }
+
+// ---------- table & hand input ----------
+$('#stock').addEventListener('click', () => humanDraw('stock'));
+$('#discard').addEventListener('click', () => {
+  if (!G) return;
+  if (G.phase === 'draw') return humanDraw('discard');
+  if (myTurn('play') && sel.size === 1) humanDiscard([...sel][0]);
+});
+$('#table').addEventListener('click', e => { const m = e.target.closest('.meld'); if (m) humanMeldClick(+m.dataset.m); });
+$('#bMeld').addEventListener('click', humanMeld);
+$('#bDisc').addEventListener('click', () => { if (sel.size === 1) humanDiscard([...sel][0]); });
+$('#bUndo').addEventListener('click', doUndo);
+$('#bSort').addEventListener('click', () => { sortHand(sortMode); sortMode = sortMode === 'suit' ? 'rank' : 'suit'; render(); });
+$('#bHint').addEventListener('click', hint);
+let drag = null, lastTap = { id: -1, t: 0 };
+$('#hand').addEventListener('pointerdown', e => {
+  const el = e.target.closest('.card'); if (!el || !G || e.button > 0) return;
+  drag = { id: +el.dataset.id, el, x0: e.clientX, y0: e.clientY, moved: false, ghost: null, pid: e.pointerId };
+  el.setPointerCapture(e.pointerId);
+});
+$('#hand').addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.pid) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 7) return;
+  if (!drag.moved) {
+    drag.moved = true;
+    const c = me().hand.find(x => x.id === drag.id);
+    drag.ghost = document.createElement('div'); drag.ghost.className = 'drag'; drag.ghost.innerHTML = faceImg(c);
+    document.body.appendChild(drag.ghost); drag.el.classList.add('ghosted');
+    const r = drag.el.getBoundingClientRect(); drag.dx = drag.x0 - r.left; drag.dy = drag.y0 - r.top;
+  }
+  drag.ghost.style.left = (e.clientX - drag.dx) + 'px'; drag.ghost.style.top = (e.clientY - drag.dy) + 'px';
+});
+function endDrag(e) {
+  if (!drag || e.pointerId !== drag.pid) return;
+  const d = drag; drag = null;
+  if (!d.moved) {
+    const now = Date.now();
+    if (lastTap.id === d.id && now - lastTap.t < 380) { lastTap = { id: -1, t: 0 }; if (myTurn('play')) { humanDiscard(d.id); return; } }
+    lastTap = { id: d.id, t: now };
+    sel.has(d.id) ? sel.delete(d.id) : sel.add(d.id); render(); return;
+  }
+  d.ghost.remove(); d.el.classList.remove('ghosted');
+  const under = document.elementFromPoint(e.clientX, e.clientY);
+  if (!under) return render();
+  if (under.closest('#discard')) { if (G.phase === 'play' && G.turn === 0) return humanDiscard(d.id); return render(); }
+  const ml = under.closest('.meld');
+  if (ml) { sel.clear(); sel.add(d.id); render(); return humanMeldClick(+ml.dataset.m); }
+  if (under.closest('#table') && sel.has(d.id) && sel.size >= 3) return humanMeld();
+  if (under.closest('#handwrap')) {
+    const h = me().hand, from = h.findIndex(c => c.id === d.id), r = $('#hand').getBoundingClientRect();
+    const n = h.length, cw = cwpx(), off = n > 1 ? Math.max(12, Math.min(cw + 4, (r.width - cw) / (n - 1))) : 1;
+    let to = Math.max(0, Math.min(n - 1, Math.round((e.clientX - d.dx - r.left) / off)));
+    const [c] = h.splice(from, 1); h.splice(to, 0, c);
+  }
+  render();
+}
+$('#hand').addEventListener('pointerup', endDrag);
+$('#hand').addEventListener('pointercancel', e => { if (drag && drag.ghost) { drag.ghost.remove(); drag.el.classList.remove('ghosted'); } drag = null; render(); });
+
+document.addEventListener('keydown', e => {
+  if (layer.classList.contains('on')) return;
+  if (e.key === 'F2') { e.preventDefault(); newGameDialog(); }
+  else if (e.key === 'F1') { e.preventDefault(); helpDialog(); }
+  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); doUndo(); }
+  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'l') { e.preventDefault(); logDialog(); }
+  else if (e.key === 'Escape') closeMenus();
+});
+let rto = 0;
+addEventListener('resize', () => { clearTimeout(rto); rto = setTimeout(() => { size(); render(); }, 60); });
+setInterval(() => {
+  if (G && (G.phase === 'draw' || G.phase === 'play') && !layer.classList.contains('on')) { secs++; $('#score').textContent = `Score: ${me().score}   Time: ${secs}`; }
+}, 1000);
+
+// ---------- boot ----------
+size(); render();
+window.__mr = { get G() { return G; }, startGame, O, render };
+if (!/[?&]nodialog/.test(location.search)) newGameDialog();
+}
+
+</script>
+</body>
+</html>
