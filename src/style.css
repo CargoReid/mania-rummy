@@ -106,6 +106,29 @@ u{text-decoration:underline}
 .fly img{width:100%;height:100%;display:block}
 .drag{position:fixed;z-index:70;pointer-events:none;width:var(--cw);height:var(--ch)}
 .drag img{width:100%;height:100%;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.45))}
+/* character select */
+#select{position:absolute;inset:0;z-index:30;background:var(--felt);display:none;overflow:auto;padding:12px}
+#select.on{display:flex}
+.selwrap{margin:auto;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:660px}
+.seltitle{font:bold 22px "Pixelated MS Sans Serif","MS Sans Serif",Tahoma,sans-serif;color:#fff;text-shadow:2px 2px 0 #000;text-align:center}
+#roster{display:grid;grid-template-columns:repeat(5,auto);gap:14px;justify-content:center}
+.char{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 8px 6px;background:var(--face);border:0;box-shadow:var(--raised);cursor:pointer}
+.char .frame{display:block;padding:4px;background:#008080;box-shadow:var(--sunken)}
+.char img{display:block;width:96px;height:96px;image-rendering:pixelated}
+.char .cname{font-weight:bold;padding:1px 8px}
+.char.picked{box-shadow:var(--sunken);background:repeating-conic-gradient(#fff 0 25%,#c0c0c0 0 50%) 0 0/2px 2px}
+.char.picked .cname{background:var(--navy);color:#fff}
+.char:focus-visible{outline:none}
+.char:focus-visible .cname{outline:1px dotted #ff0;outline-offset:1px}
+.char .you{position:absolute;top:-8px;right:-8px;background:#ff0;border:1px solid #000;box-shadow:1px 1px 0 #000;font-weight:bold;padding:1px 4px}
+.char.flash .frame{animation:flash .45s steps(2,end) 2}
+.selbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.selhint{color:#fff;text-align:center;text-shadow:1px 1px 0 #000}
+.score .who{display:flex;align-items:center;gap:6px}
+.dlg p.quote{margin:-2px 0 6px}
+@media (max-width:640px),(max-height:520px){.char img{width:64px;height:64px}}
+@media (max-width:480px){#roster{grid-template-columns:repeat(3,auto)}}
+@media (prefers-reduced-motion:reduce){.char.flash .frame{animation:none}}
 /* dialogs */
 #layer{position:fixed;inset:0;z-index:80;display:none}
 #layer.on{display:block}

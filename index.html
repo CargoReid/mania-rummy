@@ -116,6 +116,29 @@ u{text-decoration:underline}
 .fly img{width:100%;height:100%;display:block}
 .drag{position:fixed;z-index:70;pointer-events:none;width:var(--cw);height:var(--ch)}
 .drag img{width:100%;height:100%;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.45))}
+/* character select */
+#select{position:absolute;inset:0;z-index:30;background:var(--felt);display:none;overflow:auto;padding:12px}
+#select.on{display:flex}
+.selwrap{margin:auto;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:660px}
+.seltitle{font:bold 22px "Pixelated MS Sans Serif","MS Sans Serif",Tahoma,sans-serif;color:#fff;text-shadow:2px 2px 0 #000;text-align:center}
+#roster{display:grid;grid-template-columns:repeat(5,auto);gap:14px;justify-content:center}
+.char{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 8px 6px;background:var(--face);border:0;box-shadow:var(--raised);cursor:pointer}
+.char .frame{display:block;padding:4px;background:#008080;box-shadow:var(--sunken)}
+.char img{display:block;width:96px;height:96px;image-rendering:pixelated}
+.char .cname{font-weight:bold;padding:1px 8px}
+.char.picked{box-shadow:var(--sunken);background:repeating-conic-gradient(#fff 0 25%,#c0c0c0 0 50%) 0 0/2px 2px}
+.char.picked .cname{background:var(--navy);color:#fff}
+.char:focus-visible{outline:none}
+.char:focus-visible .cname{outline:1px dotted #ff0;outline-offset:1px}
+.char .you{position:absolute;top:-8px;right:-8px;background:#ff0;border:1px solid #000;box-shadow:1px 1px 0 #000;font-weight:bold;padding:1px 4px}
+.char.flash .frame{animation:flash .45s steps(2,end) 2}
+.selbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.selhint{color:#fff;text-align:center;text-shadow:1px 1px 0 #000}
+.score .who{display:flex;align-items:center;gap:6px}
+.dlg p.quote{margin:-2px 0 6px}
+@media (max-width:640px),(max-height:520px){.char img{width:64px;height:64px}}
+@media (max-width:480px){#roster{grid-template-columns:repeat(3,auto)}}
+@media (prefers-reduced-motion:reduce){.char.flash .frame{animation:none}}
 /* dialogs */
 #layer{position:fixed;inset:0;z-index:80;display:none}
 #layer.on{display:block}
@@ -203,6 +226,15 @@ select{appearance:none;-webkit-appearance:none;height:21px;padding:2px 22px 2px 
         </div>
       </div>
       <canvas id="fx"></canvas>
+      <div id="select" role="dialog" aria-label="Choose your opponents">
+        <div class="selwrap">
+          <div class="seltitle">Choose Your Opponents</div>
+          <div id="selHint" class="selhint"></div>
+          <div id="roster"></div>
+          <div id="goalTxt" class="selhint"></div>
+          <div class="selbtns"><button class="btn" id="selBack">‹ Back</button><button class="btn" id="selRandom">Random</button><button class="btn def" id="selDeal">Deal</button><button class="btn" id="selCancel">Cancel</button></div>
+        </div>
+      </div>
     </div>
     <div class="statusbar"><p id="msg">Welcome to Mania Rummy.</p><p id="rinfo"></p><p id="score">Score: 0   Time: 0</p></div>
   </div>
@@ -213,6 +245,8 @@ select{appearance:none;-webkit-appearance:none;height:21px;padding:2px 22px 2px 
 <h2>Goal</h2>
 <p>Be the first to reach the points goal. By default that's <b>100</b> against 1 CPU, <b>200</b> against 2 CPUs and <b>300</b> against 3 CPUs. You score by going out first: you collect the value of every card left in your opponents' hands.</p>
 <p>The game lasts at most 13 rounds. If nobody has reached the goal after round 13 (Kings wild), the game ends and the highest score wins.</p>
+<h2>Starting a game</h2>
+<p>Choose <b>Game ▸ Deal New Game</b> (or press F2). Pick how many CPU players you want, the CPU skill and the rules, then press <b>Next</b>. On the <b>Choose Your Opponents</b> screen, click the family members you want to play against (Mike, Dorine, Cathy, Reid or Brooke). They sit at the table in the order you pick them. <b>Random</b> picks for you. Then press <b>Deal</b>.</p>
 <h2>Wild cards change every round</h2>
 <p>Round 1: Aces are wild. Round 2: Twos. Round 3: Threes… Round 13: Kings. A wild card can stand in for any card, and a meld can hold any number of wilds. Wild cards wear a gold ★ badge. On the table, a yellow tag shows which card a wild is standing in for.</p>
 <h2>The deal</h2>
@@ -258,6 +292,16 @@ select{appearance:none;-webkit-appearance:none;height:21px;padding:2px 22px 2px 
 <p><b>Going out:</b> before anything else, each CPU checks whether it can meld and lay off down to one card. If it can, it does.</p>
 <p><b>Last turn:</b> when someone goes out before everyone has played, each CPU lays down and adds everything it can, then throws away its highest-point card, wilds included.</p>
 <p><b>In danger</b> means an opponent who is down is close to going out. A CPU in danger gets rid of points fast: it melds and lays off wilds and dumps high cards.</p>
+<h2>The family at the table</h2>
+<p>The skill level decides how sharp the CPUs are. Each family member also has their own way of playing:</p>
+<ul>
+<li><b>Mike</b> keeps his melds hidden and lays everything down at once to go out. He seldom takes the discard unless it finishes something, remembers every card that's been played, and takes his time.</li>
+<li><b>Dorine</b> loves the discard pile and grabs anything that fits. She adds to melds the moment she can, wilds included once she's nearly out, and is very careful never to throw you a card you can use.</li>
+<li><b>Cathy</b> gets rid of her high cards early so she's never caught with many points, plays defensively as soon as anyone is getting low, and happily spends wilds to lay down quickly.</li>
+<li><b>Reid</b> hoards wild cards for big plays and chases long runs. He ignores danger and takes risks, so he either goes out big or gets caught holding a pile of points. He plays quickly.</li>
+<li><b>Brooke</b> lays down the moment she can, takes discards often and adds to everyone's melds. She's the fastest player at the table.</li>
+</ul>
+<p>They also talk a little in the status bar. Turn that off with <b>Game ▸ CPU Chatter</b>.</p>
 <h2>Skill levels</h2>
 <table>
 <tr><th>Behaviour</th><th>Easy</th><th>Normal</th><th>Hard</th></tr>
@@ -385,7 +429,7 @@ const MR = (() => {
     const n = o.nCpu + 1, NAMES = ['You', 'Mike', 'Dorine', 'Cathy'];
     return {
       opts: o, n, target: TARGET[n],
-      players: Array.from({ length: n }, (_, i) => ({ name: NAMES[i], cpu: i > 0, hand: [], melded: false, score: 0, pickups: [], wins: 0 })),
+      players: Array.from({ length: n }, (_, i) => ({ name: (o.names && o.names[i]) || NAMES[i], cpu: i > 0, hand: [], melded: false, score: 0, pickups: [], wins: 0 })),
       round: 0, dealer: Math.floor(rng() * n), melds: [], stock: [], discard: [], turn: 0, phase: 'idle', history: [], log: [], meldSeq: 0, undo: []
     };
   }
@@ -551,7 +595,27 @@ const MR = (() => {
     normal: { randDiscard: 0,   live: false, dangerLim: 2, feedAny: 0, feedNext: 12, pickupFeed: 0, swap: true, drawTh: 9, takeLayoff: true, takeOut: true, outs: 0, outsMax: 0, meldWild: -12, alpha: 0.7, alphaD: 1.6 },
     hard:   { randDiscard: 0,   live: true,  dangerLim: 3, feedAny: 22, feedNext: 0, pickupFeed: 7, swap: true, drawTh: 7, takeLayoff: true, takeOut: true, outs: 4, outsMax: 5, meldWild: -12, alpha: 0.7, alphaD: 1.6, hold: true }
   };
-  const prof = G => ({ ...PROFILES[G.opts.level], ...(G.opts.tune || {}) });
+  // Family personalities, layered on top of the skill level: `set` replaces a skill setting, `add` nudges it,
+  // `min` raises it to at least that value.
+  // runBias/setBias: how much they value cards that could become runs or sets. wildLayoffAt: hand size at
+  // which they start adding wild cards to melds on the table.
+  const PERSONAS = {
+    mike:   { set: { hold: true, takeLayoff: false, live: true }, add: { drawTh: 5 }, min: { dangerLim: 2 } },
+    dorine: { set: { hold: false, takeLayoff: true, feedAny: 30, pickupFeed: 8, wildLayoffAt: 3 }, add: { drawTh: -5 } },
+    cathy:  { set: { hold: false, meldWild: 0, alpha: 1.3, alphaD: 2.4 }, add: { dangerLim: 1 } },
+    reid:   { set: { hold: false, meldWild: -25, dangerLim: 0, alpha: 0.3, feedAny: 0, feedNext: 0, pickupFeed: 0, runBias: 1.5, setBias: 0.7 } },
+    brooke: { set: { hold: false, takeLayoff: true, meldWild: -4, wildLayoffAt: 4 }, add: { drawTh: -3 } }
+  };
+  function prof(G, i) {
+    const P = { ...PROFILES[G.opts.level] };
+    const ps = i != null && G.players[i] && PERSONAS[G.players[i].style];
+    if (ps) {
+      Object.assign(P, ps.set || {});
+      for (const k in ps.add || {}) P[k] = Math.max(k === 'drawTh' ? 3 : 0, (P[k] || 0) + ps.add[k]);
+      for (const k in ps.min || {}) P[k] = Math.max(P[k] || 0, ps.min[k]);
+    }
+    return Object.assign(P, G.opts.tune || {});
+  }
   // Best way to meld a hand. wildW = value of putting a wild into a meld (negative = reluctant).
   function meldSearch(hand, wr, wv, wildW, keepOne) {
     const nat = [], wild = [];
@@ -614,38 +678,39 @@ const MR = (() => {
   }
 
   function visibleIds(G) { const s = new Set(); G.melds.forEach(m => m.entries.forEach(e => s.add(e.c.id))); G.discard.forEach(c => s.add(c.id)); return s; }
-  function synergy(cards, wr, live) {
+  function synergy(cards, wr, live, P) {
+    const runB = (P && P.runBias) || 1, setB = (P && P.setBias) || 1;
     const nat = cards.filter(c => c.rank !== wr); let s = 0;
     const lv = (r, su) => { if (!live || r < 1 || r > 13) return r >= 1 && r <= 13 ? 1 : 0; return live(r, su) ? 1 : 0.25; };
     for (let a = 0; a < nat.length; a++) for (let b = a + 1; b < nat.length; b++) {
       const x = nat[a], y = nat[b];
       if (x.rank === y.rank) {
         let f = 1; if (live) { const others = SUITS.filter(su => su !== x.suit && su !== y.suit); f = others.some(su => live(x.rank, su)) ? 1 : 0.25; }
-        s += 6 * f;
+        s += 6 * f * setB;
       } else if (x.suit === y.suit) {
         const lo = Math.min(x.rank, y.rank), hi = Math.max(x.rank, y.rank), d = hi - lo;
-        if (d === 1) s += 5 * Math.max(lv(lo - 1, x.suit), lv(hi + 1, x.suit));
-        else if (d === 2) s += 3 * lv(lo + 1, x.suit);
+        if (d === 1) s += 5 * runB * Math.max(lv(lo - 1, x.suit), lv(hi + 1, x.suit));
+        else if (d === 2) s += 3 * runB * lv(lo + 1, x.suit);
       }
     }
     return s + (cards.length - nat.length) * 10;
   }
-  function potential(cards, G, live) {
+  function potential(cards, G, live, P) {
     const wr = G.wildRank, r = meldSearch(cards, wr, G.opts.wildValue, -4, false);
-    return r.v + synergy(cards.filter(c => !r.used.has(c.id)), wr, live);
+    return r.v + synergy(cards.filter(c => !r.used.has(c.id)), wr, live, P);
   }
   function liveFn(G, i) {
-    if (!prof(G).live) return null;
+    if (!prof(G, i).live) return null;
     const seen = visibleIds(G); G.players[i].hand.forEach(c => seen.add(c.id));
     return (r, su) => !seen.has(SUITS.indexOf(su) * 13 + r - 1);
   }
   function danger(G, i) {
     if (G.lastLap) return true;
-    const lim = prof(G).dangerLim;
+    const lim = prof(G, i).dangerLim;
     return G.players.some((q, j) => j !== i && q.melded && q.hand.length <= lim);
   }
   function feedPenalty(G, i, c) {
-    const P = prof(G), wr = G.wildRank, nxt = (i + 1) % G.n;
+    const P = prof(G, i), wr = G.wildRank, nxt = (i + 1) % G.n;
     let f = 0;
     if (G.melds.some(m => layoffOptions(m, c, wr).length)) {
       if (P.feedAny && G.players.some((q, j) => j !== i && q.melded)) f += P.feedAny;
@@ -663,13 +728,13 @@ const MR = (() => {
     if (G.lastLap) return p.hand.slice().sort((a, b) => pen(b, wr, wv) - pen(a, wr, wv))[0].id;
     const nonWild = p.hand.filter(c => c.rank !== wr);
     const cands = nonWild.length ? nonWild : p.hand;
-    if (rng() < prof(G).randDiscard) return cands[Math.floor(rng() * cands.length)].id;
-    const P0 = prof(G), alpha = danger(G, i) ? P0.alphaD : P0.alpha, live = liveFn(G, i);
+    if (rng() < prof(G, i).randDiscard) return cands[Math.floor(rng() * cands.length)].id;
+    const P0 = prof(G, i), alpha = danger(G, i) ? P0.alphaD : P0.alpha, live = liveFn(G, i);
     let best = null, bs = -1e9;
-    const P = prof(G), useOuts = P.outs && p.hand.length <= P.outsMax + 1;
+    const P = P0, useOuts = P.outs && p.hand.length <= P.outsMax + 1;
     for (const c of cands) {
       const rest = p.hand.filter(x => x !== c);
-      let s = potential(rest, G, live) - alpha * rest.reduce((t, x) => t + pen(x, wr, wv), 0) - feedPenalty(G, i, c);
+      let s = potential(rest, G, live, P0) - alpha * rest.reduce((t, x) => t + pen(x, wr, wv), 0) - feedPenalty(G, i, c);
       if (useOuts) s += P.outs * countOuts(G, i, rest);
       if (s > bs || (s === bs && pen(c, wr, wv) > pen(best, wr, wv))) { bs = s; best = c; }
     }
@@ -677,13 +742,13 @@ const MR = (() => {
   }
   function chooseDraw(G, i) {
     if (!canTakeDiscard(G, i)) return 'stock';
-    const p = G.players[i], d = G.discard[G.discard.length - 1], P = prof(G), wr = G.wildRank;
+    const p = G.players[i], d = G.discard[G.discard.length - 1], P = prof(G, i), wr = G.wildRank;
     if (G.lastLap) return leftover(G, i, [...p.hand, d]) - leftover(G, i, p.hand) <= 4 ? 'discard' : 'stock';
     if (p.hand.length === 1) return p.melded && G.melds.some(m => layoffOptions(m, d, wr).length || layoffOptions(m, p.hand[0], wr).length) ? 'discard' : 'stock';
     if (P.takeOut && canGoOutWith([...p.hand, d], p.melded, G.melds, wr, G.opts.wildValue)) return 'discard';
     if (p.melded && P.takeLayoff && G.melds.some(m => layoffOptions(m, d, wr).length)) return 'discard';
     const live = liveFn(G, i);
-    const gain = potential([...p.hand, d], G, live) - potential(p.hand, G, live);
+    const gain = potential([...p.hand, d], G, live, P) - potential(p.hand, G, live, P);
     return gain >= P.drawTh ? 'discard' : 'stock';
   }
   // Points this hand would still hold after one all-out turn (meld, lay off everything, throw the highest card).
@@ -740,19 +805,20 @@ const MR = (() => {
     try {
       const p = G.players[i], wr = G.wildRank;
       const locked = G.mustDiscard != null && p.hand.length === 2;
-      if (p.melded && !locked && prof(G).swap) {
+      const P = prof(G, i);
+      if (p.melded && !locked && P.swap) {
         for (const c of p.hand) for (const m of G.melds) { const so = swapOptions(m, c, wr); if (so.length) return { type: 'swap', cardId: c.id, meldId: m.id, entry: so[0], why: 'grab a wild card' }; }
       }
       const out = canGoOut(G, i), dump = out || danger(G, i);
-      const hold = prof(G).hold && !dump && !p.melded;
+      const hold = P.hold && !dump && !p.melded;
       if (p.hand.length >= 4 && !hold) {
-        const ms = meldSearch(p.hand, wr, G.opts.wildValue, dump ? 35 : prof(G).meldWild, true);
+        const ms = meldSearch(p.hand, wr, G.opts.wildValue, dump ? 35 : P.meldWild, true);
         const g = ms.groups.find(x => x.natural || dump);
         if (g) return { type: 'meld', cardIds: g.cards.map(c => c.id), k: g.k, why: out ? 'going out' : 'meld' };
       }
       if (p.melded && p.hand.length > 1) {
         const order = p.hand.filter(c => c.rank !== wr).sort((a, b) => pen(b, wr, 25) - pen(a, wr, 25));
-        if (dump) order.push(...p.hand.filter(c => c.rank === wr));
+        if (dump || p.hand.length <= (P.wildLayoffAt || 0)) order.push(...p.hand.filter(c => c.rank === wr));
         for (const c of order) for (const m of G.melds) {
           const o = layoffOptions(m, c, wr);
           if (o.length) return { type: 'layoff', cardId: c.id, meldId: m.id, pos: o[o.length - 1].pos };
@@ -769,7 +835,7 @@ const MR = (() => {
   }
 
   return {
-    SUITS, SYM, RT, RNAME, TARGET, PROFILES, RuleError, setRng, shuffle, makeDeck, isRed, cstr, repStr, pen,
+    SUITS, SYM, RT, RNAME, TARGET, PROFILES, PERSONAS, RuleError, setRng, shuffle, makeDeck, isRed, cstr, repStr, pen,
     interpretations, describeInterp, meldStr, layoffOptions, swapOptions,
     newGame, startRound, canTakeDiscard, topIsWild, drawStock, drawDiscard, meld, layoff, swap, discard, undo, endRound,
     meldSearch, chooseDraw, chooseDiscard, nextAction, apply, canGoOut, countOuts, oneCardActive
@@ -1073,14 +1139,87 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('mania98_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('mania98_' + k, JSON.stringify(v)); } catch (e) { } }
 };
-const DEF = { nCpu: 1, level: 'normal', speed: 'normal', deal: 7, oneCard: true, wildValue: 50, reshuffles: 1, target: 'std', back: 'blue', lastTurn: true, v: 2 };
+const DEF = { nCpu: 3, level: 'normal', speed: 'normal', deal: 7, oneCard: true, wildValue: 50, reshuffles: 1, target: 'std', back: 'blue', lastTurn: true, opps: ['mike', 'dorine', 'cathy'], chatter: true, v: 2 };
 const saved = store.get('opts', {}); if (saved.v !== 2) delete saved.wildValue; // wild default changed to 50
 let O = Object.assign({}, DEF, saved, { v: 2 });
+if (!saved.opps) O.opps = ['mike', 'dorine', 'cathy'].slice(0, Math.max(1, Math.min(3, saved.nCpu || 3))); // keep an older saved opponent count
+// the family: anyone can be you, everyone else can be a CPU
+const CHARS = [{ id: 'mike', name: 'Mike' }, { id: 'dorine', name: 'Dorine' }, { id: 'cathy', name: 'Cathy' }, { id: 'reid', name: 'Reid' }, { id: 'brooke', name: 'Brooke' }];
+const charById = id => CHARS.find(c => c.id === id) || CHARS[0];
+// how long each person takes over a move (1 = the chosen CPU speed)
+const THINK = { mike: 1.45, dorine: 1.15, cathy: 1, reid: .85, brooke: .55 };
+// table talk, shown in the status bar
+const LINES = {
+  mike: {
+    take: ["Don't mind if I do.", "That one's mine."],
+    down: ["Surprise!", "Bet you didn't see that coming."],
+    meld: ["Slow and steady."],
+    layoff: ["That fits."],
+    swap: ["I'll take that wild, thank you."],
+    out: ["Read 'em and weep!", "Patience pays.", "Did you think I was napping?", "All at once. That's how it's done."],
+    caught: ["Well, that stings.", "Waited one turn too long."],
+    win: ["Still got it!", "Never underestimate the quiet one."]
+  },
+  dorine: {
+    take: ["Waste not, want not!", "Ooh, I'll take that.", "Somebody has to tidy that pile."],
+    down: ["There we go, dear.", "Now we're cooking."],
+    meld: ["Another one for the table."],
+    layoff: ["That fits right here, dear.", "Every card has a home.", "Don't mind me."],
+    swap: ["I'll trade you for that wild, dear."],
+    out: ["That's me out, dear!", "All tidied up!", "Count 'em up, everyone."],
+    caught: ["Oh, fiddlesticks.", "Oh dear, oh dear."],
+    win: ["Well, would you look at that!", "That's how it's done, dears."]
+  },
+  cathy: {
+    take: ["I'll use that, thanks."],
+    down: ["Getting these down while I can."],
+    meld: ["Safe and sound."],
+    layoff: ["Lightening the load."],
+    dump: ["Out with the big ones.", "Not getting caught with that!", "Better safe than sorry."],
+    swap: ["Thank you very much."],
+    out: ["Done! Count 'em up.", "That's game for this round.", "Nice and safe."],
+    caught: ["I knew I should've dumped that.", "Next time, I'm playing it safe."],
+    win: ["Safety first pays off!", "Slow and sensible wins the race."]
+  },
+  reid: {
+    take: ["I'll take my chances.", "Giddy up."],
+    down: ["Saddle up!", "Here we go!"],
+    meld: ["Yeehaw!"],
+    bigrun: ["Look at the length of that run!", "Now that's a run!"],
+    layoff: ["Tack it on."],
+    hoard: ["Saving my wild for later.", "Fortune favours the bold."],
+    swap: ["I'll be needing that wild, partner."],
+    out: ["Yeehaw!", "Giddy up!", "Ride 'em, cowboy!"],
+    caught: ["Worth the risk.", "Ah, the cowboy way.", "Swing and a miss."],
+    win: ["Saddle up, the champ's in town!", "Yeehaw! Who's buying?"]
+  },
+  brooke: {
+    take: ["Mine!", "Called it.", "Thanks!"],
+    down: ["Down already!", "Too slow!"],
+    meld: ["And another!"],
+    layoff: ["Adding that.", "Yoink."],
+    swap: ["I'll take that wild."],
+    out: ["Speed run complete!", "Done before you blinked.", "Out! Next!"],
+    caught: ["Next round's mine.", "Okay, that one hurt."],
+    win: ["New record!", "GG!"]
+  }
+};
+const lastLine = {};
+function line(i, ev, chance = 1) {
+  if (!O.chatter || !G) return null;
+  const p = G.players[i], L = LINES[p.style] && LINES[p.style][ev];
+  if (!L || Math.random() > chance) return null;
+  let t = L[Math.floor(Math.random() * L.length)];
+  if (L.length > 1 && t === lastLine[p.style]) t = L[(L.indexOf(t) + 1) % L.length];
+  lastLine[p.style] = t;
+  return `${p.name}: "${t}"`;
+}
+function say(i, ev, chance) { const q = line(i, ev, chance); if (q) { status(q); G.log.push(q); } return q; }
 let stats = store.get('stats', { played: 0, won: 0, rounds: 0, roundsWon: 0 });
 const SPEED = { slow: 1100, normal: 650, fast: 280 };
 const spd = () => SPEED[O.speed] || 650;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const idle = async () => { await sleep(0); while (document.querySelector('#layer.on') || drag) await sleep(150); };
+const idle = async () => { await sleep(0); while (document.querySelector('#layer.on') || document.querySelector('#select.on') || drag) await sleep(150); };
 let G = null, sel = new Set(), busy = false, gen = 0, secs = 0, sortMode = 'suit', flashId = null, endAnim = null;
 
 // ---------- images ----------
@@ -1088,7 +1227,7 @@ const FACE = {}, BACK = {}, IMGS = {};
 MR.makeDeck().forEach(c => { FACE[c.id] = ART.face(c); });
 ART.BACKS.forEach(b => { BACK[b] = ART.back(b); });
 // family portraits for the CPU players (pixel icons, 32x32)
-const AVATAR = {"Mike": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACX0lEQVR4XuVVr09bURi9d2GCtbKZIGRDIRBkCZlYMRgqJyeWBUdFl1Sx/QUocF1SsbkFhUSRYqhgE8uSBjESFBAysUwgWiYm3nJu33fzvfvuj+8xyUmavvZ993znnfPd+5S679AVDciE9WJeaaFpPDn5KOpfW21TXZJ/RsCYSRs/am4ausnJlLW22obwqIgHCQHi5sDtl08Fulx4NLaUgMpwRaQQE5BlmXTmwsg5gkRRB4bDoc31LsBMgCOG0BCWFO8e/bQ879bnvJyJGu9A+ibUDN7l95H6tfxKPX94bpvR9grtCt/9b38X1ePTffV05RndL/SUbEMLtzFEAiCvck5weGcAxEQK/Pl6ZT5SuPXgIrEu7rwNOWGIXAJvBPzpgcbWdsl+t4Zj9sUTkzePLFTvE6BxhPLFuAah9FzQWpcE5wNaGvrQOW23IRcCkuOEr2vOS4u9mACxAI7sR69jLXQISyDBmIulbt/blCPkgIuCiBSkzQHpLtB4Gsm0V2metMcD6dtJ6qy8kMHE4YMkcxeSo7jwWsYWi4EX57XRBT4B2Xj8uzipWtszAGcBfrsu4On5OYGanMfGVq83SrG76krNOUBATbgI3pw19sIVwQWY5q3312qwMx+1mYRQHORKszNSb14uqL2DiygHF0Hb0DYHAUSkcPbhrS2hawin5q3P3SCFGw0AAebT7Iym3/3X9j+6535jHV/rqyMe4qWafK2NIJo9nmaw0RPF4wMcdaOhGBAB1EUdp+bSeFz4oqEYMIRZ//AmOTgADSjl+z+uAHDBCIADUElWS+Gztgog4B+QWo2nNiHwnQAAAABJRU5ErkJggg==", "Dorine": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACkElEQVR4Xq1WsUoEMRDNimDhDxxocSCIhcIVFhbC7SfYKSho6SdYXin4A5YKCtpZWt6BhYWFoIUogoWChZVoYbXy5jJxMptk4+mD5S67k8zMezOzW5h8VNa0sL+8Zuj7vE5irME/nNDV6/VMVZFPb31wcGL6/b67r9fWPopUlBUOtoebdnvOtNutkdYI3piwr/FAaMM0h9k6dLvdkddIoixLLSFBS+CoPjw8NYPBgDbD+V/XSppa4Uj8G/WAlC4khZTg36kHpHQpKRioYjAAKSpArrkDmn5j+wHdFbUifHq6owvUoQZ4Dfo+L48bunaIyaWSNJf7+TwNTwIEiE2aulGwubka7BohA40ArwtiVV+WJWW/d/5AVwz8HLZFUUTPk5CDiFpQDxxJ/eTSOu2NSaGfYw0p9ADb2lrDMeTbqwFkqgeOhHb8cn1Dj6c6C9HAQlLYAAieBHrgMPVfF490SbBzQP4H2D4mhUStBlD1KBRIkQJnLRmIgc/jrpDwJJD04z9TNbE8Q3petcJBvZsz79DF1ztPriZpJbwBhKHxeXlM11VrjgZJDmDL+4bvtZ+BpgdR6HVMIxnVr4dPigWGzh57bO+ziecz+T2AHaGW43bTaLAN+koFwKju93e8ossBOmN2exemSR85AQDERk4gwnGj8ywDBfeZhGAkbLZBnVMIfZKlEPsi/rXjpg2UaWt6xRneXh+Z+c6GW78+nzkWkP3b24f3XNrD1qImub5Rc5wCHywDzbGXhSlHcYWD+DBkIBFa/8He1ZLTNDeLXHDAUjYJy17hGAhlKO/lMBIC79P7ZVHUspfGsQxykMNClAFAOtds5DCC/XxGzB418Cv9R2UnxAbqIFkDqS7QaGIkZv8Nue9sgt0O0PsAAAAASUVORK5CYII=", "Cathy": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADIUlEQVR4XsVWPWhTURQ+KQ6hQykipYhDcSghhJBBOkiHTCLFQSR0CB2KZCiZxMFBioQiHZyKg3QKHSSDKHQKxclBikiFEkIIDpKhSMj06BAz9cl3k/N6733nvh8XP3jkvZt7z893vnvvIfrPyKTw76eYCySynWSScnz59TVddHrKcrczoIdbG+qdx+4U83Tyvq3GMZavtzjeSB9zMVn5cPxh537MtDB676oqaKJo5qICUM6RTaG4EmSOTHWADYxJ8zCGQKKCuOFIzU+T9cL6rmHGXotEFtZ3UcpQOVwBhMC1ZvD35uEpjc8+GvPn71XocqYRXScSpAB80AZqdbCoxrXn9KiWC/4anz1JpA+wsnl4GmLBqQHUHVkiEDhHlnamLmAeysL6AFhHNuJ2gUhxEiAIlCcOtigC5QOcOYC6MlxMSHMwNtsJgU1djLEMMHzfp/Kzb4bzYberHj0wzMHcpAgFwHW39/ufH5+ovXURaxdzMFeHroXUGgAm380dkQRJ1yQqQXZtehLq0KnX3xnSGgmRBxHEAxFJolsuFESDOliA9pmiQwxAPwOkzEetn6LzpeqqGFiUvdgSDI5XjO2FzIv74dMPYzoryB5r4xB7F9y8VSMi87IBpCBsYO3497SHcMFmIKM1EgFYC/pB4wLm4JFu09nJaBx+IgP6/c7nAvcGcUHonROv5S4p9S6QADbA0q+jhvH33e3GP3VOdglSNSJpIXVHegCqD3AB1+vtyiv1uPBgr0lXqxW9IQ3BDoIFYdyCAHe+cOyN+oahxaWc2mJX3rYan1s8opXHA3EeJ8X2uJOaiT3j3IZQrLfXJG90fQ0zNurHlC2VaXJeUkP1zwc0HJSJaGgEyoEjYFePiRIYdUdkoNnOmjFo76jXty9PKFs6J8+bHjb4noyXxerAFsqjN69cCpRABaAytqi2UW30qfkCmRI9ffNF/Urf2XmTCRtghHeTEiGi0533ex2n0JApsL92EGQufdvQbcIXi1kxIGWOBbl80bADiqMyZ2ZajeuuGZBsAWDCeRnBucREXOb8P8PlnOFkQDKQVgNxzsHAXx46xeBhS+vUAAAAAElFTkSuQmCC"};
+const AVATAR = {"Mike": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACX0lEQVR4XuVVr09bURi9d2GCtbKZIGRDIRBkCZlYMRgqJyeWBUdFl1Sx/QUocF1SsbkFhUSRYqhgE8uSBjESFBAysUwgWiYm3nJu33fzvfvuj+8xyUmavvZ993znnfPd+5S679AVDciE9WJeaaFpPDn5KOpfW21TXZJ/RsCYSRs/am4ausnJlLW22obwqIgHCQHi5sDtl08Fulx4NLaUgMpwRaQQE5BlmXTmwsg5gkRRB4bDoc31LsBMgCOG0BCWFO8e/bQ879bnvJyJGu9A+ibUDN7l95H6tfxKPX94bpvR9grtCt/9b38X1ePTffV05RndL/SUbEMLtzFEAiCvck5weGcAxEQK/Pl6ZT5SuPXgIrEu7rwNOWGIXAJvBPzpgcbWdsl+t4Zj9sUTkzePLFTvE6BxhPLFuAah9FzQWpcE5wNaGvrQOW23IRcCkuOEr2vOS4u9mACxAI7sR69jLXQISyDBmIulbt/blCPkgIuCiBSkzQHpLtB4Gsm0V2metMcD6dtJ6qy8kMHE4YMkcxeSo7jwWsYWi4EX57XRBT4B2Xj8uzipWtszAGcBfrsu4On5OYGanMfGVq83SrG76krNOUBATbgI3pw19sIVwQWY5q3312qwMx+1mYRQHORKszNSb14uqL2DiygHF0Hb0DYHAUSkcPbhrS2hawin5q3P3SCFGw0AAebT7Iym3/3X9j+6535jHV/rqyMe4qWafK2NIJo9nmaw0RPF4wMcdaOhGBAB1EUdp+bSeFz4oqEYMIRZ//AmOTgADSjl+z+uAHDBCIADUElWS+Gztgog4B+QWo2nNiHwnQAAAABJRU5ErkJggg==", "Dorine": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACkElEQVR4Xq1WsUoEMRDNimDhDxxocSCIhcIVFhbC7SfYKSho6SdYXin4A5YKCtpZWt6BhYWFoIUogoWChZVoYbXy5jJxMptk4+mD5S67k8zMezOzW5h8VNa0sL+8Zuj7vE5irME/nNDV6/VMVZFPb31wcGL6/b67r9fWPopUlBUOtoebdnvOtNutkdYI3piwr/FAaMM0h9k6dLvdkddIoixLLSFBS+CoPjw8NYPBgDbD+V/XSppa4Uj8G/WAlC4khZTg36kHpHQpKRioYjAAKSpArrkDmn5j+wHdFbUifHq6owvUoQZ4Dfo+L48bunaIyaWSNJf7+TwNTwIEiE2aulGwubka7BohA40ArwtiVV+WJWW/d/5AVwz8HLZFUUTPk5CDiFpQDxxJ/eTSOu2NSaGfYw0p9ADb2lrDMeTbqwFkqgeOhHb8cn1Dj6c6C9HAQlLYAAieBHrgMPVfF490SbBzQP4H2D4mhUStBlD1KBRIkQJnLRmIgc/jrpDwJJD04z9TNbE8Q3petcJBvZsz79DF1ztPriZpJbwBhKHxeXlM11VrjgZJDmDL+4bvtZ+BpgdR6HVMIxnVr4dPigWGzh57bO+ziecz+T2AHaGW43bTaLAN+koFwKju93e8ossBOmN2exemSR85AQDERk4gwnGj8ywDBfeZhGAkbLZBnVMIfZKlEPsi/rXjpg2UaWt6xRneXh+Z+c6GW78+nzkWkP3b24f3XNrD1qImub5Rc5wCHywDzbGXhSlHcYWD+DBkIBFa/8He1ZLTNDeLXHDAUjYJy17hGAhlKO/lMBIC79P7ZVHUspfGsQxykMNClAFAOtds5DCC/XxGzB418Cv9R2UnxAbqIFkDqS7QaGIkZv8Nue9sgt0O0PsAAAAASUVORK5CYII=", "Cathy": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADIUlEQVR4XsVWPWhTURQ+KQ6hQykipYhDcSghhJBBOkiHTCLFQSR0CB2KZCiZxMFBioQiHZyKg3QKHSSDKHQKxclBikiFEkIIDpKhSMj06BAz9cl3k/N6733nvh8XP3jkvZt7z893vnvvIfrPyKTw76eYCySynWSScnz59TVddHrKcrczoIdbG+qdx+4U83Tyvq3GMZavtzjeSB9zMVn5cPxh537MtDB676oqaKJo5qICUM6RTaG4EmSOTHWADYxJ8zCGQKKCuOFIzU+T9cL6rmHGXotEFtZ3UcpQOVwBhMC1ZvD35uEpjc8+GvPn71XocqYRXScSpAB80AZqdbCoxrXn9KiWC/4anz1JpA+wsnl4GmLBqQHUHVkiEDhHlnamLmAeysL6AFhHNuJ2gUhxEiAIlCcOtigC5QOcOYC6MlxMSHMwNtsJgU1djLEMMHzfp/Kzb4bzYberHj0wzMHcpAgFwHW39/ufH5+ovXURaxdzMFeHroXUGgAm380dkQRJ1yQqQXZtehLq0KnX3xnSGgmRBxHEAxFJolsuFESDOliA9pmiQwxAPwOkzEetn6LzpeqqGFiUvdgSDI5XjO2FzIv74dMPYzoryB5r4xB7F9y8VSMi87IBpCBsYO3497SHcMFmIKM1EgFYC/pB4wLm4JFu09nJaBx+IgP6/c7nAvcGcUHonROv5S4p9S6QADbA0q+jhvH33e3GP3VOdglSNSJpIXVHegCqD3AB1+vtyiv1uPBgr0lXqxW9IQ3BDoIFYdyCAHe+cOyN+oahxaWc2mJX3rYan1s8opXHA3EeJ8X2uJOaiT3j3IZQrLfXJG90fQ0zNurHlC2VaXJeUkP1zwc0HJSJaGgEyoEjYFePiRIYdUdkoNnOmjFo76jXty9PKFs6J8+bHjb4noyXxerAFsqjN69cCpRABaAytqi2UW30qfkCmRI9ffNF/Urf2XmTCRtghHeTEiGi0533ex2n0JApsL92EGQufdvQbcIXi1kxIGWOBbl80bADiqMyZ2ZajeuuGZBsAWDCeRnBucREXOb8P8PlnOFkQDKQVgNxzsHAXx46xeBhS+vUAAAAAElFTkSuQmCC", "Reid": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACWUlEQVR4XsWWPUsDQRCGJyIpgqVFsBSLIIdIsDgwRaq0WoRgJSKx8BCx8Af4AyxEJIKGFFaijZ2QykIhNoeEQ1IES0lhKQppTma9PXb39uuSiA8Id87OvLMzs5sD+GcyKfRDZq3Kz2YNh20CYaGwFDv2el36TP2JsGSNMf5UigrEVKtbVAyFSXKseBqm0yxGHKcIQeCT51FFWdgKsP37a2ItmgDtsTEJuvsx4LS4FmBJe70uJsEOT9hoXI2k53mbiVhi2+IpVkz5RJGdEm6nkxgqG6JjTLTFcxrPwKSTYe4OTld3URgHMiVSLe09cHdQBscpp9ThCYIHWD95UMZQJRB+dW6gfd2AOWcR2n5LGqBS3Cb/19kxAYyVc2viiSBY34Rru/eQiWaWJOe3OGGZ3QbrBL6fb4kwC1sBmd0GbQKVDQ+Gj68AOXWZKbI2oC/G0KE9BbhjkgAAZEuLiTjvwa8N50SE9cu5NdmRJxgTUEHFKbIkKLoErGbgcG8flufz+pa27zj7y9sAjs9O9T4GsAWht5IPL2rL5Bk/Pmz+cC36oC/jJ0XXAoTMwTjoyo+YPskyGEDstw3oYxI3DaFI2t8GU3WNCYQfn8M4idmZLPSbRzabh4X6EYi+qhMnawEZtGZnQEQpGBADm5CJYyxmeDkS3wPR4pi6m0/sRlUJjTgXj60G91UsiiO2lbARp/GianAzIBVnwUpw741H7r3plfj337IrieJllDdhx++DW1yIA4gB0X65u0rsO+dPCTuLGIsFEzDuXgUKjwpuqO7mQ9NFpAUrQKswKj/91SAz5YTvcAAAAABJRU5ErkJggg==", "Brooke": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACRklEQVR4XsWXvytGURjHD0mSTJIkSZJBepNBZpPBYH4ns7/DH/Amg8Egs4EyGUwyvGEwSLpJkvROErJcfU/v9/bcc8/PW/Ipdd5znvt8v+d57o9DqX+mJ1E/j4yPzhsbqIWbS9Ml/azzrn9PjwyX5g/bGX8H8wcDlFK5FJ6bGFJ3zx9awDQg10DXiFejN1BSp7gLmCBd49629QUMFJg7PzvaL126urFpjQ3hq0Cx+5A4gCG2BC1iJUJVCLUgSpy4TPgIGiDYnVl2G9JEDC4Duvyy9BePHZ0PvZb9JnKesWyFrw3RN6Ess2vndUg2MLi4Xuh8Xh3rsW0uluh7gEA0z3PVXJkq5jDGHA2lkFwB8HV9ovZ2Wur19lb/xhhzdUiuwM/lvVPHtcb3g41kA/3LszoPdy/HXDMxP1aSWi0Ab3vnpURjrfk6HUivAFlobVnHqURXAC8TPG7yTpcmCGLMc4OPpHuAJlykigNvBU5vXio3kM9Eys6JtwJrjXHrZimUHWzrP1BHHCS14C+wGah8CU1w1uPOAcbiIFoi9EU074HSGdAGhG5GJtXYfPm5x1yjnXlbgTYdtjOcEYuDqqxAjkfMtROANd8HJ+H64qBKA1rcR0ichEyArpY2gVLkKB9pdJ50qeRpiGVPgXkAc5l5EFO0YGZxWQfDDAL5z4d5EeNsyDXmAcgl88i4UgWw8HB1qS+COxoict2FGcM8u8OjaqV/oKJRaYFMcPHzrS8CMeIuo8xjM1d5D6ACCAyJY53IMWAO4BInv1TUYR7f7cU3AAAAAElFTkSuQmCC"};
 const ava = name => AVATAR[name] ? `<img class="ava" src="${AVATAR[name]}" alt="${esc(name)}">` : '';
 const ICON = ART.icon(), SUITIMG = {}; MR.SUITS.forEach(su => { SUITIMG[su] = ART.suit(su); });
 document.querySelectorAll('img.ico').forEach(i => { i.src = ICON; });
@@ -1386,32 +1525,43 @@ async function runCpus() {
   busy = true; render();
   try {
     while (G.players[G.turn].cpu && (G.phase === 'draw' || G.phase === 'play')) {
-      const i = G.turn; render();
+      const i = G.turn, p = G.players[i], tk = THINK[p.style] || 1; render();
       await idle(); if (my !== gen) return;
-      status(`${G.players[i].name} is thinking…`);
-      await sleep(spd()); await idle(); if (my !== gen) return;
+      status(`${p.name} is thinking…`);
+      await sleep(spd() * tk); await idle(); if (my !== gen) return;
       if (G.phase === 'draw') {
         const ch = MR.chooseDraw(G, i);
         const fromEl = ch === 'stock' ? $('#stock') : $('#discard'), top = G.discard[G.discard.length - 1];
         ch === 'stock' ? MR.drawStock(G, i) : MR.drawDiscard(G, i);
         await fly(fromEl, oppEl(i), ch === 'discard' ? top : null); if (my !== gen) return;
-        render(); status(G.last); await sleep(spd() * .7); if (my !== gen) return;
+        render(); status(G.last);
+        const q = ch === 'discard' && say(i, 'take', p.style === 'dorine' ? .5 : .25);
+        await sleep(spd() * tk * .7 + (q ? 900 : 0)); if (my !== gen) return;
       }
       let guard = 0;
       while (G.phase === 'play' && G.turn === i) {
         let a = MR.nextAction(G, i);
         if (++guard > 40) a = { type: 'discard', cardId: MR.chooseDiscard(G, i) };
         if (a.type === 'discard') {
-          const c = G.players[i].hand.find(x => x.id === a.cardId);
+          const c = p.hand.find(x => x.id === a.cardId);
           await fly(oppEl(i), $('#discard'), c); if (my !== gen) return;
+          const wilds = p.hand.filter(x => x.rank === G.wildRank).length;
           MR.discard(G, i, a.cardId); render(); status(G.last);
+          if (G.phase === 'draw' || G.phase === 'play') {
+            const q = (MR.pen(c, G.wildRank, G.opts.wildValue) >= 10 && say(i, 'dump', .25)) || (wilds && say(i, 'hoard', .2));
+            if (q) await sleep(900);
+          }
           await announceLap(); if (my !== gen) return;
           break;
         }
-        const r = MR.apply(G, i, a);
+        const wasDown = p.melded, r = MR.apply(G, i, a);
         flashId = a.type === 'meld' ? r.id : a.meldId;
         render(); status(G.last);
-        await sleep(spd()); await idle(); if (my !== gen) return;
+        let q = null;
+        if (a.type === 'meld') q = (r.entries.length >= 5 && r.type === 'run' && say(i, 'bigrun', .8)) || say(i, wasDown ? 'meld' : 'down', wasDown ? .25 : .6);
+        else if (a.type === 'layoff') q = say(i, 'layoff', p.style === 'dorine' ? .4 : .12);
+        else if (a.type === 'swap') q = say(i, 'swap', .6);
+        await sleep(spd() * tk + (q ? 900 : 0)); await idle(); if (my !== gen) return;
       }
     }
   } catch (e) { console.error(e); status('CPU error: ' + e.message); }
@@ -1422,11 +1572,14 @@ async function runCpus() {
 }
 function startGame(o) {
   gen++; busy = false; sel.clear(); stopWin();
-  G = MR.newGame({ nCpu: o.nCpu, level: o.level, deal: o.deal, oneCard: o.oneCard, wildValue: o.wildValue, reshuffles: o.reshuffles, lastTurn: o.lastTurn });
+  const opps = o.opps.slice(0, o.nCpu).map(charById);
+  G = MR.newGame({ nCpu: opps.length, names: ['You', ...opps.map(c => c.name)], level: o.level, deal: o.deal, oneCard: o.oneCard, wildValue: o.wildValue, reshuffles: o.reshuffles, lastTurn: o.lastTurn });
+  opps.forEach((c, k) => { G.players[k + 1].style = c.id; });
   if (o.target !== 'std') G.target = +o.target;
   secs = 0; MR.startRound(G); sortHand(sortMode);
   status(G.last); after();
 }
+const nameOf = j => G.players[j].name;
 function cardsHtml(cards) {
   if (!cards.length) return '<span class="out">none</span>';
   return cards.map(c => `<span class="cc${c.suit === 'H' || c.suit === 'D' ? ' r' : ''}${c.rank === G.result.wildRank ? ' w' : ''}">${MR.RT[c.rank]}<img src="${SUITIMG[c.suit]}" alt="${esc(MR.SYM[c.suit])}"></span>`).join('');
@@ -1451,11 +1604,18 @@ async function endRound() {
   const head = w == null ? 'Nobody went out and the lowest hands tied, so nobody scores this round.'
     : R.blocked ? `Nobody went out before the stock ran out. ${who} had the lowest hand and ${sc} <b>${R.points}</b> points.`
     : `${who} went out and ${sc} <b>${R.points}</b> points.`;
-  const rows = G.players.map((p, j) => `<tr class="${j === w ? 'win' : ''}"><td>${esc(p.name)}</td><td class="cards">${j === w && !R.blocked ? '<span class="out">went out</span>' : cardsHtml(R.hands[j].cards)}</td><td class="num">${j === w ? '+' + R.points : R.hands[j].pts}</td><td class="num">${p.score}</td><td><div class="prog"><i style="width:${Math.min(100, 100 * p.score / G.target)}%"></i></div></td></tr>`).join('');
+  const rows = G.players.map((p, j) => `<tr class="${j === w ? 'win' : ''}"><td><span class="who">${ava(nameOf(j)) || '<span class="ava"></span>'}${esc(nameOf(j))}</span></td><td class="cards">${j === w && !R.blocked ? '<span class="out">went out</span>' : cardsHtml(R.hands[j].cards)}</td><td class="num">${j === w ? '+' + R.points : R.hands[j].pts}</td><td class="num">${p.score}</td><td><div class="prog"><i style="width:${Math.min(100, 100 * p.score / G.target)}%"></i></div></td></tr>`).join('');
   const nextWild = MR.RNAME[(G.round % 13) + 1];
+  let talk = '';
+  if (w != null && w !== 0 && !R.blocked) talk = line(w, 'out') || '';
+  const caught = G.players.map((p, j) => ({ j, pts: R.hands[j].pts, wild: R.hands[j].cards.some(c => c.rank === R.wildRank) })).filter(x => x.j !== w && x.j !== 0 && (x.wild || x.pts >= 30)).sort((a, b) => b.pts - a.pts)[0];
+  const groan = caught ? line(caught.j, 'caught', .8) : null;
+  const cheer = over && G.champion != null && G.champion !== 0 ? line(G.champion, 'win') : null;
+  [talk, groan, cheer].forEach(q => { if (q) G.log.push(q); });
+  const quotes = [talk, groan, cheer].filter(Boolean).map(q => `<p class="quote">${esc(q)}</p>`).join('');
   const star = over ? G.champion : w;
-  const pic = star != null && star !== 0 && ava(G.players[star].name) ? ava(G.players[star].name) : ICONS[over ? 'info' : (w === 0 ? 'info' : 'ask')];
-  const body = `<div class="msgbox" style="max-width:none">${pic}<div><p>${head}</p>${over ? `<p>${gameOverText()}</p>` : `<p>Next: Round ${G.round + 1} of 13, ${nextWild} are wild.</p>`}</div></div>
+  const pic = star != null && ava(nameOf(star)) ? ava(nameOf(star)) : ICONS[over ? 'info' : (w === 0 ? 'info' : 'ask')];
+  const body = `<div class="msgbox" style="max-width:none">${pic}<div><p>${head}</p>${quotes}${over ? `<p>${gameOverText()}</p>` : `<p>Next: Round ${G.round + 1} of 13, ${nextWild} are wild.</p>`}</div></div>
   <table class="score"><tr><th>Player</th><th>Cards left</th><th>Points</th><th>Total</th><th>Goal ${G.target}</th></tr>${rows}</table>`;
   const v = await dialog({ title: over ? 'Game Over' : `Round ${R.round} Over`, body, buttons: over ? [{ label: 'Deal Again', value: 'again', def: true }, { label: 'Close', value: 'close' }] : [{ label: 'Next Round', value: 'next', def: true }], cancel: over ? 'close' : 'next' });
   if (my !== gen) return;
@@ -1508,6 +1668,7 @@ function winAnimation() {
 }
 
 // ---------- menus & option dialogs ----------
+// ---------- new game: settings first, then pick the opponents ----------
 function newGameDialog() {
   const r = (n, v, cur, t) => `<label class="opt"><input type="radio" name="${n}" value="${v}"${String(cur) === String(v) ? ' checked' : ''}><span>${t}</span></label>`;
   const s = (n, cur, list) => `<select name="${n}">${list.map(([v, t]) => `<option value="${v}"${String(cur) === String(v) ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
@@ -1527,12 +1688,54 @@ function newGameDialog() {
   </div></div>`;
   return dialog({
     title: 'Deal New Game', body, width: 'min(560px, calc(100vw - 16px))', cancel: null,
-    buttons: [{ label: 'Deal', def: true, get: d => {
+    buttons: [{ label: 'Next ›', def: true, get: d => {
       const v = n => d.querySelector(`[name=${n}]`), rv = n => d.querySelector(`[name=${n}]:checked`).value;
       return { nCpu: +rv('nCpu'), level: rv('level'), deal: +v('deal').value, wildValue: +v('wildValue').value, target: v('target').value, reshuffles: +v('reshuffles').value, oneCard: v('oneCard').checked, lastTurn: v('lastTurn').checked, speed: v('speed').value };
     } }, { label: 'Cancel', value: null }]
-  }).then(v => { if (!v) return; Object.assign(O, v); store.set('opts', O); startGame(O); });
+  }).then(v => { if (!v) return; Object.assign(O, v); store.set('opts', O); showSelect(); });
 }
+// ---------- choose your opponents ----------
+let picks = [];
+function showSelect() {
+  closeMenus();
+  const n = O.nCpu, keep = O.opps.filter(id => CHARS.some(c => c.id === id));
+  picks = keep.slice(0, n);
+  for (const c of CHARS) if (picks.length < n && !picks.includes(c.id)) picks.push(c.id);
+  drawSelect();
+  $('#select').classList.add('on');
+  const b = document.querySelector('#roster .char'); if (b) b.focus();
+}
+function hideSelect() { $('#select').classList.remove('on'); }
+function drawSelect(flashId) {
+  const n = O.nCpu, goal = O.target === 'std' ? MR.TARGET[n + 1] : +O.target, left = n - picks.length;
+  $('#roster').innerHTML = CHARS.map(c => {
+    const k = picks.indexOf(c.id);
+    return `<button class="char${k >= 0 ? ' picked' : ''}${c.id === flashId ? ' flash' : ''}" data-c="${c.id}" aria-pressed="${k >= 0}"><span class="frame"><img src="${AVATAR[c.name]}" alt=""></span><span class="cname">${esc(c.name)}</span>${k >= 0 ? `<span class="you">${n > 1 ? 'CPU ' + (k + 1) : 'CPU'}</span>` : ''}</button>`;
+  }).join('');
+  $('#selHint').textContent = left > 0 ? `Pick ${left} more ${left === 1 ? 'player' : 'players'} to play against.` : `Ready: you against ${picks.map(id => charById(id).name).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`;
+  $('#goalTxt').textContent = `${n + 1} players · first to ${goal} points · CPU skill: ${O.level[0].toUpperCase() + O.level.slice(1)}`;
+  $('#selDeal').disabled = left !== 0;
+  $('#selCancel').style.display = G ? '' : 'none';
+}
+function pickChar(id) {
+  const k = picks.indexOf(id);
+  if (k >= 0) picks.splice(k, 1);
+  else if (picks.length < O.nCpu) picks.push(id);
+  else if (O.nCpu === 1) picks = [id];
+  else { status(`You've already picked ${O.nCpu}. Click one of them to take them out first.`); $('#selHint').textContent = `You've already picked ${O.nCpu}. Click a picked player to swap them out.`; return; }
+  drawSelect(id);
+  const b = document.querySelector(`#roster .char[data-c="${id}"]`); if (b) b.focus();
+}
+function randomPicks() { const pool = CHARS.map(c => c.id); MR.shuffle(pool); picks = pool.slice(0, O.nCpu); drawSelect(); }
+function dealFromSelect() {
+  if (picks.length !== O.nCpu) return;
+  O.opps = picks.slice(); store.set('opts', O); hideSelect(); startGame(O);
+}
+$('#roster').addEventListener('click', e => { const b = e.target.closest('.char'); if (b) pickChar(b.dataset.c); });
+$('#selDeal').addEventListener('click', dealFromSelect);
+$('#selBack').addEventListener('click', () => { hideSelect(); newGameDialog(); });
+$('#selRandom').addEventListener('click', randomPicks);
+$('#selCancel').addEventListener('click', hideSelect);
 function deckDialog() {
   let pick = O.back;
   return dialog({
@@ -1572,6 +1775,7 @@ const MENUS = {
     { t: 'CPU Speed: Slow', chk: O.speed === 'slow', f: () => setSpeed('slow') },
     { t: 'CPU Speed: Normal', chk: O.speed === 'normal', f: () => setSpeed('normal') },
     { t: 'CPU Speed: Fast', chk: O.speed === 'fast', f: () => setSpeed('fast') },
+    { t: 'CPU Chatter', chk: O.chatter, f: () => { O.chatter = !O.chatter; store.set('opts', O); } },
     '-',
     { t: 'Game Log…', k: 'Ctrl+L', f: logDialog },
     { t: 'Statistics…', f: statsDialog }
@@ -1657,6 +1861,14 @@ $('#hand').addEventListener('pointercancel', e => { if (drag && drag.ghost) { dr
 
 document.addEventListener('keydown', e => {
   if (layer.classList.contains('on')) return;
+  if ($('#select').classList.contains('on')) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const bs = [...document.querySelectorAll('#roster .char')], k = bs.indexOf(document.activeElement);
+      if (k >= 0) { e.preventDefault(); bs[(k + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length].focus(); }
+    }
+    else if (e.key === 'Escape') { hideSelect(); if (!G) newGameDialog(); }
+    return;
+  }
   if (e.key === 'F2') { e.preventDefault(); newGameDialog(); }
   else if (e.key === 'F1') { e.preventDefault(); helpDialog(); }
   else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); doUndo(); }
@@ -1666,7 +1878,7 @@ document.addEventListener('keydown', e => {
 let rto = 0;
 addEventListener('resize', () => { clearTimeout(rto); rto = setTimeout(() => { size(); render(); }, 60); });
 setInterval(() => {
-  if (G && (G.phase === 'draw' || G.phase === 'play') && !layer.classList.contains('on')) { secs++; $('#score').textContent = `Score: ${me().score}   Time: ${secs}`; }
+  if (G && (G.phase === 'draw' || G.phase === 'play') && !layer.classList.contains('on') && !$('#select').classList.contains('on')) { secs++; $('#score').textContent = `Score: ${me().score}   Time: ${secs}`; }
 }, 1000);
 
 // ---------- boot ----------

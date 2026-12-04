@@ -108,7 +108,7 @@ const MR = (() => {
     const n = o.nCpu + 1, NAMES = ['You', 'Mike', 'Dorine', 'Cathy'];
     return {
       opts: o, n, target: TARGET[n],
-      players: Array.from({ length: n }, (_, i) => ({ name: NAMES[i], cpu: i > 0, hand: [], melded: false, score: 0, pickups: [], wins: 0 })),
+      players: Array.from({ length: n }, (_, i) => ({ name: (o.names && o.names[i]) || NAMES[i], cpu: i > 0, hand: [], melded: false, score: 0, pickups: [], wins: 0 })),
       round: 0, dealer: Math.floor(rng() * n), melds: [], stock: [], discard: [], turn: 0, phase: 'idle', history: [], log: [], meldSeq: 0, undo: []
     };
   }
@@ -274,7 +274,27 @@ const MR = (() => {
     normal: { randDiscard: 0,   live: false, dangerLim: 2, feedAny: 0, feedNext: 12, pickupFeed: 0, swap: true, drawTh: 9, takeLayoff: true, takeOut: true, outs: 0, outsMax: 0, meldWild: -12, alpha: 0.7, alphaD: 1.6 },
     hard:   { randDiscard: 0,   live: true,  dangerLim: 3, feedAny: 22, feedNext: 0, pickupFeed: 7, swap: true, drawTh: 7, takeLayoff: true, takeOut: true, outs: 4, outsMax: 5, meldWild: -12, alpha: 0.7, alphaD: 1.6, hold: true }
   };
-  const prof = G => ({ ...PROFILES[G.opts.level], ...(G.opts.tune || {}) });
+  // Family personalities, layered on top of the skill level: `set` replaces a skill setting, `add` nudges it,
+  // `min` raises it to at least that value.
+  // runBias/setBias: how much they value cards that could become runs or sets. wildLayoffAt: hand size at
+  // which they start adding wild cards to melds on the table.
+  const PERSONAS = {
+    mike:   { set: { hold: true, takeLayoff: false, live: true }, add: { drawTh: 5 }, min: { dangerLim: 2 } },
+    dorine: { set: { hold: false, takeLayoff: true, feedAny: 30, pickupFeed: 8, wildLayoffAt: 3 }, add: { drawTh: -5 } },
+    cathy:  { set: { hold: false, meldWild: 0, alpha: 1.3, alphaD: 2.4 }, add: { dangerLim: 1 } },
+    reid:   { set: { hold: false, meldWild: -25, dangerLim: 0, alpha: 0.3, feedAny: 0, feedNext: 0, pickupFeed: 0, runBias: 1.5, setBias: 0.7 } },
+    brooke: { set: { hold: false, takeLayoff: true, meldWild: -4, wildLayoffAt: 4 }, add: { drawTh: -3 } }
+  };
+  function prof(G, i) {
+    const P = { ...PROFILES[G.opts.level] };
+    const ps = i != null && G.players[i] && PERSONAS[G.players[i].style];
+    if (ps) {
+      Object.assign(P, ps.set || {});
+      for (const k in ps.add || {}) P[k] = Math.max(k === 'drawTh' ? 3 : 0, (P[k] || 0) + ps.add[k]);
+      for (const k in ps.min || {}) P[k] = Math.max(P[k] || 0, ps.min[k]);
+    }
+    return Object.assign(P, G.opts.tune || {});
+  }
   // Best way to meld a hand. wildW = value of putting a wild into a meld (negative = reluctant).
   function meldSearch(hand, wr, wv, wildW, keepOne) {
     const nat = [], wild = [];
@@ -337,38 +357,39 @@ const MR = (() => {
   }
 
   function visibleIds(G) { const s = new Set(); G.melds.forEach(m => m.entries.forEach(e => s.add(e.c.id))); G.discard.forEach(c => s.add(c.id)); return s; }
-  function synergy(cards, wr, live) {
+  function synergy(cards, wr, live, P) {
+    const runB = (P && P.runBias) || 1, setB = (P && P.setBias) || 1;
     const nat = cards.filter(c => c.rank !== wr); let s = 0;
     const lv = (r, su) => { if (!live || r < 1 || r > 13) return r >= 1 && r <= 13 ? 1 : 0; return live(r, su) ? 1 : 0.25; };
     for (let a = 0; a < nat.length; a++) for (let b = a + 1; b < nat.length; b++) {
       const x = nat[a], y = nat[b];
       if (x.rank === y.rank) {
         let f = 1; if (live) { const others = SUITS.filter(su => su !== x.suit && su !== y.suit); f = others.some(su => live(x.rank, su)) ? 1 : 0.25; }
-        s += 6 * f;
+        s += 6 * f * setB;
       } else if (x.suit === y.suit) {
         const lo = Math.min(x.rank, y.rank), hi = Math.max(x.rank, y.rank), d = hi - lo;
-        if (d === 1) s += 5 * Math.max(lv(lo - 1, x.suit), lv(hi + 1, x.suit));
-        else if (d === 2) s += 3 * lv(lo + 1, x.suit);
+        if (d === 1) s += 5 * runB * Math.max(lv(lo - 1, x.suit), lv(hi + 1, x.suit));
+        else if (d === 2) s += 3 * runB * lv(lo + 1, x.suit);
       }
     }
     return s + (cards.length - nat.length) * 10;
   }
-  function potential(cards, G, live) {
+  function potential(cards, G, live, P) {
     const wr = G.wildRank, r = meldSearch(cards, wr, G.opts.wildValue, -4, false);
-    return r.v + synergy(cards.filter(c => !r.used.has(c.id)), wr, live);
+    return r.v + synergy(cards.filter(c => !r.used.has(c.id)), wr, live, P);
   }
   function liveFn(G, i) {
-    if (!prof(G).live) return null;
+    if (!prof(G, i).live) return null;
     const seen = visibleIds(G); G.players[i].hand.forEach(c => seen.add(c.id));
     return (r, su) => !seen.has(SUITS.indexOf(su) * 13 + r - 1);
   }
   function danger(G, i) {
     if (G.lastLap) return true;
-    const lim = prof(G).dangerLim;
+    const lim = prof(G, i).dangerLim;
     return G.players.some((q, j) => j !== i && q.melded && q.hand.length <= lim);
   }
   function feedPenalty(G, i, c) {
-    const P = prof(G), wr = G.wildRank, nxt = (i + 1) % G.n;
+    const P = prof(G, i), wr = G.wildRank, nxt = (i + 1) % G.n;
     let f = 0;
     if (G.melds.some(m => layoffOptions(m, c, wr).length)) {
       if (P.feedAny && G.players.some((q, j) => j !== i && q.melded)) f += P.feedAny;
@@ -386,13 +407,13 @@ const MR = (() => {
     if (G.lastLap) return p.hand.slice().sort((a, b) => pen(b, wr, wv) - pen(a, wr, wv))[0].id;
     const nonWild = p.hand.filter(c => c.rank !== wr);
     const cands = nonWild.length ? nonWild : p.hand;
-    if (rng() < prof(G).randDiscard) return cands[Math.floor(rng() * cands.length)].id;
-    const P0 = prof(G), alpha = danger(G, i) ? P0.alphaD : P0.alpha, live = liveFn(G, i);
+    if (rng() < prof(G, i).randDiscard) return cands[Math.floor(rng() * cands.length)].id;
+    const P0 = prof(G, i), alpha = danger(G, i) ? P0.alphaD : P0.alpha, live = liveFn(G, i);
     let best = null, bs = -1e9;
-    const P = prof(G), useOuts = P.outs && p.hand.length <= P.outsMax + 1;
+    const P = P0, useOuts = P.outs && p.hand.length <= P.outsMax + 1;
     for (const c of cands) {
       const rest = p.hand.filter(x => x !== c);
-      let s = potential(rest, G, live) - alpha * rest.reduce((t, x) => t + pen(x, wr, wv), 0) - feedPenalty(G, i, c);
+      let s = potential(rest, G, live, P0) - alpha * rest.reduce((t, x) => t + pen(x, wr, wv), 0) - feedPenalty(G, i, c);
       if (useOuts) s += P.outs * countOuts(G, i, rest);
       if (s > bs || (s === bs && pen(c, wr, wv) > pen(best, wr, wv))) { bs = s; best = c; }
     }
@@ -400,13 +421,13 @@ const MR = (() => {
   }
   function chooseDraw(G, i) {
     if (!canTakeDiscard(G, i)) return 'stock';
-    const p = G.players[i], d = G.discard[G.discard.length - 1], P = prof(G), wr = G.wildRank;
+    const p = G.players[i], d = G.discard[G.discard.length - 1], P = prof(G, i), wr = G.wildRank;
     if (G.lastLap) return leftover(G, i, [...p.hand, d]) - leftover(G, i, p.hand) <= 4 ? 'discard' : 'stock';
     if (p.hand.length === 1) return p.melded && G.melds.some(m => layoffOptions(m, d, wr).length || layoffOptions(m, p.hand[0], wr).length) ? 'discard' : 'stock';
     if (P.takeOut && canGoOutWith([...p.hand, d], p.melded, G.melds, wr, G.opts.wildValue)) return 'discard';
     if (p.melded && P.takeLayoff && G.melds.some(m => layoffOptions(m, d, wr).length)) return 'discard';
     const live = liveFn(G, i);
-    const gain = potential([...p.hand, d], G, live) - potential(p.hand, G, live);
+    const gain = potential([...p.hand, d], G, live, P) - potential(p.hand, G, live, P);
     return gain >= P.drawTh ? 'discard' : 'stock';
   }
   // Points this hand would still hold after one all-out turn (meld, lay off everything, throw the highest card).
@@ -463,19 +484,20 @@ const MR = (() => {
     try {
       const p = G.players[i], wr = G.wildRank;
       const locked = G.mustDiscard != null && p.hand.length === 2;
-      if (p.melded && !locked && prof(G).swap) {
+      const P = prof(G, i);
+      if (p.melded && !locked && P.swap) {
         for (const c of p.hand) for (const m of G.melds) { const so = swapOptions(m, c, wr); if (so.length) return { type: 'swap', cardId: c.id, meldId: m.id, entry: so[0], why: 'grab a wild card' }; }
       }
       const out = canGoOut(G, i), dump = out || danger(G, i);
-      const hold = prof(G).hold && !dump && !p.melded;
+      const hold = P.hold && !dump && !p.melded;
       if (p.hand.length >= 4 && !hold) {
-        const ms = meldSearch(p.hand, wr, G.opts.wildValue, dump ? 35 : prof(G).meldWild, true);
+        const ms = meldSearch(p.hand, wr, G.opts.wildValue, dump ? 35 : P.meldWild, true);
         const g = ms.groups.find(x => x.natural || dump);
         if (g) return { type: 'meld', cardIds: g.cards.map(c => c.id), k: g.k, why: out ? 'going out' : 'meld' };
       }
       if (p.melded && p.hand.length > 1) {
         const order = p.hand.filter(c => c.rank !== wr).sort((a, b) => pen(b, wr, 25) - pen(a, wr, 25));
-        if (dump) order.push(...p.hand.filter(c => c.rank === wr));
+        if (dump || p.hand.length <= (P.wildLayoffAt || 0)) order.push(...p.hand.filter(c => c.rank === wr));
         for (const c of order) for (const m of G.melds) {
           const o = layoffOptions(m, c, wr);
           if (o.length) return { type: 'layoff', cardId: c.id, meldId: m.id, pos: o[o.length - 1].pos };
@@ -492,7 +514,7 @@ const MR = (() => {
   }
 
   return {
-    SUITS, SYM, RT, RNAME, TARGET, PROFILES, RuleError, setRng, shuffle, makeDeck, isRed, cstr, repStr, pen,
+    SUITS, SYM, RT, RNAME, TARGET, PROFILES, PERSONAS, RuleError, setRng, shuffle, makeDeck, isRed, cstr, repStr, pen,
     interpretations, describeInterp, meldStr, layoffOptions, swapOptions,
     newGame, startRound, canTakeDiscard, topIsWild, drawStock, drawDiscard, meld, layoff, swap, discard, undo, endRound,
     meldSearch, chooseDraw, chooseDiscard, nextAction, apply, canGoOut, countOuts, oneCardActive

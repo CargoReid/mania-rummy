@@ -5,14 +5,87 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('mania98_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('mania98_' + k, JSON.stringify(v)); } catch (e) { } }
 };
-const DEF = { nCpu: 1, level: 'normal', speed: 'normal', deal: 7, oneCard: true, wildValue: 50, reshuffles: 1, target: 'std', back: 'blue', lastTurn: true, v: 2 };
+const DEF = { nCpu: 3, level: 'normal', speed: 'normal', deal: 7, oneCard: true, wildValue: 50, reshuffles: 1, target: 'std', back: 'blue', lastTurn: true, opps: ['mike', 'dorine', 'cathy'], chatter: true, v: 2 };
 const saved = store.get('opts', {}); if (saved.v !== 2) delete saved.wildValue; // wild default changed to 50
 let O = Object.assign({}, DEF, saved, { v: 2 });
+if (!saved.opps) O.opps = ['mike', 'dorine', 'cathy'].slice(0, Math.max(1, Math.min(3, saved.nCpu || 3))); // keep an older saved opponent count
+// the family: anyone can be you, everyone else can be a CPU
+const CHARS = [{ id: 'mike', name: 'Mike' }, { id: 'dorine', name: 'Dorine' }, { id: 'cathy', name: 'Cathy' }, { id: 'reid', name: 'Reid' }, { id: 'brooke', name: 'Brooke' }];
+const charById = id => CHARS.find(c => c.id === id) || CHARS[0];
+// how long each person takes over a move (1 = the chosen CPU speed)
+const THINK = { mike: 1.45, dorine: 1.15, cathy: 1, reid: .85, brooke: .55 };
+// table talk, shown in the status bar
+const LINES = {
+  mike: {
+    take: ["Don't mind if I do.", "That one's mine."],
+    down: ["Surprise!", "Bet you didn't see that coming."],
+    meld: ["Slow and steady."],
+    layoff: ["That fits."],
+    swap: ["I'll take that wild, thank you."],
+    out: ["Read 'em and weep!", "Patience pays.", "Did you think I was napping?", "All at once. That's how it's done."],
+    caught: ["Well, that stings.", "Waited one turn too long."],
+    win: ["Still got it!", "Never underestimate the quiet one."]
+  },
+  dorine: {
+    take: ["Waste not, want not!", "Ooh, I'll take that.", "Somebody has to tidy that pile."],
+    down: ["There we go, dear.", "Now we're cooking."],
+    meld: ["Another one for the table."],
+    layoff: ["That fits right here, dear.", "Every card has a home.", "Don't mind me."],
+    swap: ["I'll trade you for that wild, dear."],
+    out: ["That's me out, dear!", "All tidied up!", "Count 'em up, everyone."],
+    caught: ["Oh, fiddlesticks.", "Oh dear, oh dear."],
+    win: ["Well, would you look at that!", "That's how it's done, dears."]
+  },
+  cathy: {
+    take: ["I'll use that, thanks."],
+    down: ["Getting these down while I can."],
+    meld: ["Safe and sound."],
+    layoff: ["Lightening the load."],
+    dump: ["Out with the big ones.", "Not getting caught with that!", "Better safe than sorry."],
+    swap: ["Thank you very much."],
+    out: ["Done! Count 'em up.", "That's game for this round.", "Nice and safe."],
+    caught: ["I knew I should've dumped that.", "Next time, I'm playing it safe."],
+    win: ["Safety first pays off!", "Slow and sensible wins the race."]
+  },
+  reid: {
+    take: ["I'll take my chances.", "Giddy up."],
+    down: ["Saddle up!", "Here we go!"],
+    meld: ["Yeehaw!"],
+    bigrun: ["Look at the length of that run!", "Now that's a run!"],
+    layoff: ["Tack it on."],
+    hoard: ["Saving my wild for later.", "Fortune favours the bold."],
+    swap: ["I'll be needing that wild, partner."],
+    out: ["Yeehaw!", "Giddy up!", "Ride 'em, cowboy!"],
+    caught: ["Worth the risk.", "Ah, the cowboy way.", "Swing and a miss."],
+    win: ["Saddle up, the champ's in town!", "Yeehaw! Who's buying?"]
+  },
+  brooke: {
+    take: ["Mine!", "Called it.", "Thanks!"],
+    down: ["Down already!", "Too slow!"],
+    meld: ["And another!"],
+    layoff: ["Adding that.", "Yoink."],
+    swap: ["I'll take that wild."],
+    out: ["Speed run complete!", "Done before you blinked.", "Out! Next!"],
+    caught: ["Next round's mine.", "Okay, that one hurt."],
+    win: ["New record!", "GG!"]
+  }
+};
+const lastLine = {};
+function line(i, ev, chance = 1) {
+  if (!O.chatter || !G) return null;
+  const p = G.players[i], L = LINES[p.style] && LINES[p.style][ev];
+  if (!L || Math.random() > chance) return null;
+  let t = L[Math.floor(Math.random() * L.length)];
+  if (L.length > 1 && t === lastLine[p.style]) t = L[(L.indexOf(t) + 1) % L.length];
+  lastLine[p.style] = t;
+  return `${p.name}: "${t}"`;
+}
+function say(i, ev, chance) { const q = line(i, ev, chance); if (q) { status(q); G.log.push(q); } return q; }
 let stats = store.get('stats', { played: 0, won: 0, rounds: 0, roundsWon: 0 });
 const SPEED = { slow: 1100, normal: 650, fast: 280 };
 const spd = () => SPEED[O.speed] || 650;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const idle = async () => { await sleep(0); while (document.querySelector('#layer.on') || drag) await sleep(150); };
+const idle = async () => { await sleep(0); while (document.querySelector('#layer.on') || document.querySelector('#select.on') || drag) await sleep(150); };
 let G = null, sel = new Set(), busy = false, gen = 0, secs = 0, sortMode = 'suit', flashId = null, endAnim = null;
 
 // ---------- images ----------
@@ -318,32 +391,43 @@ async function runCpus() {
   busy = true; render();
   try {
     while (G.players[G.turn].cpu && (G.phase === 'draw' || G.phase === 'play')) {
-      const i = G.turn; render();
+      const i = G.turn, p = G.players[i], tk = THINK[p.style] || 1; render();
       await idle(); if (my !== gen) return;
-      status(`${G.players[i].name} is thinking…`);
-      await sleep(spd()); await idle(); if (my !== gen) return;
+      status(`${p.name} is thinking…`);
+      await sleep(spd() * tk); await idle(); if (my !== gen) return;
       if (G.phase === 'draw') {
         const ch = MR.chooseDraw(G, i);
         const fromEl = ch === 'stock' ? $('#stock') : $('#discard'), top = G.discard[G.discard.length - 1];
         ch === 'stock' ? MR.drawStock(G, i) : MR.drawDiscard(G, i);
         await fly(fromEl, oppEl(i), ch === 'discard' ? top : null); if (my !== gen) return;
-        render(); status(G.last); await sleep(spd() * .7); if (my !== gen) return;
+        render(); status(G.last);
+        const q = ch === 'discard' && say(i, 'take', p.style === 'dorine' ? .5 : .25);
+        await sleep(spd() * tk * .7 + (q ? 900 : 0)); if (my !== gen) return;
       }
       let guard = 0;
       while (G.phase === 'play' && G.turn === i) {
         let a = MR.nextAction(G, i);
         if (++guard > 40) a = { type: 'discard', cardId: MR.chooseDiscard(G, i) };
         if (a.type === 'discard') {
-          const c = G.players[i].hand.find(x => x.id === a.cardId);
+          const c = p.hand.find(x => x.id === a.cardId);
           await fly(oppEl(i), $('#discard'), c); if (my !== gen) return;
+          const wilds = p.hand.filter(x => x.rank === G.wildRank).length;
           MR.discard(G, i, a.cardId); render(); status(G.last);
+          if (G.phase === 'draw' || G.phase === 'play') {
+            const q = (MR.pen(c, G.wildRank, G.opts.wildValue) >= 10 && say(i, 'dump', .25)) || (wilds && say(i, 'hoard', .2));
+            if (q) await sleep(900);
+          }
           await announceLap(); if (my !== gen) return;
           break;
         }
-        const r = MR.apply(G, i, a);
+        const wasDown = p.melded, r = MR.apply(G, i, a);
         flashId = a.type === 'meld' ? r.id : a.meldId;
         render(); status(G.last);
-        await sleep(spd()); await idle(); if (my !== gen) return;
+        let q = null;
+        if (a.type === 'meld') q = (r.entries.length >= 5 && r.type === 'run' && say(i, 'bigrun', .8)) || say(i, wasDown ? 'meld' : 'down', wasDown ? .25 : .6);
+        else if (a.type === 'layoff') q = say(i, 'layoff', p.style === 'dorine' ? .4 : .12);
+        else if (a.type === 'swap') q = say(i, 'swap', .6);
+        await sleep(spd() * tk + (q ? 900 : 0)); await idle(); if (my !== gen) return;
       }
     }
   } catch (e) { console.error(e); status('CPU error: ' + e.message); }
@@ -354,11 +438,14 @@ async function runCpus() {
 }
 function startGame(o) {
   gen++; busy = false; sel.clear(); stopWin();
-  G = MR.newGame({ nCpu: o.nCpu, level: o.level, deal: o.deal, oneCard: o.oneCard, wildValue: o.wildValue, reshuffles: o.reshuffles, lastTurn: o.lastTurn });
+  const opps = o.opps.slice(0, o.nCpu).map(charById);
+  G = MR.newGame({ nCpu: opps.length, names: ['You', ...opps.map(c => c.name)], level: o.level, deal: o.deal, oneCard: o.oneCard, wildValue: o.wildValue, reshuffles: o.reshuffles, lastTurn: o.lastTurn });
+  opps.forEach((c, k) => { G.players[k + 1].style = c.id; });
   if (o.target !== 'std') G.target = +o.target;
   secs = 0; MR.startRound(G); sortHand(sortMode);
   status(G.last); after();
 }
+const nameOf = j => G.players[j].name;
 function cardsHtml(cards) {
   if (!cards.length) return '<span class="out">none</span>';
   return cards.map(c => `<span class="cc${c.suit === 'H' || c.suit === 'D' ? ' r' : ''}${c.rank === G.result.wildRank ? ' w' : ''}">${MR.RT[c.rank]}<img src="${SUITIMG[c.suit]}" alt="${esc(MR.SYM[c.suit])}"></span>`).join('');
@@ -383,11 +470,18 @@ async function endRound() {
   const head = w == null ? 'Nobody went out and the lowest hands tied, so nobody scores this round.'
     : R.blocked ? `Nobody went out before the stock ran out. ${who} had the lowest hand and ${sc} <b>${R.points}</b> points.`
     : `${who} went out and ${sc} <b>${R.points}</b> points.`;
-  const rows = G.players.map((p, j) => `<tr class="${j === w ? 'win' : ''}"><td>${esc(p.name)}</td><td class="cards">${j === w && !R.blocked ? '<span class="out">went out</span>' : cardsHtml(R.hands[j].cards)}</td><td class="num">${j === w ? '+' + R.points : R.hands[j].pts}</td><td class="num">${p.score}</td><td><div class="prog"><i style="width:${Math.min(100, 100 * p.score / G.target)}%"></i></div></td></tr>`).join('');
+  const rows = G.players.map((p, j) => `<tr class="${j === w ? 'win' : ''}"><td><span class="who">${ava(nameOf(j)) || '<span class="ava"></span>'}${esc(nameOf(j))}</span></td><td class="cards">${j === w && !R.blocked ? '<span class="out">went out</span>' : cardsHtml(R.hands[j].cards)}</td><td class="num">${j === w ? '+' + R.points : R.hands[j].pts}</td><td class="num">${p.score}</td><td><div class="prog"><i style="width:${Math.min(100, 100 * p.score / G.target)}%"></i></div></td></tr>`).join('');
   const nextWild = MR.RNAME[(G.round % 13) + 1];
+  let talk = '';
+  if (w != null && w !== 0 && !R.blocked) talk = line(w, 'out') || '';
+  const caught = G.players.map((p, j) => ({ j, pts: R.hands[j].pts, wild: R.hands[j].cards.some(c => c.rank === R.wildRank) })).filter(x => x.j !== w && x.j !== 0 && (x.wild || x.pts >= 30)).sort((a, b) => b.pts - a.pts)[0];
+  const groan = caught ? line(caught.j, 'caught', .8) : null;
+  const cheer = over && G.champion != null && G.champion !== 0 ? line(G.champion, 'win') : null;
+  [talk, groan, cheer].forEach(q => { if (q) G.log.push(q); });
+  const quotes = [talk, groan, cheer].filter(Boolean).map(q => `<p class="quote">${esc(q)}</p>`).join('');
   const star = over ? G.champion : w;
-  const pic = star != null && star !== 0 && ava(G.players[star].name) ? ava(G.players[star].name) : ICONS[over ? 'info' : (w === 0 ? 'info' : 'ask')];
-  const body = `<div class="msgbox" style="max-width:none">${pic}<div><p>${head}</p>${over ? `<p>${gameOverText()}</p>` : `<p>Next: Round ${G.round + 1} of 13, ${nextWild} are wild.</p>`}</div></div>
+  const pic = star != null && ava(nameOf(star)) ? ava(nameOf(star)) : ICONS[over ? 'info' : (w === 0 ? 'info' : 'ask')];
+  const body = `<div class="msgbox" style="max-width:none">${pic}<div><p>${head}</p>${quotes}${over ? `<p>${gameOverText()}</p>` : `<p>Next: Round ${G.round + 1} of 13, ${nextWild} are wild.</p>`}</div></div>
   <table class="score"><tr><th>Player</th><th>Cards left</th><th>Points</th><th>Total</th><th>Goal ${G.target}</th></tr>${rows}</table>`;
   const v = await dialog({ title: over ? 'Game Over' : `Round ${R.round} Over`, body, buttons: over ? [{ label: 'Deal Again', value: 'again', def: true }, { label: 'Close', value: 'close' }] : [{ label: 'Next Round', value: 'next', def: true }], cancel: over ? 'close' : 'next' });
   if (my !== gen) return;
@@ -440,6 +534,7 @@ function winAnimation() {
 }
 
 // ---------- menus & option dialogs ----------
+// ---------- new game: settings first, then pick the opponents ----------
 function newGameDialog() {
   const r = (n, v, cur, t) => `<label class="opt"><input type="radio" name="${n}" value="${v}"${String(cur) === String(v) ? ' checked' : ''}><span>${t}</span></label>`;
   const s = (n, cur, list) => `<select name="${n}">${list.map(([v, t]) => `<option value="${v}"${String(cur) === String(v) ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
@@ -459,12 +554,54 @@ function newGameDialog() {
   </div></div>`;
   return dialog({
     title: 'Deal New Game', body, width: 'min(560px, calc(100vw - 16px))', cancel: null,
-    buttons: [{ label: 'Deal', def: true, get: d => {
+    buttons: [{ label: 'Next ›', def: true, get: d => {
       const v = n => d.querySelector(`[name=${n}]`), rv = n => d.querySelector(`[name=${n}]:checked`).value;
       return { nCpu: +rv('nCpu'), level: rv('level'), deal: +v('deal').value, wildValue: +v('wildValue').value, target: v('target').value, reshuffles: +v('reshuffles').value, oneCard: v('oneCard').checked, lastTurn: v('lastTurn').checked, speed: v('speed').value };
     } }, { label: 'Cancel', value: null }]
-  }).then(v => { if (!v) return; Object.assign(O, v); store.set('opts', O); startGame(O); });
+  }).then(v => { if (!v) return; Object.assign(O, v); store.set('opts', O); showSelect(); });
 }
+// ---------- choose your opponents ----------
+let picks = [];
+function showSelect() {
+  closeMenus();
+  const n = O.nCpu, keep = O.opps.filter(id => CHARS.some(c => c.id === id));
+  picks = keep.slice(0, n);
+  for (const c of CHARS) if (picks.length < n && !picks.includes(c.id)) picks.push(c.id);
+  drawSelect();
+  $('#select').classList.add('on');
+  const b = document.querySelector('#roster .char'); if (b) b.focus();
+}
+function hideSelect() { $('#select').classList.remove('on'); }
+function drawSelect(flashId) {
+  const n = O.nCpu, goal = O.target === 'std' ? MR.TARGET[n + 1] : +O.target, left = n - picks.length;
+  $('#roster').innerHTML = CHARS.map(c => {
+    const k = picks.indexOf(c.id);
+    return `<button class="char${k >= 0 ? ' picked' : ''}${c.id === flashId ? ' flash' : ''}" data-c="${c.id}" aria-pressed="${k >= 0}"><span class="frame"><img src="${AVATAR[c.name]}" alt=""></span><span class="cname">${esc(c.name)}</span>${k >= 0 ? `<span class="you">${n > 1 ? 'CPU ' + (k + 1) : 'CPU'}</span>` : ''}</button>`;
+  }).join('');
+  $('#selHint').textContent = left > 0 ? `Pick ${left} more ${left === 1 ? 'player' : 'players'} to play against.` : `Ready: you against ${picks.map(id => charById(id).name).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`;
+  $('#goalTxt').textContent = `${n + 1} players · first to ${goal} points · CPU skill: ${O.level[0].toUpperCase() + O.level.slice(1)}`;
+  $('#selDeal').disabled = left !== 0;
+  $('#selCancel').style.display = G ? '' : 'none';
+}
+function pickChar(id) {
+  const k = picks.indexOf(id);
+  if (k >= 0) picks.splice(k, 1);
+  else if (picks.length < O.nCpu) picks.push(id);
+  else if (O.nCpu === 1) picks = [id];
+  else { status(`You've already picked ${O.nCpu}. Click one of them to take them out first.`); $('#selHint').textContent = `You've already picked ${O.nCpu}. Click a picked player to swap them out.`; return; }
+  drawSelect(id);
+  const b = document.querySelector(`#roster .char[data-c="${id}"]`); if (b) b.focus();
+}
+function randomPicks() { const pool = CHARS.map(c => c.id); MR.shuffle(pool); picks = pool.slice(0, O.nCpu); drawSelect(); }
+function dealFromSelect() {
+  if (picks.length !== O.nCpu) return;
+  O.opps = picks.slice(); store.set('opts', O); hideSelect(); startGame(O);
+}
+$('#roster').addEventListener('click', e => { const b = e.target.closest('.char'); if (b) pickChar(b.dataset.c); });
+$('#selDeal').addEventListener('click', dealFromSelect);
+$('#selBack').addEventListener('click', () => { hideSelect(); newGameDialog(); });
+$('#selRandom').addEventListener('click', randomPicks);
+$('#selCancel').addEventListener('click', hideSelect);
 function deckDialog() {
   let pick = O.back;
   return dialog({
@@ -504,6 +641,7 @@ const MENUS = {
     { t: 'CPU Speed: Slow', chk: O.speed === 'slow', f: () => setSpeed('slow') },
     { t: 'CPU Speed: Normal', chk: O.speed === 'normal', f: () => setSpeed('normal') },
     { t: 'CPU Speed: Fast', chk: O.speed === 'fast', f: () => setSpeed('fast') },
+    { t: 'CPU Chatter', chk: O.chatter, f: () => { O.chatter = !O.chatter; store.set('opts', O); } },
     '-',
     { t: 'Game Log…', k: 'Ctrl+L', f: logDialog },
     { t: 'Statistics…', f: statsDialog }
@@ -589,6 +727,14 @@ $('#hand').addEventListener('pointercancel', e => { if (drag && drag.ghost) { dr
 
 document.addEventListener('keydown', e => {
   if (layer.classList.contains('on')) return;
+  if ($('#select').classList.contains('on')) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const bs = [...document.querySelectorAll('#roster .char')], k = bs.indexOf(document.activeElement);
+      if (k >= 0) { e.preventDefault(); bs[(k + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length].focus(); }
+    }
+    else if (e.key === 'Escape') { hideSelect(); if (!G) newGameDialog(); }
+    return;
+  }
   if (e.key === 'F2') { e.preventDefault(); newGameDialog(); }
   else if (e.key === 'F1') { e.preventDefault(); helpDialog(); }
   else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); doUndo(); }
@@ -598,7 +744,7 @@ document.addEventListener('keydown', e => {
 let rto = 0;
 addEventListener('resize', () => { clearTimeout(rto); rto = setTimeout(() => { size(); render(); }, 60); });
 setInterval(() => {
-  if (G && (G.phase === 'draw' || G.phase === 'play') && !layer.classList.contains('on')) { secs++; $('#score').textContent = `Score: ${me().score}   Time: ${secs}`; }
+  if (G && (G.phase === 'draw' || G.phase === 'play') && !layer.classList.contains('on') && !$('#select').classList.contains('on')) { secs++; $('#score').textContent = `Score: ${me().score}   Time: ${secs}`; }
 }, 1000);
 
 // ---------- boot ----------

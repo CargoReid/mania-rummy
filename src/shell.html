@@ -37,6 +37,15 @@ __CSS__
         </div>
       </div>
       <canvas id="fx"></canvas>
+      <div id="select" role="dialog" aria-label="Choose your opponents">
+        <div class="selwrap">
+          <div class="seltitle">Choose Your Opponents</div>
+          <div id="selHint" class="selhint"></div>
+          <div id="roster"></div>
+          <div id="goalTxt" class="selhint"></div>
+          <div class="selbtns"><button class="btn" id="selBack">‹ Back</button><button class="btn" id="selRandom">Random</button><button class="btn def" id="selDeal">Deal</button><button class="btn" id="selCancel">Cancel</button></div>
+        </div>
+      </div>
     </div>
     <div class="statusbar"><p id="msg">Welcome to Mania Rummy.</p><p id="rinfo"></p><p id="score">Score: 0   Time: 0</p></div>
   </div>
@@ -47,6 +56,8 @@ __CSS__
 <h2>Goal</h2>
 <p>Be the first to reach the points goal. By default that's <b>100</b> against 1 CPU, <b>200</b> against 2 CPUs and <b>300</b> against 3 CPUs. You score by going out first: you collect the value of every card left in your opponents' hands.</p>
 <p>The game lasts at most 13 rounds. If nobody has reached the goal after round 13 (Kings wild), the game ends and the highest score wins.</p>
+<h2>Starting a game</h2>
+<p>Choose <b>Game ▸ Deal New Game</b> (or press F2). Pick how many CPU players you want, the CPU skill and the rules, then press <b>Next</b>. On the <b>Choose Your Opponents</b> screen, click the family members you want to play against (Mike, Dorine, Cathy, Reid or Brooke). They sit at the table in the order you pick them. <b>Random</b> picks for you. Then press <b>Deal</b>.</p>
 <h2>Wild cards change every round</h2>
 <p>Round 1: Aces are wild. Round 2: Twos. Round 3: Threes… Round 13: Kings. A wild card can stand in for any card, and a meld can hold any number of wilds. Wild cards wear a gold ★ badge. On the table, a yellow tag shows which card a wild is standing in for.</p>
 <h2>The deal</h2>
@@ -92,6 +103,16 @@ __CSS__
 <p><b>Going out:</b> before anything else, each CPU checks whether it can meld and lay off down to one card. If it can, it does.</p>
 <p><b>Last turn:</b> when someone goes out before everyone has played, each CPU lays down and adds everything it can, then throws away its highest-point card, wilds included.</p>
 <p><b>In danger</b> means an opponent who is down is close to going out. A CPU in danger gets rid of points fast: it melds and lays off wilds and dumps high cards.</p>
+<h2>The family at the table</h2>
+<p>The skill level decides how sharp the CPUs are. Each family member also has their own way of playing:</p>
+<ul>
+<li><b>Mike</b> keeps his melds hidden and lays everything down at once to go out. He seldom takes the discard unless it finishes something, remembers every card that's been played, and takes his time.</li>
+<li><b>Dorine</b> loves the discard pile and grabs anything that fits. She adds to melds the moment she can, wilds included once she's nearly out, and is very careful never to throw you a card you can use.</li>
+<li><b>Cathy</b> gets rid of her high cards early so she's never caught with many points, plays defensively as soon as anyone is getting low, and happily spends wilds to lay down quickly.</li>
+<li><b>Reid</b> hoards wild cards for big plays and chases long runs. He ignores danger and takes risks, so he either goes out big or gets caught holding a pile of points. He plays quickly.</li>
+<li><b>Brooke</b> lays down the moment she can, takes discards often and adds to everyone's melds. She's the fastest player at the table.</li>
+</ul>
+<p>They also talk a little in the status bar. Turn that off with <b>Game ▸ CPU Chatter</b>.</p>
 <h2>Skill levels</h2>
 <table>
 <tr><th>Behaviour</th><th>Easy</th><th>Normal</th><th>Hard</th></tr>
