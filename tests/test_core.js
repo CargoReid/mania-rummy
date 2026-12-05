@@ -127,3 +127,26 @@ for (const pair of [['easy', 'normal'], ['normal', 'hard'], ['easy', 'hard']]) {
   assert.strictEqual(rounds, 13); assert.strictEqual(G.wildRank, 13); assert.strictEqual(G.endReason, 'kings');
   const top = Math.max(...G.players.map(p => p.score)); assert.ok(G.champions.every(j => G.players[j].score === top));
   console.log('kings-round ending ok'); }
+
+// last turns go only to players who haven't had their first turn yet
+{ MR.setRng(seeded(21)); const G = MR.newGame({ nCpu: 3, level: 'normal', deal: 7, oneCard: true, wildValue: 50, reshuffles: 1, lastTurn: true }); MR.startRound(G);
+  const first = G.turn, order = [0, 1, 2, 3].map(k => (first + k) % 4);
+  // the first two players take normal turns
+  for (const i of order.slice(0, 2)) {
+    if (G.phase === 'draw') MR.drawStock(G, i);
+    MR.discard(G, i, G.players[i].hand[0].id);
+  }
+  // the third player goes out on their first turn: only the fourth (the dealer) plays
+  const out = order[2]; MR.drawStock(G, out); G.players[out].hand = G.players[out].hand.slice(0, 1);
+  MR.discard(G, out, G.players[out].hand[0].id);
+  assert.strictEqual(G.lastLap, true); assert.strictEqual(G.lapLeft, 1); assert.strictEqual(G.turn, order[3]);
+  MR.drawStock(G, order[3]); MR.discard(G, order[3], G.players[order[3]].hand[0].id);
+  assert.ok(G.phase === 'roundover' || G.phase === 'gameover'); assert.strictEqual(G.result.winner, out);
+  console.log('only waiting players get a last turn ok'); }
+// the dealer going out on their first turn ends the round at once
+{ MR.setRng(seeded(23)); const G = MR.newGame({ nCpu: 3, level: 'normal', deal: 7, oneCard: true, wildValue: 50, reshuffles: 1, lastTurn: true }); MR.startRound(G);
+  const first = G.turn, order = [0, 1, 2, 3].map(k => (first + k) % 4);
+  for (const i of order.slice(0, 3)) { if (G.phase === 'draw') MR.drawStock(G, i); MR.discard(G, i, G.players[i].hand[0].id); }
+  const d = order[3]; MR.drawStock(G, d); G.players[d].hand = G.players[d].hand.slice(0, 1); MR.discard(G, d, G.players[d].hand[0].id);
+  assert.strictEqual(G.lastLap, false); assert.strictEqual(G.result.winner, d);
+  console.log('dealer going out first turn ends round ok'); }

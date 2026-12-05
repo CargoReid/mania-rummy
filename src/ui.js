@@ -375,9 +375,14 @@ function sortHand(mode) {
 async function announceLap() {
   if (!G.lastLap || G.lapShown) return;
   G.lapShown = true; render();
-  const w = G.outPlayer;
-  await msgbox(w === 0 ? 'You went out before everyone had a turn!<br><br>So everyone else gets one last turn to lay down what they can. Then the round is scored and you collect the points left in their hands.'
-    : `${esc(G.players[w].name)} went out before everyone had a turn!<br><br>So everyone else gets one last turn, you included. Lay down or add whatever you can and discard your highest card: anything left in your hand goes to ${esc(G.players[w].name)}.`, w === 0 ? 'info' : ava(G.players[w].name) || 'info', 'Last Turns');
+  const w = G.outPlayer, who = Array.from({ length: G.lapLeft }, (_, k) => (w + 1 + k) % G.n);
+  const names = who.map(j => j === 0 ? 'you' : esc(G.players[j].name));
+  const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+  const meToo = who.includes(0), verb = who.length === 1 && who[0] !== 0 ? 'gets' : 'get';
+  await msgbox(w === 0
+    ? `You went out before everyone had a turn!<br><br>Only players who haven't played yet get a turn, so ${list} ${verb} one. Then the round is scored and you collect the points left in everyone's hands.`
+    : `${esc(G.players[w].name)} went out before everyone had a turn!<br><br>Only players who haven't played yet get a turn, so ${list} ${verb} one before the round is scored.${meToo ? ` Lay down or add whatever you can and discard your highest card: anything left in your hand goes to ${esc(G.players[w].name)}.` : ''}`,
+    w === 0 ? 'info' : ava(G.players[w].name) || 'info', 'Last Turns');
 }
 async function after() {
   render();

@@ -240,10 +240,12 @@ const MR = (() => {
       if (!p.hand.length) log(G, `${nm(G, i)} ${vb(i, 'get')} rid of every card too.`);
       if (G.lapLeft <= 0) { endRound(G, G.outPlayer); return; }
     } else if (!p.hand.length) {
-      // only someone going out before everyone has had a turn triggers last turns
-      if (!G.opts.lastTurn || G.turnCount >= G.n) { endRound(G, i); return; }
-      G.lastLap = true; G.outPlayer = i; G.lapLeft = G.n - 1;
-      log(G, `${nm(G, i)} ${vb(i, 'go', 'goes')} out before everyone has had a turn! Everyone else gets one last turn.`);
+      // going out before everyone has played: only the players still waiting for their first turn get one
+      const waiting = G.n - 1 - G.turnCount;
+      if (!G.opts.lastTurn || waiting <= 0) { endRound(G, i); return; }
+      G.lastLap = true; G.outPlayer = i; G.lapLeft = waiting;
+      const who = Array.from({ length: waiting }, (_, k) => (i + 1 + k) % G.n);
+      log(G, `${nm(G, i)} ${vb(i, 'go', 'goes')} out before everyone has had a turn, so ${who.map(j => nm(G, j)).join(' and ')} ${who.length === 1 && who[0] !== 0 ? 'gets' : 'get'} a turn first.`);
     }
     G.turn = (i + 1) % G.n; G.phase = 'draw'; G.mustDiscard = null; G.drawnId = null; G.turnCount++;
     stockOut(G);

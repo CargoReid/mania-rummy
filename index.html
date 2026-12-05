@@ -262,7 +262,7 @@ select{appearance:none;-webkit-appearance:none;height:21px;padding:2px 22px 2px 
 <h2>Going out</h2>
 <p>You must finish by <b>discarding your last card</b>. You can't meld or lay off your whole hand, so always keep one card to throw away. You may hold melds in your hand and lay everything down at once.</p>
 <h2>Going out early</h2>
-<p>Normally the round ends the moment someone goes out. But if someone goes out <b>before every player has had a turn</b> (for example, the first player goes out straight from the deal), <b>everyone else gets one last turn</b>, in order around the table: draw, lay down or add whatever you can, then discard. Then the round is scored. If you also get rid of every card on that last turn, you pay nothing. (You can switch this off under Game ▸ Deal New Game.)</p>
+<p>Normally the round ends the moment someone goes out. But if someone goes out <b>before every player has had a turn</b>, <b>only the players who haven't played yet get one turn</b>, in order around the table: draw, lay down or add whatever you can, then discard. Then the round is scored. For example, if the third player goes out on their first turn, only the dealer (who plays fourth) gets a turn. If the dealer is the one who goes out, the round ends right away, because everyone has already played. If you also get rid of every card on that last turn, you pay nothing. (You can switch this off under Game ▸ Deal New Game.)</p>
 <h2>One-card rule</h2>
 <p>If you start your turn holding a single card, you must draw from the stock. If you can add either card to a meld, do it and discard the other to go out. Otherwise you must keep the card you drew and discard the one you were holding. (You can switch this off under Game ▸ Deal New Game.)</p>
 <h2>When the stock runs out</h2>
@@ -290,7 +290,7 @@ select{appearance:none;-webkit-appearance:none;height:21px;padding:2px 22px 2px 
 <li><b>Discard.</b> Keeps pairs and near-runs, throws high-point cards that don't fit, and never throws a wild unless it has nothing else.</li>
 </ol>
 <p><b>Going out:</b> before anything else, each CPU checks whether it can meld and lay off down to one card. If it can, it does.</p>
-<p><b>Last turn:</b> when someone goes out before everyone has played, each CPU lays down and adds everything it can, then throws away its highest-point card, wilds included.</p>
+<p><b>Last turn:</b> when someone goes out before everyone has played, each CPU still waiting for its first turn lays down and adds everything it can, then throws away its highest-point card, wilds included.</p>
 <p><b>In danger</b> means an opponent who is down is close to going out. A CPU in danger gets rid of points fast: it melds and lays off wilds and dumps high cards.</p>
 <h2>The family at the table</h2>
 <p>The skill level decides how sharp the CPUs are. Each family member also has their own way of playing:</p>
@@ -561,10 +561,12 @@ const MR = (() => {
       if (!p.hand.length) log(G, `${nm(G, i)} ${vb(i, 'get')} rid of every card too.`);
       if (G.lapLeft <= 0) { endRound(G, G.outPlayer); return; }
     } else if (!p.hand.length) {
-      // only someone going out before everyone has had a turn triggers last turns
-      if (!G.opts.lastTurn || G.turnCount >= G.n) { endRound(G, i); return; }
-      G.lastLap = true; G.outPlayer = i; G.lapLeft = G.n - 1;
-      log(G, `${nm(G, i)} ${vb(i, 'go', 'goes')} out before everyone has had a turn! Everyone else gets one last turn.`);
+      // going out before everyone has played: only the players still waiting for their first turn get one
+      const waiting = G.n - 1 - G.turnCount;
+      if (!G.opts.lastTurn || waiting <= 0) { endRound(G, i); return; }
+      G.lastLap = true; G.outPlayer = i; G.lapLeft = waiting;
+      const who = Array.from({ length: waiting }, (_, k) => (i + 1 + k) % G.n);
+      log(G, `${nm(G, i)} ${vb(i, 'go', 'goes')} out before everyone has had a turn, so ${who.map(j => nm(G, j)).join(' and ')} ${who.length === 1 && who[0] !== 0 ? 'gets' : 'get'} a turn first.`);
     }
     G.turn = (i + 1) % G.n; G.phase = 'draw'; G.mustDiscard = null; G.drawnId = null; G.turnCount++;
     stockOut(G);
@@ -1509,9 +1511,14 @@ function sortHand(mode) {
 async function announceLap() {
   if (!G.lastLap || G.lapShown) return;
   G.lapShown = true; render();
-  const w = G.outPlayer;
-  await msgbox(w === 0 ? 'You went out before everyone had a turn!<br><br>So everyone else gets one last turn to lay down what they can. Then the round is scored and you collect the points left in their hands.'
-    : `${esc(G.players[w].name)} went out before everyone had a turn!<br><br>So everyone else gets one last turn, you included. Lay down or add whatever you can and discard your highest card: anything left in your hand goes to ${esc(G.players[w].name)}.`, w === 0 ? 'info' : ava(G.players[w].name) || 'info', 'Last Turns');
+  const w = G.outPlayer, who = Array.from({ length: G.lapLeft }, (_, k) => (w + 1 + k) % G.n);
+  const names = who.map(j => j === 0 ? 'you' : esc(G.players[j].name));
+  const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+  const meToo = who.includes(0), verb = who.length === 1 && who[0] !== 0 ? 'gets' : 'get';
+  await msgbox(w === 0
+    ? `You went out before everyone had a turn!<br><br>Only players who haven't played yet get a turn, so ${list} ${verb} one. Then the round is scored and you collect the points left in everyone's hands.`
+    : `${esc(G.players[w].name)} went out before everyone had a turn!<br><br>Only players who haven't played yet get a turn, so ${list} ${verb} one before the round is scored.${meToo ? ` Lay down or add whatever you can and discard your highest card: anything left in your hand goes to ${esc(G.players[w].name)}.` : ''}`,
+    w === 0 ? 'info' : ava(G.players[w].name) || 'info', 'Last Turns');
 }
 async function after() {
   render();
