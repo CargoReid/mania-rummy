@@ -58,7 +58,12 @@ jobs:
           VERSION_CODE: ${{ github.run_number }}
         run: |
           export MR_KEYSTORE="$HOME/.mania-signing/mania.jks" MR_KEYSTORE_PASS=maniarummy MR_KEY_ALIAS=mania MR_KEY_PASS=maniarummy
-          gradle --no-daemon --stacktrace assembleRelease
+          # try up to three times: downloads from Maven Central sometimes get rate-limited
+          for try in 1 2 3; do
+            gradle --no-daemon --stacktrace assembleRelease && break
+            if [ "$try" = 3 ]; then exit 1; fi
+            echo "Build failed (try $try); waiting before trying again"; sleep $((try * 60))
+          done
           cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/ManiaRummy-Thor.apk"
 
       - uses: actions/upload-artifact@v6
