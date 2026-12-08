@@ -1,0 +1,78 @@
+# Builds the Android app (made for the AYN Thor's two screens; also runs on one-screen phones)
+# and puts the APK on the repository's Releases page.
+name: Android app
+
+on:
+  push:
+    branches: [main, thor-apk]
+    paths: ['src/**', 'android/**', 'build.py', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.6.0'
+
+      - name: Build the game page and put it in the app
+        run: |
+          python3 build.py
+          mkdir -p android/app/src/main/assets
+          cp index.html android/app/src/main/assets/index.html
+
+      # The same signing key has to be used every time, or Android won't install an update over
+      # the previous version. It's kept in the Actions cache and made on the first build.
+      - name: Restore the signing key
+        uses: actions/cache@v5
+        with:
+          path: ~/.mania-signing
+          key: mania-signing-key-v1
+
+      - name: Make the signing key (first build only)
+        run: |
+          mkdir -p ~/.mania-signing
+          if [ ! -f ~/.mania-signing/mania.jks ]; then
+            keytool -genkeypair -keystore ~/.mania-signing/mania.jks -storepass maniarummy -keypass maniarummy \
+              -alias mania -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Mania Rummy"
+          fi
+
+      - name: Build the APK
+        working-directory: android
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          export MR_KEYSTORE="$HOME/.mania-signing/mania.jks" MR_KEYSTORE_PASS=maniarummy MR_KEY_ALIAS=mania MR_KEY_PASS=maniarummy
+          gradle --no-daemon --stacktrace assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/ManiaRummy-Thor.apk"
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ManiaRummy-Thor
+          path: ManiaRummy-Thor.apk
+
+      - name: Put the APK on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_REF_NAME" = main ]; then TAG=thor-app; PRE=""; NAME="Mania Rummy for AYN Thor";
+          else TAG=thor-app-test; PRE=--prerelease; NAME="Mania Rummy for AYN Thor (test build)"; fi
+          gh release delete "$TAG" --cleanup-tag --yes || true
+          gh release create "$TAG" ManiaRummy-Thor.apk --target "$GITHUB_SHA" $PRE \
+            --title "$NAME, build ${{ github.run_number }}" \
+            --notes "Android app for the AYN Thor: the table on the top screen, your hand on the bottom screen. It also runs on one-screen Android phones. Download ManiaRummy-Thor.apk below and open it on the device to install. Built from ${GITHUB_REF_NAME} (${GITHUB_SHA::7})."

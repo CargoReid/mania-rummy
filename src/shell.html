@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Mania Rummy</title>
+<script>
+// which screen is this page? 'web' (the website), 'app' (Android, one screen), 'top' or 'bottom' (Android, two screens)
+var MODE = (function () {
+  try { if (window.ThorBridge && ThorBridge.screen) return String(ThorBridge.screen()); } catch (e) { }
+  if (window.MR_SCREEN) return window.MR_SCREEN;
+  var m = /[?&]screen=(top|bottom|app)(&|$)/.exec(location.search); return m ? m[1] : 'web';
+})();
+document.documentElement.className = 'scr-' + MODE;
+</script>
 <!-- Font: Pixelated MS Sans Serif from 98.css — Copyright 2020 Jordan Scales, MIT License (https://github.com/jdan/98.css) -->
 <style>
 @font-face{font-family:"Pixelated MS Sans Serif";src:url(data:font/woff2;base64,__FONT_REG__) format("woff2");font-weight:normal;font-style:normal}
@@ -87,6 +96,7 @@ __CSS__
 <li><b>Undo</b> takes back melds, adds and swaps until you discard.</li>
 <li><b>Hint</b> shows what a Normal CPU would do in your seat.</li>
 <li>Game ▸ Game Log shows every move this game. F2 deals a new game.</li>
+<li><b>Game ▸ Sound</b> turns the sound effects on or off.</li>
 </ul>
 <p style="color:#555">Based on Crazy Rummy as described on pagat.com, with points-to-win scoring.</p>
 </template>
@@ -136,7 +146,13 @@ __CORE__
 __CARDS__
 </script>
 <script>
-__UI__
+__LINK__
+</script>
+<script>
+if (MODE !== 'bottom') __UI__
+</script>
+<script>
+if (MODE === 'bottom') __BOTTOM__
 </script>
 </body>
 </html>

@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The game page (assets/index.html) is copied in by the GitHub workflow from the website build (python3 build.py).
+android {
+    namespace = 'ca.eightseconds.maniarummy'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'ca.eightseconds.maniarummy'
+        minSdk = 26
+        targetSdk = 36
+        versionCode = (System.getenv('VERSION_CODE') ?: '1') as int
+        versionName = "1.0.${System.getenv('VERSION_CODE') ?: '0'}"
+    }
+
+    signingConfigs {
+        mania {
+            def ks = System.getenv('MR_KEYSTORE')
+            if (ks) {
+                storeFile = file(ks)
+                storePassword = System.getenv('MR_KEYSTORE_PASS')
+                keyAlias = System.getenv('MR_KEY_ALIAS')
+                keyPassword = System.getenv('MR_KEY_PASS')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = false
+            signingConfig = System.getenv('MR_KEYSTORE') ? signingConfigs.mania : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}

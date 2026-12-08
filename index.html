@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Mania Rummy</title>
+<script>
+// which screen is this page? 'web' (the website), 'app' (Android, one screen), 'top' or 'bottom' (Android, two screens)
+var MODE = (function () {
+  try { if (window.ThorBridge && ThorBridge.screen) return String(ThorBridge.screen()); } catch (e) { }
+  if (window.MR_SCREEN) return window.MR_SCREEN;
+  var m = /[?&]screen=(top|bottom|app)(&|$)/.exec(location.search); return m ? m[1] : 'web';
+})();
+document.documentElement.className = 'scr-' + MODE;
+</script>
 <!-- Font: Pixelated MS Sans Serif from 98.css — Copyright 2020 Jordan Scales, MIT License (https://github.com/jdan/98.css) -->
 <style>
 @font-face{font-family:"Pixelated MS Sans Serif";src:url(data:font/woff2;base64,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) format("woff2");font-weight:normal;font-style:normal}
@@ -197,6 +206,57 @@ select{appearance:none;-webkit-appearance:none;height:21px;padding:2px 22px 2px 
 }
 @media (pointer:coarse){.btn{min-height:34px}.menu .mi{padding-top:8px;padding-bottom:8px}}
 @media (prefers-reduced-motion:reduce){.fly{transition:none}.meld.flash{animation:none}#hand .card{transition:none}}
+/* ---------- Android app: no window frame, just the game ---------- */
+.scr-app #win>.tb,.scr-top #win>.tb{display:none}
+.scr-app #win,.scr-top #win{padding:0;box-shadow:none}
+.scr-app #felt,.scr-top #felt{margin:0;border:0}
+.scr-app .statusbar,.scr-top .statusbar{padding:0 2px 2px}
+/* top screen of a two-screen device: your hand lives on the bottom screen */
+.scr-top #me{display:none}
+.scr-top #felt{grid-template-rows:auto minmax(0,1fr)}
+/* ---------- bottom screen ---------- */
+.scr-bottom body{background:var(--felt);font-size:var(--bfs,13px)}
+#bot{position:fixed;inset:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:var(--felt)}
+#bbar{background:var(--face);padding:2px}
+#bmsg{margin:0;padding:3px 5px;box-shadow:var(--status);height:calc(2.5em + 6px);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+#bme{display:flex;align-items:center;gap:8px;color:#fff;padding:6px 10px 0;white-space:nowrap;min-height:calc(1.25em + 12px)}
+#bme .n{font-weight:bold;padding:0 4px}
+#bme .n.turn{background:var(--navy);outline:1px dotted #ff0;outline-offset:1px}
+#bme .sp{flex:1}
+#bme .wild{background:#ff0;color:#000;padding:1px 6px;font-weight:bold;box-shadow:var(--raised)}
+#bme .last{background:#f00;color:#fff;padding:1px 6px;font-weight:bold;box-shadow:var(--raised)}
+#bhandwrap{display:flex;align-items:center;padding:0 12px;min-height:0}
+#bhand{position:relative;width:100%;height:calc(var(--bch) + 18px)}
+#bhand .card{top:16px;width:var(--bcw);height:var(--bch);transition:top .08s;touch-action:none;cursor:pointer}
+#bhand .card.sel{top:0}
+#bhand .card.sel img{filter:invert(1)}
+#bhand .card.new::after{content:"";position:absolute;left:4px;right:4px;bottom:-8px;height:4px;background:#ff0}
+#bhand .card.ghosted{opacity:.35}
+#bhand .wb{width:max(14px,calc(var(--bcw)*.19));font-size:max(9px,calc(var(--bcw)*.13))}
+.bdrag{position:fixed;z-index:70;pointer-events:none;width:var(--bcw);height:var(--bch)}
+.bdrag img{width:100%;height:100%;display:block;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.45))}
+#bacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:6px 8px 8px;background:var(--face);box-shadow:inset 0 1px var(--hi)}
+#bacts .btn{width:100%;min-height:calc(var(--bfs,13px)*2.9);min-width:0;padding:2px 4px;line-height:1.15}
+#bacts .btn.pile{display:flex;align-items:center;justify-content:center;gap:8px;min-height:calc(var(--bfs,13px)*3.6)}
+#bacts .btn.pile img{height:calc(var(--bfs,13px)*2.7);width:auto;display:block}
+#bacts .btn:disabled img{opacity:.45}
+#bpanel{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(0,40,0,.55);padding:8px}
+#bpanel.on{display:flex}
+#bpanel .dlg{position:relative;width:100%;max-width:min(560px,100%);max-height:100%}
+#bpanel .dlg .body{overflow:auto}
+#bpanel .btn{min-height:calc(var(--bfs,13px)*2.6)}
+#bpanel .msgbox{max-width:none}
+#bpanel .olist,#bpanel .tlist{display:grid;gap:6px}
+#bpanel .olist .btn{text-align:left;padding:4px 10px}
+#bpanel .tgt{display:flex;align-items:center;gap:12px;background:#006a00;border:0;box-shadow:var(--sunken);padding:6px 10px;color:#fff;font:inherit;cursor:pointer;text-align:left}
+#bpanel .tgt .who{font-weight:bold;min-width:4.5em}
+#bpanel .mm{position:relative;height:46px;display:block;flex:none}
+#bpanel .mc{position:absolute;top:0;width:34px;height:46px}
+#bpanel .mc img{width:100%;height:100%;display:block}
+#bpanel .mc .rep{position:absolute;top:15px;left:1px;font-size:9px;max-width:15px}
+#bpanel .mc:last-child .rep{max-width:none}
+#bpanel .dim{color:#555}
+#bpanel .tapstop{background:var(--face);box-shadow:var(--winb);padding:18px 24px;display:grid;gap:8px;text-align:center}
 
 </style>
 </head>
@@ -276,6 +336,7 @@ select{appearance:none;-webkit-appearance:none;height:21px;padding:2px 22px 2px 
 <li><b>Undo</b> takes back melds, adds and swaps until you discard.</li>
 <li><b>Hint</b> shows what a Normal CPU would do in your seat.</li>
 <li>Game ▸ Game Log shows every move this game. F2 deals a new game.</li>
+<li><b>Game ▸ Sound</b> turns the sound effects on or off.</li>
 </ul>
 <p style="color:#555">Based on Crazy Rummy as described on pagat.com, with points-to-win scoring.</p>
 </template>
@@ -1134,17 +1195,125 @@ const ART = (() => {
 
 </script>
 <script>
-{
+// Talking between the two screens, and the sound effects.
+// MODE is set in the page head: 'web' (the website), 'app' (Android, one screen),
+// 'top' and 'bottom' (Android on a two-screen device such as the AYN Thor).
+
+// ---------- link between the top and bottom screens ----------
+const Link = (() => {
+  const handlers = [];
+  const recv = s => {
+    let m; try { m = typeof s === 'string' ? JSON.parse(s) : s; } catch (e) { return; }
+    handlers.forEach(h => { try { h(m); } catch (e) { console.error(e); } });
+  };
+  window.__mrRecv = recv; // the Android app calls this
+  addEventListener('message', e => { if (e.data && typeof e.data.__mr === 'string') recv(e.data.__mr); }); // the preview page relays with postMessage
+  return {
+    send(m) {
+      const s = JSON.stringify(m);
+      try { if (window.ThorBridge && ThorBridge.send) { ThorBridge.send(s); return; } } catch (e) { }
+      if (window.parent && window.parent !== window) window.parent.postMessage({ __mr: s, from: MODE }, '*');
+    },
+    on(h) { handlers.push(h); }
+  };
+})();
+
+// ---------- sound effects, made on the fly with Web Audio (no sound files) ----------
+const SFX = (() => {
+  let ctx = null, master = null, on = true;
+  const VOL = .85;
+  const noiseFor = new WeakMap();
+  function noiseBuf(c) {
+    if (noiseFor.has(c)) return noiseFor.get(c);
+    const b = c.createBuffer(1, Math.floor(c.sampleRate * .6), c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    noiseFor.set(c, b); return b;
+  }
+  function init() {
+    if (ctx) return ctx;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    try { ctx = new AC(); } catch (e) { return null; }
+    master = ctx.createGain(); master.gain.value = VOL; master.connect(ctx.destination);
+    return ctx;
+  }
+  const unlock = () => { const c = init(); if (c && c.state === 'suspended') c.resume(); };
+  ['pointerdown', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, unlock, { capture: true, passive: true }));
+  // the two building blocks, bound to an audio context and an output
+  function kit(c, out) {
+    return {
+      // a short 8-bit note; f2 slides the pitch
+      tone(f, t, dur, type = 'square', vol = .2, f2) {
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .005); g.gain.setValueAtTime(vol, t + dur * .6); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+        o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + .02);
+      },
+      // a burst of filtered noise: the snap of a card
+      noise(t, dur, freq, q = 1, vol = .4) {
+        const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+        s.buffer = noiseBuf(c); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+        g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+        s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random() * .3); s.stop(t + dur + .02);
+      }
+    };
+  }
+  const C5 = 523.25, E5 = 659.25, G5 = 783.99, C6 = 1046.5;
+  const P = {
+    tick: (t, { noise }) => noise(t, .025, 5200, 2, .12),
+    draw: (t, { noise }) => { noise(t, .05, 2600, 1.2, .45); noise(t + .035, .04, 4200, 1.6, .25); },
+    discard: (t, { noise, tone }) => { noise(t, .08, 1300, .8, .5); tone(180, t, .07, 'sine', .22, 80); },
+    deal: (t, { noise }) => { for (let k = 0; k < 10; k++) noise(t + k * .06, .04, 2400 + Math.random() * 1200, 1.3, .3); },
+    shuffle: (t, { noise }) => { for (let k = 0; k < 24; k++) noise(t + k * .02, .022, 2800 + Math.random() * 1800, 1.4, .25); noise(t + .52, .2, 1600, .6, .3); },
+    meld: (t, { tone }) => { tone(C5, t, .09); tone(G5, t + .09, .16); },
+    layoff: (t, { tone }) => { tone(E5, t, .07); tone(987.77, t + .07, .11); },
+    swap: (t, { tone }) => [1318.5, 1661.2, 1975.5, 2637].forEach((f, k) => tone(f, t + k * .05, .08, 'triangle', .22)),
+    turn: (t, { tone }) => { tone(E5, t, .1, 'triangle', .28); tone(880, t + .1, .18, 'triangle', .28); },
+    error: (t, { tone }) => { tone(220, t, .11, 'square', .16); tone(164.8, t + .12, .2, 'square', .16); },
+    alert: (t, { tone }) => { tone(988, t, .08, 'square', .16); tone(988, t + .14, .08, 'square', .16); },
+    win: (t, { tone }) => [C5, E5, G5, C6, 0, G5, C6].forEach((f, k) => f && tone(f, t + k * .09, k === 6 ? .32 : .1, 'square', .18)),
+    lose: (t, { tone }) => [392, 329.6, 261.6].forEach((f, k) => tone(f, t + k * .17, .2, 'triangle', .3, f * .94)),
+    fanfare: (t, { tone }) => [[C5, 0], [E5, .12], [G5, .24], [C6, .36], [G5, .54], [C6, .66], [E5 * 2, .78], [G5 * 2, .9]].forEach(([f, d], k) => tone(f, t + d, k === 7 ? .5 : .11, 'square', .18))
+  };
+  function local(name) {
+    if (!on || !P[name]) return;
+    const c = init(); if (!c) return;
+    if (c.state === 'suspended') c.resume();
+    try { P[name](c.currentTime + .01, kit(c, master)); } catch (e) { console.warn('sound', name, e); }
+  }
+  return {
+    names: Object.keys(P),
+    get on() { return on; }, set on(v) { on = !!v; },
+    play(name) {
+      if (!on || !P[name]) return;
+      if (MODE === 'top') { Link.send({ t: 'sfx', n: name }); return; } // on a Thor the bottom screen plays the sounds
+      local(name);
+    },
+    local,
+    // renders a sound offline (for testing, or saving to a file)
+    render(name, rate = 44100) {
+      const c = new OfflineAudioContext(1, Math.ceil(rate * 1.6), rate), g = c.createGain();
+      g.gain.value = VOL; g.connect(c.destination); P[name](0.01, kit(c, g));
+      return c.startRendering();
+    }
+  };
+})();
+
+</script>
+<script>
+if (MODE !== 'bottom') {
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 const store = {
   get(k, d) { try { const v = localStorage.getItem('mania98_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('mania98_' + k, JSON.stringify(v)); } catch (e) { } }
 };
-const DEF = { nCpu: 3, level: 'normal', speed: 'normal', deal: 7, oneCard: true, wildValue: 50, reshuffles: 1, target: 'std', back: 'blue', lastTurn: true, opps: ['mike', 'dorine', 'cathy'], chatter: true, v: 2 };
+const DEF = { nCpu: 3, level: 'normal', speed: 'normal', deal: 7, oneCard: true, wildValue: 50, reshuffles: 1, target: 'std', back: 'blue', lastTurn: true, opps: ['mike', 'dorine', 'cathy'], chatter: true, sound: true, v: 2 };
 const saved = store.get('opts', {}); if (saved.v !== 2) delete saved.wildValue; // wild default changed to 50
 let O = Object.assign({}, DEF, saved, { v: 2 });
 if (!saved.opps) O.opps = ['mike', 'dorine', 'cathy'].slice(0, Math.max(1, Math.min(3, saved.nCpu || 3))); // keep an older saved opponent count
+SFX.on = O.sound;
+// on a two-screen device this page is the top screen, and your hand lives on the bottom screen
+const dual = () => MODE === 'top';
 // the family: anyone can be you, everyone else can be a CPU
 const CHARS = [{ id: 'mike', name: 'Mike' }, { id: 'dorine', name: 'Dorine' }, { id: 'cathy', name: 'Cathy' }, { id: 'reid', name: 'Reid' }, { id: 'brooke', name: 'Brooke' }];
 const charById = id => CHARS.find(c => c.id === id) || CHARS[0];
@@ -1221,8 +1390,9 @@ let stats = store.get('stats', { played: 0, won: 0, rounds: 0, roundsWon: 0 });
 const SPEED = { slow: 1100, normal: 650, fast: 280 };
 const spd = () => SPEED[O.speed] || 650;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const idle = async () => { await sleep(0); while (document.querySelector('#layer.on') || document.querySelector('#select.on') || drag) await sleep(150); };
-let G = null, sel = new Set(), busy = false, gen = 0, secs = 0, sortMode = 'suit', flashId = null, endAnim = null;
+const idle = async () => { await sleep(0); while (document.querySelector('#layer.on') || document.querySelector('#select.on') || drag || panel) await sleep(150); };
+let G = null, sel = new Set(), busy = false, gen = 0, secs = 0, sortMode = 'suit', flashId = null, endAnim = null, lastResh = 0;
+let panel = null, panelSeq = 0; // a question or message being shown on the bottom screen
 
 // ---------- images ----------
 const FACE = {}, BACK = {}, IMGS = {};
@@ -1242,7 +1412,8 @@ const felt = $('#felt');
 function size() {
   const fw = felt.clientWidth - 24, fh = felt.clientHeight - 18;
   // width: top row (piles, round info, opponents) on one line; height: piles + hand + room for melds
-  const wl = fw < 600 ? fw / 6.3 : (fw - 210) / 6.6, hl = (fh - 100) / 3.3 * 71 / 96;
+  // (on the top screen of a Thor there is no hand, so the table gets that room)
+  const wl = fw < 600 ? fw / 6.3 : (fw - 210) / 6.6, hl = dual() ? (fh - 56) / 2.6 * 71 / 96 : (fh - 100) / 3.3 * 71 / 96;
   let cw = Math.max(36, Math.min(71, wl, hl));
   // keep the 71x96 pixel art crisp: snap down to a whole multiple of it when that's close
   const dpr = devicePixelRatio || 1, k = Math.floor(cw * dpr / 71 + 1e-6);
@@ -1296,7 +1467,7 @@ function render() {
   if (!G.melds.length) tbl.innerHTML = `<div class="empty">No melds on the table yet.<br>Lay down a set or run of your own before you can add to anyone's melds.</div>`;
   else {
     // start at the normal table size and shrink until every meld fits without scrolling
-    for (let sc = .85; ; sc -= .05) {
+    for (let sc = dual() ? 1 : .85; ; sc -= .05) {
       meldSize(Math.max(.55, sc)); tbl.innerHTML = drawTable();
       if (tbl.scrollHeight <= tbl.clientHeight + 1 || sc <= .55) break;
     }
@@ -1317,6 +1488,9 @@ function render() {
   $('#bSort').textContent = sortMode === 'suit' ? 'Sort by Suit' : 'Sort by Rank';
   $('#rinfo').textContent = `Round ${G.round}: ${MR.RNAME[wr]} wild`;
   $('#score').textContent = `Score: ${me.score}   Time: ${secs}`;
+  if (G.reshuffled > lastResh) SFX.play('shuffle');
+  lastResh = G.reshuffled;
+  syncBottom();
 }
 function meldHtml(m, target) {
   const mo = moff(), k = m.entries.length;
@@ -1332,8 +1506,58 @@ function renderEmpty() {
   $('#info').innerHTML = '<b>Mania Rummy</b><span>Game ▸ Deal New Game (F2)</span>';
   $('#opps').innerHTML = ''; $('#table').innerHTML = ''; $('#hand').innerHTML = ''; $('#mehead').innerHTML = '';
   ['#bMeld', '#bDisc', '#bUndo', '#bHint'].forEach(s => { $(s).disabled = true; });
+  syncBottom();
 }
-function status(t) { $('#msg').textContent = t || ''; }
+function status(t) { $('#msg').textContent = t || ''; syncBottom(); }
+
+// ---------- the bottom screen (two-screen devices) ----------
+// The top screen runs the game. After every change it sends the bottom screen a snapshot of
+// what it needs to draw: your hand, which buttons work, and any question waiting for you.
+let syncT = 0;
+function syncBottom() {
+  if (!dual() || syncT) return;
+  syncT = setTimeout(() => { syncT = 0; Link.send(snapshot()); }, 0);
+}
+function snapshot() {
+  const dl = layer.querySelectorAll('.dlg'), d = dl[dl.length - 1];
+  const s = {
+    t: 'state', msg: $('#msg').textContent, sound: O.sound, back: O.back, sortLabel: sortMode === 'suit' ? 'Sort by Suit' : 'Sort by Rank', anim: !!endAnim,
+    panel: panel && { id: panel.id, kind: panel.kind, title: panel.title, text: panel.text, html: panel.html, icon: panel.icon, options: panel.options },
+    dlg: d && d._mirror ? d._mirror : null,
+    select: $('#select').classList.contains('on') ? { hint: $('#selHint').textContent, goal: $('#goalTxt').textContent, canDeal: !$('#selDeal').disabled, canCancel: !!G } : null,
+    game: null
+  };
+  if (G) {
+    const p = G.players[0], wr = G.wildRank, reveal = G.phase === 'roundover' || G.phase === 'gameover';
+    const human = G.turn === 0 && !busy, play = human && G.phase === 'play', top = G.discard[G.discard.length - 1];
+    const one = sel.size === 1 ? p.hand.find(c => sel.has(c.id)) : null;
+    const noSwap = G.mustDiscard != null && p.hand.length === 2;
+    const targets = one && p.melded && play ? G.melds.filter(m => MR.layoffOptions(m, one, wr).length || (!noSwap && MR.swapOptions(m, one, wr).length)).map(m => ({
+      id: m.id, who: m.owner === 0 ? 'You' : G.players[m.owner].name, cards: m.entries.map(e => e.c.id),
+      reps: m.entries.map(e => e.w ? MR.repStr(e.rep) : null), red: m.entries.map(e => e.rep.suit === 'H' || e.rep.suit === 'D')
+    })) : [];
+    s.game = {
+      round: G.round, wild: MR.RNAME[wr], wr, lastLap: G.lastLap && !reveal, phase: G.phase, myTurn: G.turn === 0 && !reveal, human,
+      n: p.hand.length, score: p.score, melded: p.melded, dealer: G.dealer === 0, target: G.target,
+      hand: p.hand.map(c => c.id), sel: [...sel], newId: G.drawnId != null && G.turn === 0 && G.phase === 'play' ? G.drawnId : null,
+      top: top ? top.id : null, topWild: !!top && top.rank === wr, stockN: G.stock.length,
+      can: {
+        stock: human && G.phase === 'draw' && G.stock.length > 0, discard: human && G.phase === 'draw' && MR.canTakeDiscard(G, 0),
+        meld: play && sel.size >= 3, disc: play && sel.size === 1, undo: play && G.undo.length > 0,
+        hint: human && (G.phase === 'play' || G.phase === 'draw'), add: targets.length > 0
+      },
+      targets
+    };
+  }
+  return s;
+}
+// ask a question or show a message on the bottom screen; resolves with the answer
+function remotePanel(p) {
+  if (panel) { const r = panel.res; panel = null; r(null); }
+  return new Promise(res => { panel = Object.assign({ id: ++panelSeq, res }, p); syncBottom(); });
+}
+function closePanel(v) { if (!panel) return; const r = panel.res; panel = null; syncBottom(); r(v); }
+const below = () => ({ getBoundingClientRect: () => { const cw = cwpx(); return { left: innerWidth / 2 - cw / 2, top: innerHeight + 6, width: cw, height: cw * 96 / 71 }; } });
 function prompt() {
   if (!G || G.turn !== 0 || busy) return;
   if (G.lastLap && (G.phase === 'draw' || G.phase === 'play')) {
@@ -1348,7 +1572,7 @@ function prompt() {
   } else if (G.phase === 'play') {
     if (G.mustDiscard != null && G.players[0].hand.length === 2) status('One-card rule: add a card to a meld to go out, or discard the card you were holding.');
     else if (G.players[0].hand.length === 8 && G.undo.length === 0 && !G.discard.length) status('You start with 8 cards. Meld if you can, then discard to begin the discard pile.');
-    else status('Select 3+ cards to meld, or 1 card to add to a meld or discard. Double-click a card to discard it.');
+    else status(`Select 3+ cards to meld, or 1 card to add to a meld or discard. Double-${MODE === 'web' && !matchMedia('(pointer:coarse)').matches ? 'click' : 'tap'} a card to discard it.`);
   }
 }
 
@@ -1376,9 +1600,12 @@ function handEnd() {
 
 // ---------- dialogs ----------
 const layer = $('#layer');
-function dialog({ title, body, buttons = [{ label: 'OK', value: true, def: true }], width, onOpen, cancel = null }) {
+let dlgSeq = 0;
+function dialog({ title, body, buttons = [{ label: 'OK', value: true, def: true }], width, onOpen, cancel = null, mirror = '' }) {
   return new Promise(res => {
     const d = document.createElement('div'); d.className = 'dlg';
+    // on a Thor the bottom screen shows this dialog's buttons too, so you can answer from either screen
+    d._mirror = { id: ++dlgSeq, title, text: mirror, buttons: buttons.map(b => ({ label: b.label, def: !!b.def })) };
     d.innerHTML = `<div class="tb"><div class="tt">${esc(title)}</div><div class="tbb"><button class="b-cls cl" aria-label="Close"></button></div></div><div class="body">${body}</div>${buttons.length ? `<div class="row">${buttons.map((b, k) => `<button class="btn${b.def ? ' def' : ''}" data-k="${k}">${esc(b.label)}</button>`).join('')}</div>` : ''}`;
     if (width) d.style.width = width;
     layer.querySelectorAll('.dlg').forEach(x => x.classList.add('inactive'));
@@ -1389,6 +1616,7 @@ function dialog({ title, body, buttons = [{ label: 'OK', value: true, def: true 
       d.remove(); document.removeEventListener('keydown', key, true);
       const rest = layer.querySelectorAll('.dlg');
       if (!rest.length) { layer.classList.remove('on'); $('#win').classList.remove('inactive'); } else rest[rest.length - 1].classList.remove('inactive');
+      syncBottom();
       res(v);
     };
     d._close = close;
@@ -1411,6 +1639,7 @@ function dialog({ title, body, buttons = [{ label: 'OK', value: true, def: true 
     });
     const df = d.querySelector('.btn.def'); if (df) df.focus();
     if (onOpen) onOpen(d);
+    syncBottom();
   });
 }
 const ICONS = {
@@ -1418,8 +1647,14 @@ const ICONS = {
   info: `<svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#000"/><circle cx="16" cy="16" r="12.5" fill="#1d4fd8"/><rect x="14.5" y="13" width="3" height="11" fill="#fff"/><rect x="14.5" y="8" width="3" height="3" fill="#fff"/></svg>`,
   ask: `<svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#000"/><circle cx="16" cy="16" r="12.5" fill="#1d4fd8"/><text x="16" y="23" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="18" fill="#fff">?</text></svg>`
 };
-const msgbox = (text, icon = 'warn', title = 'Mania Rummy') => dialog({ title, body: `<div class="msgbox">${ICONS[icon] || icon}<div>${text}</div></div>` });
+const msgbox = (text, icon = 'warn', title = 'Mania Rummy') => {
+  if (icon === 'warn') SFX.play('error');
+  // on a Thor, messages about your move appear on the bottom screen, where you're looking
+  if (dual()) return remotePanel({ kind: 'msg', title, html: text, icon: ICONS[icon] || icon });
+  return dialog({ title, body: `<div class="msgbox">${ICONS[icon] || icon}<div>${text}</div></div>` });
+};
 async function choose(title, text, options) {
+  if (dual()) return remotePanel({ kind: 'choose', title, text, options });
   return dialog({
     title, cancel: null,
     body: `<p>${esc(text)}</p>${options.map((o, k) => `<label class="opt"><input type="radio" name="ch" value="${k}"${k ? '' : ' checked'}><span>${esc(o)}</span></label>`).join('')}`,
@@ -1436,19 +1671,19 @@ async function humanDraw(src) {
   try {
     const fromEl = src === 'stock' ? $('#stock') : $('#discard');
     const c = src === 'stock' ? MR.drawStock(G, 0) : MR.drawDiscard(G, 0);
-    busy = true; sel.clear();
-    await fly(fromEl, handEnd(), c);
+    busy = true; sel.clear(); SFX.play('draw');
+    await fly(fromEl, dual() ? below() : handEnd(), c);
     busy = false; after();
   } catch (e) { busy = false; rulesError(e); }
 }
 async function humanDiscard(id) {
   if (!myTurn('play')) return;
   try {
-    const el = document.querySelector(`#hand .card[data-id="${id}"]`);
+    const el = dual() ? null : document.querySelector(`#hand .card[data-id="${id}"]`);
     const c = me().hand.find(x => x.id === id);
-    MR.discard(G, 0, id); sel.clear(); busy = true;
+    MR.discard(G, 0, id); sel.clear(); busy = true; SFX.play('discard');
     if (el) el.style.visibility = 'hidden';
-    await fly(el, $('#discard'), c);
+    await fly(el || below(), $('#discard'), c);
     busy = false; after();
   } catch (e) { busy = false; rulesError(e); }
 }
@@ -1461,7 +1696,7 @@ async function humanMeld() {
   if (!its.length) return msgbox('Those cards are not a valid meld.<br><br>A <b>set</b> is 3 or 4 cards of the same rank.<br>A <b>run</b> is 3 or more cards in a row of one suit (Ace is low only: A-2-3 is fine, Q-K-A is not).<br>Wild cards (★) can stand in for any card.');
   let k = 0;
   if (its.length > 1) { k = await choose('Meld', 'These cards can be melded more than one way. Which do you want?', its.map(MR.describeInterp)); if (k == null) return; }
-  try { const m = MR.meld(G, 0, ids, k); sel.clear(); flashId = m.id; after(); } catch (e) { rulesError(e); }
+  try { const m = MR.meld(G, 0, ids, k); sel.clear(); flashId = m.id; SFX.play('meld'); after(); } catch (e) { rulesError(e); }
 }
 async function humanMeldClick(meldId) {
   if (!G || busy || G.turn !== 0) return;
@@ -1480,8 +1715,8 @@ async function humanMeldClick(meldId) {
   if (opts.length > 1) { k = await choose('Add to meld', `What do you want to do with the ${MR.cstr(c)}?`, opts.map(o => o.t)); if (k == null) return; }
   try {
     const a = opts[k].a;
-    if (a.type === 'layoff') { if (p.hand.length < 2) return msgbox('You must keep one card to discard.'); MR.layoff(G, 0, c.id, m.id, a.pos); sel.clear(); }
-    else { const w = MR.swap(G, 0, c.id, m.id, a.entry); sel.clear(); sel.add(w.id); }
+    if (a.type === 'layoff') { if (p.hand.length < 2) return msgbox('You must keep one card to discard.'); MR.layoff(G, 0, c.id, m.id, a.pos); sel.clear(); SFX.play('layoff'); }
+    else { const w = MR.swap(G, 0, c.id, m.id, a.entry); sel.clear(); sel.add(w.id); SFX.play('swap'); }
     flashId = m.id; after();
   } catch (e) { rulesError(e); }
 }
@@ -1497,7 +1732,7 @@ function hint() {
   sel.add(a.cardId);
   const c = me().hand.find(x => x.id === a.cardId);
   if (a.type === 'discard') status(`Hint: discard the ${MR.cstr(c)}.`);
-  else { const m = G.melds.find(x => x.id === a.meldId); flashId = m.id; status(a.type === 'swap' ? `Hint: click the flashing meld to swap your ${MR.cstr(c)} for its wild card.` : `Hint: click the flashing meld to add your ${MR.cstr(c)}.`); }
+  else { const m = G.melds.find(x => x.id === a.meldId); flashId = m.id; const how = dual() ? 'press Add to Meld and pick the flashing meld' : 'click the flashing meld'; status(a.type === 'swap' ? `Hint: ${how} to swap your ${MR.cstr(c)} for its wild card.` : `Hint: ${how} to add your ${MR.cstr(c)}.`); }
   render();
 }
 function sortHand(mode) {
@@ -1515,6 +1750,7 @@ async function announceLap() {
   const names = who.map(j => j === 0 ? 'you' : esc(G.players[j].name));
   const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
   const meToo = who.includes(0), verb = who.length === 1 && who[0] !== 0 ? 'gets' : 'get';
+  SFX.play('alert');
   await msgbox(w === 0
     ? `You went out before everyone had a turn!<br><br>Only players who haven't played yet get a turn, so ${list} ${verb} one. Then the round is scored and you collect the points left in everyone's hands.`
     : `${esc(G.players[w].name)} went out before everyone had a turn!<br><br>Only players who haven't played yet get a turn, so ${list} ${verb} one before the round is scored.${meToo ? ` Lay down or add whatever you can and discard your highest card: anything left in your hand goes to ${esc(G.players[w].name)}.` : ''}`,
@@ -1540,6 +1776,7 @@ async function runCpus() {
         const ch = MR.chooseDraw(G, i);
         const fromEl = ch === 'stock' ? $('#stock') : $('#discard'), top = G.discard[G.discard.length - 1];
         ch === 'stock' ? MR.drawStock(G, i) : MR.drawDiscard(G, i);
+        SFX.play('draw');
         await fly(fromEl, oppEl(i), ch === 'discard' ? top : null); if (my !== gen) return;
         render(); status(G.last);
         const q = ch === 'discard' && say(i, 'take', p.style === 'dorine' ? .5 : .25);
@@ -1551,6 +1788,7 @@ async function runCpus() {
         if (++guard > 40) a = { type: 'discard', cardId: MR.chooseDiscard(G, i) };
         if (a.type === 'discard') {
           const c = p.hand.find(x => x.id === a.cardId);
+          SFX.play('discard');
           await fly(oppEl(i), $('#discard'), c); if (my !== gen) return;
           const wilds = p.hand.filter(x => x.rank === G.wildRank).length;
           MR.discard(G, i, a.cardId); render(); status(G.last);
@@ -1562,6 +1800,7 @@ async function runCpus() {
           break;
         }
         const wasDown = p.melded, r = MR.apply(G, i, a);
+        SFX.play(a.type === 'meld' ? 'meld' : a.type === 'swap' ? 'swap' : 'layoff');
         flashId = a.type === 'meld' ? r.id : a.meldId;
         render(); status(G.last);
         let q = null;
@@ -1575,15 +1814,17 @@ async function runCpus() {
   if (my !== gen) return;
   busy = false; render();
   if (G.phase === 'roundover' || G.phase === 'gameover') return endRound();
+  if (G.turn === 0) SFX.play('turn');
   prompt();
 }
 function startGame(o) {
-  gen++; busy = false; sel.clear(); stopWin();
+  gen++; busy = false; sel.clear(); stopWin(); closePanel(null); lastResh = 0;
   const opps = o.opps.slice(0, o.nCpu).map(charById);
   G = MR.newGame({ nCpu: opps.length, names: ['You', ...opps.map(c => c.name)], level: o.level, deal: o.deal, oneCard: o.oneCard, wildValue: o.wildValue, reshuffles: o.reshuffles, lastTurn: o.lastTurn });
   opps.forEach((c, k) => { G.players[k + 1].style = c.id; });
   if (o.target !== 'std') G.target = +o.target;
   secs = 0; MR.startRound(G); sortHand(sortMode);
+  SFX.play('deal');
   status(G.last); after();
 }
 const nameOf = j => G.players[j].name;
@@ -1606,6 +1847,7 @@ async function endRound() {
   store.set('stats', stats);
   render(); status(G.last);
   await sleep(500); if (my !== gen) return;
+  SFX.play(over ? (G.champion === 0 ? 'fanfare' : 'lose') : (w === 0 ? 'win' : w == null ? 'alert' : 'lose'));
   if (over && G.champion === 0) { await winAnimation(); if (my !== gen) return; }
   const who = w == null ? '' : (w === 0 ? 'You' : esc(G.players[w].name)), sc = w === 0 ? 'score' : 'scores';
   const head = w == null ? 'Nobody went out and the lowest hands tied, so nobody scores this round.'
@@ -1624,10 +1866,12 @@ async function endRound() {
   const pic = star != null && ava(nameOf(star)) ? ava(nameOf(star)) : ICONS[over ? 'info' : (w === 0 ? 'info' : 'ask')];
   const body = `<div class="msgbox" style="max-width:none">${pic}<div><p>${head}</p>${quotes}${over ? `<p>${gameOverText()}</p>` : `<p>Next: Round ${G.round + 1} of 13, ${nextWild} are wild.</p>`}</div></div>
   <table class="score"><tr><th>Player</th><th>Cards left</th><th>Points</th><th>Total</th><th>Goal ${G.target}</th></tr>${rows}</table>`;
-  const v = await dialog({ title: over ? 'Game Over' : `Round ${R.round} Over`, body, buttons: over ? [{ label: 'Deal Again', value: 'again', def: true }, { label: 'Close', value: 'close' }] : [{ label: 'Next Round', value: 'next', def: true }], cancel: over ? 'close' : 'next' });
+  const plain = h => { const t = document.createElement('div'); t.innerHTML = h; return t.textContent; };
+  const mirror = plain(head) + ' ' + (over ? plain(gameOverText()) : `You have ${G.players[0].score} points. Next: Round ${G.round + 1}, ${nextWild} are wild.`);
+  const v = await dialog({ title: over ? 'Game Over' : `Round ${R.round} Over`, body, mirror, buttons: over ? [{ label: 'Deal Again', value: 'again', def: true }, { label: 'Close', value: 'close' }] : [{ label: 'Next Round', value: 'next', def: true }], cancel: over ? 'close' : 'next' });
   if (my !== gen) return;
   if (v === 'again') return newGameDialog();
-  if (v === 'next') { MR.startRound(G); sel.clear(); sortHand(sortMode); status(G.last); after(); }
+  if (v === 'next') { MR.startRound(G); sel.clear(); sortHand(sortMode); SFX.play('deal'); status(G.last); after(); }
 }
 
 // ---------- win animation (cards bounce off the table) ----------
@@ -1641,7 +1885,7 @@ function winAnimation() {
     const imgs = {}; MR.makeDeck().forEach(c => { const im = new Image(); im.src = FACE[c.id]; imgs[c.id] = im; });
     const order = []; for (let rk = 13; rk >= 1; rk--) for (let s = 0; s < 4; s++) order.push(s * 13 + rk - 1);
     let k = 0, cur = null, raf = 0, done = false;
-    const old = $('#msg').textContent; status('Click or press Esc to stop…');
+    const old = $('#msg').textContent; status(dual() ? 'You win! Tap either screen to stop the cards.' : 'Click or press Esc to stop…');
     const launch = () => {
       if (k >= order.length) return null;
       const id = order[k], s = Math.floor(id / 13); k++;
@@ -1669,7 +1913,7 @@ function winAnimation() {
     };
     const key = e => { if (e.key === 'Escape') finish(); };
     cv.addEventListener('click', finish); document.addEventListener('keydown', key);
-    endAnim = finish;
+    endAnim = finish; syncBottom();
     raf = requestAnimationFrame(step);
   });
 }
@@ -1695,6 +1939,7 @@ function newGameDialog() {
   </div></div>`;
   return dialog({
     title: 'Deal New Game', body, width: 'min(560px, calc(100vw - 16px))', cancel: null,
+    mirror: 'Pick the number of opponents, the CPU skill and the rules on the top screen, then press Next.',
     buttons: [{ label: 'Next ›', def: true, get: d => {
       const v = n => d.querySelector(`[name=${n}]`), rv = n => d.querySelector(`[name=${n}]:checked`).value;
       return { nCpu: +rv('nCpu'), level: rv('level'), deal: +v('deal').value, wildValue: +v('wildValue').value, target: v('target').value, reshuffles: +v('reshuffles').value, oneCard: v('oneCard').checked, lastTurn: v('lastTurn').checked, speed: v('speed').value };
@@ -1712,7 +1957,7 @@ function showSelect() {
   $('#select').classList.add('on');
   const b = document.querySelector('#roster .char'); if (b) b.focus();
 }
-function hideSelect() { $('#select').classList.remove('on'); }
+function hideSelect() { $('#select').classList.remove('on'); syncBottom(); }
 function drawSelect(flashId) {
   const n = O.nCpu, goal = O.target === 'std' ? MR.TARGET[n + 1] : +O.target, left = n - picks.length;
   $('#roster').innerHTML = CHARS.map(c => {
@@ -1723,6 +1968,7 @@ function drawSelect(flashId) {
   $('#goalTxt').textContent = `${n + 1} players · first to ${goal} points · CPU skill: ${O.level[0].toUpperCase() + O.level.slice(1)}`;
   $('#selDeal').disabled = left !== 0;
   $('#selCancel').style.display = G ? '' : 'none';
+  syncBottom();
 }
 function pickChar(id) {
   const k = picks.indexOf(id);
@@ -1783,6 +2029,7 @@ const MENUS = {
     { t: 'CPU Speed: Normal', chk: O.speed === 'normal', f: () => setSpeed('normal') },
     { t: 'CPU Speed: Fast', chk: O.speed === 'fast', f: () => setSpeed('fast') },
     { t: 'CPU Chatter', chk: O.chatter, f: () => { O.chatter = !O.chatter; store.set('opts', O); } },
+    { t: 'Sound', chk: O.sound, f: () => { O.sound = !O.sound; SFX.on = O.sound; store.set('opts', O); syncBottom(); if (O.sound) SFX.play('meld'); } },
     '-',
     { t: 'Game Log…', k: 'Ctrl+L', f: logDialog },
     { t: 'Statistics…', f: statsDialog }
@@ -1846,7 +2093,7 @@ function endDrag(e) {
     const now = Date.now();
     if (lastTap.id === d.id && now - lastTap.t < 380) { lastTap = { id: -1, t: 0 }; if (myTurn('play')) { humanDiscard(d.id); return; } }
     lastTap = { id: d.id, t: now };
-    sel.has(d.id) ? sel.delete(d.id) : sel.add(d.id); render(); return;
+    sel.has(d.id) ? sel.delete(d.id) : sel.add(d.id); SFX.play('tick'); render(); return;
   }
   d.ghost.remove(); d.el.classList.remove('ghosted');
   const under = document.elementFromPoint(e.clientX, e.clientY);
@@ -1888,10 +2135,225 @@ setInterval(() => {
   if (G && (G.phase === 'draw' || G.phase === 'play') && !layer.classList.contains('on') && !$('#select').classList.contains('on')) { secs++; $('#score').textContent = `Score: ${me().score}   Time: ${secs}`; }
 }, 1000);
 
+// ---------- commands from the bottom screen ----------
+Link.on(m => {
+  if (!dual()) return;
+  switch (m.t) {
+    case 'hello': syncBottom(); break;
+    case 'tap': if (G && G.players[0].hand.some(c => c.id === m.id)) { sel.has(m.id) ? sel.delete(m.id) : sel.add(m.id); render(); } break;
+    case 'dbl': if (myTurn('play')) humanDiscard(m.id); break;
+    case 'order': {
+      if (!G) break;
+      const h = me().hand;
+      if (m.ids.length === h.length && m.ids.every(id => h.some(c => c.id === id))) { h.splice(0, h.length, ...m.ids.map(id => h.find(c => c.id === id))); render(); }
+      break;
+    }
+    case 'draw': humanDraw(m.src); break;
+    case 'meld': humanMeld(); break;
+    case 'discard': if (sel.size === 1) humanDiscard([...sel][0]); break;
+    case 'undo': doUndo(); break;
+    case 'sort': $('#bSort').click(); break;
+    case 'hint': hint(); break;
+    case 'add': humanMeldClick(m.id); break;
+    case 'clear': sel.clear(); render(); break;
+    case 'reply': if (panel && panel.id === m.id) closePanel(m.v); break;
+    case 'dlgBtn': {
+      const d = [...layer.querySelectorAll('.dlg')].find(x => x._mirror && x._mirror.id === m.id);
+      const b = d && d.querySelectorAll('.row .btn')[m.k]; if (b) b.click();
+      break;
+    }
+    case 'selBtn': { const b = { back: '#selBack', random: '#selRandom', deal: '#selDeal', cancel: '#selCancel' }[m.b]; if (b && !$(b).disabled) $(b).click(); break; }
+    case 'newgame': newGameDialog(); break;
+    case 'skip': stopWin(); break;
+  }
+});
+// the Android back button: close whatever is open; returns false when there was nothing to close
+window.__mrBack = () => {
+  if (document.querySelector('.menu')) { closeMenus(); return true; }
+  if (panel) { closePanel(null); return true; }
+  const dl = layer.querySelectorAll('.dlg'); if (dl.length) { dl[dl.length - 1]._close(null); return true; }
+  if ($('#select').classList.contains('on')) { hideSelect(); if (!G) newGameDialog(); return true; }
+  if (endAnim) { stopWin(); return true; }
+  return false;
+};
+// the Android app switches between one and two screens when the bottom screen comes or goes
+window.__mrSetMode = mode => {
+  if (mode === MODE) return;
+  if (panel && mode !== 'top') closePanel(null);
+  MODE = mode; document.documentElement.className = 'scr-' + MODE;
+  size(); render(); prompt();
+};
+
 // ---------- boot ----------
 size(); render();
 window.__mr = { get G() { return G; }, startGame, O, render };
 if (!/[?&]nodialog/.test(location.search)) newGameDialog();
+}
+
+</script>
+<script>
+if (MODE === 'bottom') // The bottom screen on a two-screen device (AYN Thor): your hand, the action buttons,
+// and any question waiting for you. The top screen runs the game and sends a snapshot
+// after every change; this screen sends back what you tap.
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+const CARD = {}, FACE = {};
+MR.makeDeck().forEach(c => { CARD[c.id] = c; FACE[c.id] = ART.face(c); });
+const cname = id => MR.cstr(CARD[id]);
+const img = id => `<img alt="${esc(cname(id))}" src="${FACE[id]}">`;
+const BACKS = {}; const backImg = b => BACKS[b] || (BACKS[b] = ART.back(ART.BACKS.includes(b) ? b : 'blue'));
+
+document.getElementById('desk').remove();
+document.body.insertAdjacentHTML('beforeend', `
+<div id="bot">
+  <div id="bbar"><p id="bmsg">Connecting to the top screen…</p></div>
+  <div id="bme"></div>
+  <div id="bhandwrap"><div id="bhand"></div></div>
+  <div id="bacts"></div>
+</div>
+<div id="bpanel"></div>`);
+
+let S = null;              // the last snapshot from the top screen
+let hand = [], sel = new Set(), picker = false;
+
+// ---------- sizing: the biggest crisp cards that fit ----------
+function size() {
+  const H = innerHeight, W = innerWidth;
+  document.documentElement.style.setProperty('--bfs', Math.round(Math.max(11, Math.min(16, H / 30))) + 'px');
+  const used = $('#bbar').offsetHeight + $('#bme').offsetHeight + $('#bacts').offsetHeight;
+  let cw = Math.min((H - used - 34) * 71 / 96, (W - 24) / 3.3, 180);
+  const dpr = devicePixelRatio || 1, k = Math.floor(cw * dpr / 71 + 1e-6);
+  if (k >= 1) cw = k * 71 / dpr; // whole multiples of the 71x96 pixel art stay sharp
+  document.documentElement.style.setProperty('--bcw', cw + 'px');
+  document.documentElement.style.setProperty('--bch', cw * 96 / 71 + 'px');
+}
+const bcw = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bcw')) || 71;
+
+// ---------- drawing ----------
+function render() {
+  const g = S && S.game;
+  $('#bmsg').textContent = S ? S.msg : 'Connecting to the top screen…';
+  if (g) {
+    $('#bme').innerHTML = `<span class="n${g.myTurn ? ' turn' : ''}">You</span>${g.dealer ? '<span class="dealer" title="Dealer">D</span>' : ''}<span>${g.n} card${g.n === 1 ? '' : 's'} · ${g.score} pts</span>${g.melded ? '<span class="down">DOWN</span>' : ''}<span class="sp"></span>${g.lastLap ? '<span class="last">Last turns!</span>' : ''}<span class="wild">★ ${esc(g.wild)} wild</span>`;
+  } else $('#bme').innerHTML = '';
+  // buttons
+  const c = g ? g.can : {};
+  let bs;
+  if (!g) bs = [['newgame', 'Deal New Game', true, 6]];
+  else if (g.myTurn && g.phase === 'draw') {
+    const take = g.top == null ? 'Discard pile is empty' : g.topWild ? `${img(g.top)}<span>Wild: can't take</span>` : `${img(g.top)}<span>Take the ${esc(cname(g.top))}</span>`;
+    bs = [['stock', `<img alt="" src="${backImg(S.back)}"><span>Draw from Stock</span>`, c.stock, 3], ['take', take, c.discard, 3], ['sort', esc(S.sortLabel), true, 3], ['hint', 'Hint', c.hint, 3]];
+  } else bs = [['meld', 'Meld', c.meld, 2], ['add', 'Add to Meld', c.add, 2], ['discard', 'Discard', c.disc, 2], ['undo', 'Undo', c.undo, 2], ['sort', esc(S.sortLabel), true, 2], ['hint', 'Hint', c.hint, 2]];
+  $('#bacts').innerHTML = bs.map(([a, label, on, span]) => `<button class="btn${a === 'stock' || a === 'take' ? ' pile' : ''}" data-a="${a}" style="grid-column:span ${span}"${on ? '' : ' disabled'}>${label}</button>`).join('');
+  size();
+  // hand
+  const hw = $('#bhand').clientWidth, n = hand.length, cw = bcw();
+  const off = n > 1 ? Math.max(14, Math.min(cw + 6, (hw - cw) / (n - 1))) : 0;
+  const left = n ? Math.max(0, (hw - (cw + (n - 1) * off)) / 2) : 0;
+  $('#bhand').innerHTML = hand.map((id, j) => `<div class="card${sel.has(id) ? ' sel' : ''}${g && id === g.newId ? ' new' : ''}" data-id="${id}" style="left:${Math.round(left + j * off)}px;z-index:${j + 1}">${img(id)}${g && CARD[id].rank === g.wr ? '<span class="wb">★</span>' : ''}</div>`).join('');
+  renderPanel();
+}
+function dlgHtml(title, body, buttons) {
+  return `<div class="dlg"><div class="tb"><div class="tt">${esc(title)}</div></div><div class="body">${body}</div>${buttons.length ? `<div class="row">${buttons.map(([label, act, def, dis]) => `<button class="btn${def ? ' def' : ''}" data-p="${esc(act)}"${dis ? ' disabled' : ''}>${esc(label)}</button>`).join('')}</div>` : ''}</div>`;
+}
+function renderPanel() {
+  const P = $('#bpanel'), g = S && S.game;
+  let h = '';
+  if (!S) h = '';
+  else if (S.anim) h = `<div class="tapstop"><b>You win the game!</b><span>Tap to stop the cards.</span></div>`;
+  else if (S.panel && S.panel.kind === 'msg') h = dlgHtml(S.panel.title, `<div class="msgbox">${S.panel.icon || ''}<div>${S.panel.html}</div></div>`, [['OK', 'reply:ok', true]]);
+  else if (S.panel && S.panel.kind === 'choose') h = dlgHtml(S.panel.title, `<p>${esc(S.panel.text)}</p><div class="olist">${S.panel.options.map((o, k) => `<button class="btn opt" data-p="reply:${k}">${esc(o)}</button>`).join('')}</div>`, [['Cancel', 'reply:null']]);
+  else if (picker && g && g.targets.length) {
+    const one = g.sel[0];
+    h = dlgHtml('Add to Meld', `<p>Where should the ${esc(cname(one))} go?</p><div class="tlist">${g.targets.map(t => `<button class="tgt" data-p="add:${t.id}"><span class="who">${esc(t.who)}</span><span class="mm">${t.cards.map((id, j) => `<span class="mc" style="left:${j * 16}px">${img(id)}${t.reps[j] ? `<span class="rep${t.red[j] ? ' r' : ''}">${esc(t.reps[j])}</span>` : ''}</span>`).join('')}</span></button>`).join('')}</div>`, [['Cancel', 'picker:close']]);
+  }
+  else if (S.dlg) h = dlgHtml(S.dlg.title, `<p>${esc(S.dlg.text || 'This is open on the top screen. Answer it there or here.')}</p>`, S.dlg.buttons.map((b, k) => [b.label, 'dlg:' + k, b.def]));
+  else if (S.select) h = dlgHtml('Choose Your Opponents', `<p>Tap the family members you want to play against on the top screen.</p><p><b>${esc(S.select.hint)}</b></p><p class="dim">${esc(S.select.goal)}</p>`, [['‹ Back', 'sel:back'], ['Random', 'sel:random'], ['Deal', 'sel:deal', true, !S.select.canDeal], ...(S.select.canCancel ? [['Cancel', 'sel:cancel']] : [])]);
+  else if (!g) h = dlgHtml('Mania Rummy', `<p>No game in progress.</p>`, [['Deal New Game', 'newgame', true]]);
+  P.innerHTML = h; P.classList.toggle('on', !!h);
+  P.querySelectorAll('.tgt .mm').forEach(m => { m.style.width = (m.children.length - 1) * 16 + 34 + 'px'; });
+}
+
+// ---------- input ----------
+const send = m => Link.send(m);
+$('#bacts').addEventListener('click', e => {
+  const b = e.target.closest('.btn'); if (!b || b.disabled) return;
+  const a = b.dataset.a, g = S && S.game;
+  if (a === 'stock') send({ t: 'draw', src: 'stock' });
+  else if (a === 'take') send({ t: 'draw', src: 'discard' });
+  else if (a === 'add') { if (g.targets.length === 1) send({ t: 'add', id: g.targets[0].id }); else { picker = true; renderPanel(); } }
+  else if (a === 'newgame') send({ t: 'newgame' });
+  else send({ t: a });
+});
+$('#bpanel').addEventListener('click', e => {
+  if (S && S.anim) { send({ t: 'skip' }); return; }
+  const b = e.target.closest('[data-p]'); if (!b || b.disabled) return;
+  const [k, v] = b.dataset.p.split(':');
+  if (k === 'reply') send({ t: 'reply', id: S.panel.id, v: v === 'ok' ? true : v === 'null' ? null : +v });
+  else if (k === 'add') { picker = false; send({ t: 'add', id: +v }); }
+  else if (k === 'picker') { picker = false; renderPanel(); }
+  else if (k === 'dlg') send({ t: 'dlgBtn', id: S.dlg.id, k: +v });
+  else if (k === 'sel') send({ t: 'selBtn', b: v });
+  else if (k === 'newgame') send({ t: 'newgame' });
+});
+// tap to select, double-tap to discard, drag sideways to rearrange
+let drag = null, lastTap = { id: -1, t: 0 };
+const H = $('#bhand');
+H.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.card'); if (!el || !S || !S.game) return;
+  drag = { id: +el.dataset.id, el, x0: e.clientX, y0: e.clientY, moved: false, pid: e.pointerId };
+  el.setPointerCapture(e.pointerId);
+});
+H.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.pid) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 9) return;
+  if (!drag.moved) {
+    drag.moved = true;
+    drag.ghost = document.createElement('div'); drag.ghost.className = 'bdrag'; drag.ghost.innerHTML = img(drag.id);
+    document.body.appendChild(drag.ghost); drag.el.classList.add('ghosted');
+    const r = drag.el.getBoundingClientRect(); drag.dx = drag.x0 - r.left; drag.dy = drag.y0 - r.top;
+  }
+  drag.ghost.style.left = (e.clientX - drag.dx) + 'px'; drag.ghost.style.top = (e.clientY - drag.dy) + 'px';
+});
+H.addEventListener('pointerup', e => {
+  if (!drag || e.pointerId !== drag.pid) return;
+  const d = drag; drag = null;
+  if (!d.moved) {
+    const now = Date.now(), g = S.game;
+    if (lastTap.id === d.id && now - lastTap.t < 380 && g.human && g.phase === 'play') { lastTap = { id: -1, t: 0 }; send({ t: 'dbl', id: d.id }); return; }
+    lastTap = { id: d.id, t: now };
+    sel.has(d.id) ? sel.delete(d.id) : sel.add(d.id);
+    SFX.local('tick'); render(); send({ t: 'tap', id: d.id });
+    return;
+  }
+  d.ghost.remove(); d.el.classList.remove('ghosted');
+  const r = H.getBoundingClientRect(), n = hand.length, cw = bcw();
+  const off = n > 1 ? Math.max(14, Math.min(cw + 6, (r.width - cw) / (n - 1))) : 1;
+  const left = Math.max(0, (r.width - (cw + (n - 1) * off)) / 2);
+  const to = Math.max(0, Math.min(n - 1, Math.round((e.clientX - d.dx - r.left - left) / off)));
+  const from = hand.indexOf(d.id);
+  if (from >= 0 && to !== from) { hand.splice(from, 1); hand.splice(to, 0, d.id); send({ t: 'order', ids: hand.slice() }); }
+  render();
+});
+H.addEventListener('pointercancel', () => { if (drag && drag.ghost) { drag.ghost.remove(); drag.el.classList.remove('ghosted'); } drag = null; render(); });
+
+// ---------- messages from the top screen ----------
+let hello = 0;
+Link.on(m => {
+  if (m.t === 'state') {
+    S = m; clearInterval(hello);
+    SFX.on = m.sound;
+    if (!drag) { hand = m.game ? m.game.hand.slice() : []; sel = new Set(m.game ? m.game.sel : []); }
+    if (!m.game || !m.game.targets.length || m.panel) picker = false;
+    render();
+  } else if (m.t === 'sfx') SFX.local(m.n);
+});
+let rto = 0;
+addEventListener('resize', () => { clearTimeout(rto); rto = setTimeout(render, 60); });
+render();
+send({ t: 'hello' });
+hello = setInterval(() => send({ t: 'hello' }), 1000);
 }
 
 </script>

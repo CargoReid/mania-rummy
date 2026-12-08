@@ -187,3 +187,54 @@ select{appearance:none;-webkit-appearance:none;height:21px;padding:2px 22px 2px 
 }
 @media (pointer:coarse){.btn{min-height:34px}.menu .mi{padding-top:8px;padding-bottom:8px}}
 @media (prefers-reduced-motion:reduce){.fly{transition:none}.meld.flash{animation:none}#hand .card{transition:none}}
+/* ---------- Android app: no window frame, just the game ---------- */
+.scr-app #win>.tb,.scr-top #win>.tb{display:none}
+.scr-app #win,.scr-top #win{padding:0;box-shadow:none}
+.scr-app #felt,.scr-top #felt{margin:0;border:0}
+.scr-app .statusbar,.scr-top .statusbar{padding:0 2px 2px}
+/* top screen of a two-screen device: your hand lives on the bottom screen */
+.scr-top #me{display:none}
+.scr-top #felt{grid-template-rows:auto minmax(0,1fr)}
+/* ---------- bottom screen ---------- */
+.scr-bottom body{background:var(--felt);font-size:var(--bfs,13px)}
+#bot{position:fixed;inset:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:var(--felt)}
+#bbar{background:var(--face);padding:2px}
+#bmsg{margin:0;padding:3px 5px;box-shadow:var(--status);height:calc(2.5em + 6px);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+#bme{display:flex;align-items:center;gap:8px;color:#fff;padding:6px 10px 0;white-space:nowrap;min-height:calc(1.25em + 12px)}
+#bme .n{font-weight:bold;padding:0 4px}
+#bme .n.turn{background:var(--navy);outline:1px dotted #ff0;outline-offset:1px}
+#bme .sp{flex:1}
+#bme .wild{background:#ff0;color:#000;padding:1px 6px;font-weight:bold;box-shadow:var(--raised)}
+#bme .last{background:#f00;color:#fff;padding:1px 6px;font-weight:bold;box-shadow:var(--raised)}
+#bhandwrap{display:flex;align-items:center;padding:0 12px;min-height:0}
+#bhand{position:relative;width:100%;height:calc(var(--bch) + 18px)}
+#bhand .card{top:16px;width:var(--bcw);height:var(--bch);transition:top .08s;touch-action:none;cursor:pointer}
+#bhand .card.sel{top:0}
+#bhand .card.sel img{filter:invert(1)}
+#bhand .card.new::after{content:"";position:absolute;left:4px;right:4px;bottom:-8px;height:4px;background:#ff0}
+#bhand .card.ghosted{opacity:.35}
+#bhand .wb{width:max(14px,calc(var(--bcw)*.19));font-size:max(9px,calc(var(--bcw)*.13))}
+.bdrag{position:fixed;z-index:70;pointer-events:none;width:var(--bcw);height:var(--bch)}
+.bdrag img{width:100%;height:100%;display:block;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.45))}
+#bacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:6px 8px 8px;background:var(--face);box-shadow:inset 0 1px var(--hi)}
+#bacts .btn{width:100%;min-height:calc(var(--bfs,13px)*2.9);min-width:0;padding:2px 4px;line-height:1.15}
+#bacts .btn.pile{display:flex;align-items:center;justify-content:center;gap:8px;min-height:calc(var(--bfs,13px)*3.6)}
+#bacts .btn.pile img{height:calc(var(--bfs,13px)*2.7);width:auto;display:block}
+#bacts .btn:disabled img{opacity:.45}
+#bpanel{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(0,40,0,.55);padding:8px}
+#bpanel.on{display:flex}
+#bpanel .dlg{position:relative;width:100%;max-width:min(560px,100%);max-height:100%}
+#bpanel .dlg .body{overflow:auto}
+#bpanel .btn{min-height:calc(var(--bfs,13px)*2.6)}
+#bpanel .msgbox{max-width:none}
+#bpanel .olist,#bpanel .tlist{display:grid;gap:6px}
+#bpanel .olist .btn{text-align:left;padding:4px 10px}
+#bpanel .tgt{display:flex;align-items:center;gap:12px;background:#006a00;border:0;box-shadow:var(--sunken);padding:6px 10px;color:#fff;font:inherit;cursor:pointer;text-align:left}
+#bpanel .tgt .who{font-weight:bold;min-width:4.5em}
+#bpanel .mm{position:relative;height:46px;display:block;flex:none}
+#bpanel .mc{position:absolute;top:0;width:34px;height:46px}
+#bpanel .mc img{width:100%;height:100%;display:block}
+#bpanel .mc .rep{position:absolute;top:15px;left:1px;font-size:9px;max-width:15px}
+#bpanel .mc:last-child .rep{max-width:none}
+#bpanel .dim{color:#555}
+#bpanel .tapstop{background:var(--face);box-shadow:var(--winb);padding:18px 24px;display:grid;gap:8px;text-align:center}
